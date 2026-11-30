@@ -2,40 +2,17 @@
 import Base from '../../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
-const slides = projects.filter((p) => p.data.image);
 const desc = 'Delivered traffic and road safety projects: corridor studies, BRT planning and traffic impact assessments for KeNHA, NaMATA, UNOPS and private developers.';
 ---
 <Base title="Projects | ATRS Engineering Consultants Limited" description={desc} path="/projects/">
-<section class="hero-bg page-hero hero-slides" id="prj-hero">
-  {slides.map((p, i) => (
-    <img class={`hero-bg-img slide${i === 0 ? ' on' : ''}`} src={p.data.image} alt="" aria-hidden="true"
-      width="1600" height="900" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'}
-      data-title={p.data.title} data-href={`/projects/${p.slug}/`} />
-  ))}
+<section class="hero-bg page-hero">
+  <img class="hero-bg-img" aria-hidden="true" src="/assets/kenya-dual-carriageway-interchange-aerial.jpg" alt="" width="1600" height="900" fetchpriority="high" />
   <div class="w stack" style="gap:16px">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Projects</nav>
     <h1>Proof of delivery</h1>
     <p style="max-width:720px;font-size:1.15rem">Corridor studies, BRT planning, traffic impact assessments and road safety work for road authorities, development partners and developers.</p>
-    <p class="hero-caption"><span class="small">Now showing:</span> <a id="prj-hero-link" href={`/projects/${slides[0].slug}/`}>{slides[0].data.title} &rarr;</a></p>
   </div>
 </section>
-<script is:inline>
-(function () {
-  var hero = document.getElementById('prj-hero');
-  if (!hero) return;
-  var slides = [].slice.call(hero.querySelectorAll('.slide'));
-  var link = document.getElementById('prj-hero-link');
-  if (slides.length < 2) return;
-  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var i = 0;
-  setInterval(function () {
-    slides[i].classList.remove('on');
-    i = (i + 1) % slides.length;
-    slides[i].classList.add('on');
-    if (link) { link.href = slides[i].dataset.href; link.innerHTML = slides[i].dataset.title + ' \u2192'; }
-  }, 4500);
-})();
-</script>
 <section class="sec"><div class="w stack">
   <div class="row" role="group" aria-label="Filter projects">
     <button class="chip" type="button" data-pfilter="all" aria-pressed="true">All</button>
