@@ -9,10 +9,8 @@
     var btn = dd.querySelector('.dd-btn'), items = $$('.dd-item, .dd-all', dd);
     function setOpen(open) { dd.classList.toggle('open', open); btn.setAttribute('aria-expanded', String(open)); }
     btn.addEventListener('click', function () { dd.classList.remove('closed'); setOpen(!dd.classList.contains('open')); });
-    if (window.matchMedia && window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
-      dd.addEventListener('mouseenter', function () { dd.classList.remove('closed'); btn.setAttribute('aria-expanded', 'true'); });
-      dd.addEventListener('mouseleave', function () { dd.classList.remove('closed'); setOpen(false); btn.setAttribute('aria-expanded', 'false'); });
-    }
+    dd.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'mouse') return; dd.classList.remove('closed'); btn.setAttribute('aria-expanded', 'true'); });
+    dd.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'mouse') return; dd.classList.remove('closed'); setOpen(false); btn.setAttribute('aria-expanded', 'false'); });
     dd.addEventListener('focusout', function (e) { if (!dd.contains(e.relatedTarget)) { dd.classList.remove('closed'); setOpen(false); } });
     dd.addEventListener('keydown', function (e) {
       var i = items.indexOf(document.activeElement);
