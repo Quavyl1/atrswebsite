@@ -1,0 +1,7 @@
+---
+import Base from '../layouts/Base.astro';
+import main from '../html/about.html?raw';
+---
+<Base title="About | ATRS Engineering Consultants Limited" description="Nairobi-based traffic and road safety consultancy established 2021. One team for the road, the traffic and the road user \u2014 vision, values and FAQs." path="/about/">
+  <Fragment set:html={main} />
+</Base>

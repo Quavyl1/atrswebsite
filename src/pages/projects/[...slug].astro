@@ -1,0 +1,54 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((p) => ({ params: { slug: p.slug }, props: { project: p } }));
+}
+const { project } = Astro.props;
+const { Content } = await project.render();
+const d = project.data;
+const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const i = all.findIndex((p) => p.slug === project.slug);
+const prev = all[(i - 1 + all.length) % all.length];
+const next = all[(i + 1) % all.length];
+const desc = d.summary;
+const facts: [string, string][] = [
+  ['Location', d.location], ['Period', d.period], ['Client', d.client],
+  ...(d.financier ? [['Financier', d.financier] as [string, string]] : []),
+  ...(d.leadConsultant ? [['Lead consultant', d.leadConsultant] as [string, string]] : []),
+  [d.keyPersonnel ? 'Role' : 'ATRS role', d.role],
+];
+---
+<Base title={`${d.title} | ATRS`} description={desc} path={`/projects/${project.slug}/`}>
+<div class="progress" aria-hidden="true"><span></span></div>
+<section class="sec alt"><div class="w stack" style="gap:16px">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/projects/">Projects</a> / {d.title}</nav>
+  <div class="row">{d.tags.map((t) => <span class="chip" style="align-self:flex-start">{t}</span>)}</div>
+  <h1 style="max-width:860px">{d.heading}</h1>
+  {d.keyPersonnel && <p class="small" style="max-width:720px"><strong>Key personnel experience.</strong> This assignment was delivered by ATRS key personnel in previous roles with other firms. It is presented as individual experience, not an ATRS contract.</p>}
+</div></section>
+<section class="sec"><div class="w split split-r">
+  <div class="stack">
+    {d.image
+      ? <div class="card-media"><img src={d.image} alt={d.imageAlt} width="800" height="450" /></div>
+      : <div class="card-media" aria-hidden="true"><span>Project image to be added</span></div>}
+    <h2>Project description</h2>
+    <div class="stack" style="gap:12px;max-width:720px"><Content /></div>
+    <h2>{d.keyPersonnel ? 'Capabilities demonstrated' : 'ATRS scope'}</h2>
+    <div class="g g-2" data-stagger>
+      {d.scope.map((s) => <div class="card"><h3>{s.title}</h3><p class="small">{s.outcome}</p></div>)}
+    </div>
+  </div>
+  <aside class="card sticky-aside" aria-label="Project facts"><h2 style="font-size:1.2rem">Project facts</h2>
+    <dl class="facts">{facts.map(([k, v]) => <><dt>{k}</dt><dd>{v}</dd></>)}</dl>
+    <a class="btn" href="#proposal">Request similar work</a>
+  </aside>
+</div></section>
+<section class="sec alt"><div class="w stack"><h2>More projects</h2>
+  <div class="g g-2" data-stagger>
+    <a class="card pn" href={`/projects/${prev.slug}/`}><span class="small">Previous</span><strong>&larr; {prev.data.title}</strong></a>
+    <a class="card pn" href={`/projects/${next.slug}/`}><span class="small">Next</span><strong>{next.data.title} &rarr;</strong></a>
+  </div>
+</div></section>
+</Base>

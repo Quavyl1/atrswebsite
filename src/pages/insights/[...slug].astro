@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+export async function getStaticPaths() {
+  const articles = await getCollection('articles');
+  return articles.map((a) => ({ params: { slug: a.slug }, props: { article: a } }));
+}
+const { article } = Astro.props;
+const { Content } = await article.render();
+const d = article.data;
+const fmt = (x: Date) => x.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Article', headline: d.title, datePublished: d.date.toISOString().slice(0, 10), author: { '@type': 'Organization', name: 'ATRS Engineering Consultants Limited' } });
+---
+<Base title={`${d.title} | ATRS`} description={d.excerpt} path={`/insights/${article.slug}/`} ld={[ld]}>
+<div class="progress" aria-hidden="true"><span></span></div>
+<section class="sec alt"><div class="w stack" style="gap:16px">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/insights/">Insights</a> / {d.title}</nav>
+  <div class="row"><span class="chip">{d.topic}</span><span class="small">{fmt(d.date)}</span></div>
+  <h1 style="max-width:820px">{d.title}</h1>
+</div></section>
+<section class="sec"><div class="w stack" style="max-width:760px;margin:0 auto">
+  <Content />
+  <p><a class="more" href="/insights/">&larr; All insights</a></p>
+</div></section>
+</Base>

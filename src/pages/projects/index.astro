@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const desc = 'Delivered traffic and road safety projects: corridor studies, BRT planning and traffic impact assessments for KeNHA, NaMATA, UNOPS and private developers.';
+---
+<Base title="Projects | ATRS Engineering Consultants Limited" description={desc} path="/projects/">
+<section class="sec alt"><div class="w stack" style="gap:16px">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Projects</nav>
+  <h1>Proof of delivery</h1>
+  <p style="max-width:720px;font-size:1.15rem">Corridor studies, BRT planning, traffic impact assessments and road safety work for road authorities, development partners and developers.</p>
+</div></section>
+<section class="sec"><div class="w stack">
+  <div class="row" role="group" aria-label="Filter projects">
+    <button class="chip" type="button" data-pfilter="all" aria-pressed="true">All</button>
+    <button class="chip" type="button" data-pfilter="traffic" aria-pressed="false">Traffic</button>
+    <button class="chip" type="button" data-pfilter="safety" aria-pressed="false">Road Safety</button>
+    <button class="chip" type="button" data-pfilter="brt" aria-pressed="false">BRT</button>
+    <button class="chip" type="button" data-pfilter="tia" aria-pressed="false">TIA</button>
+  </div>
+  <div class="g" data-stagger>
+    {projects.map((p) => (
+      <div class="card prj-card" data-tags={p.data.filters.join(' ')}>
+        {p.data.image
+          ? <div class="card-media"><img src={p.data.image} alt={p.data.imageAlt} width="800" height="450" loading="lazy" /></div>
+          : <div class="card-media" aria-hidden="true"><span>Project image to be added</span></div>}
+        <div class="row">{p.data.tags.map((t) => <span class="chip">{t}</span>)}</div>
+        <h3><a href={`/projects/${p.slug}/`} style="text-decoration:none">{p.data.title}</a></h3>
+        <p class="small">{p.data.client} | {p.data.country} | {p.data.period}</p>
+        <p>{p.data.summary}</p>
+        <a class="more" href={`/projects/${p.slug}/`}>Read case study</a>
+      </div>
+    ))}
+  </div>
+</div></section>
+</Base>
