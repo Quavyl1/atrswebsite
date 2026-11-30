@@ -3,14 +3,16 @@ export const prerender = true;
 
 export async function GET() {
   const base = 'https://atrseng.co.ke';
-  const fixed = ['/', '/services/', '/services/traffic-engineering/', '/services/road-safety-engineering/',
-    '/services/awareness/', '/services/mobility-planning/', '/services/low-emission-transport/',
-    '/services/data-analytics/', '/projects/', '/insights/', '/about/', '/partner/', '/contact/',
+  const today = new Date().toISOString().slice(0, 10);
+  const fixed = ['/', '/services/', '/services/awareness/', '/services/traffic-engineering/',
+    '/services/mobility-planning/', '/services/low-emission-transport/',
+    '/services/road-safety-engineering/', '/services/data-analytics/',
+    '/projects/', '/insights/', '/about/', '/partner/', '/contact/',
     '/credentials/', '/privacy/', '/terms/'];
-  const projects = (await getCollection('projects')).map((p) => `/projects/${p.slug}/`);
-  const articles = (await getCollection('articles')).map((a) => `/insights/${a.slug}/`);
-  const urls = [...fixed, ...projects, ...articles]
-    .map((u) => `  <url><loc>${base}${u}</loc></url>`).join('\n');
+  const projects = (await getCollection('projects')).map((p) => ({ u: `/projects/${p.slug}/`, d: today }));
+  const articles = (await getCollection('articles')).map((a) => ({ u: `/insights/${a.slug}/`, d: a.data.date.toISOString().slice(0, 10) }));
+  const urls = [...fixed.map((u) => ({ u, d: today })), ...projects, ...articles]
+    .map(({ u, d }) => `  <url><loc>${base}${u}</loc><lastmod>${d}</lastmod></url>`).join('\n');
   return new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
     { headers: { 'Content-Type': 'application/xml' } });
 }
