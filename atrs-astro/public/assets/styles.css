@@ -267,3 +267,6 @@ footer.site .ft-capture fieldset{border:0;margin:0;padding:0}
 .hero-caption a{color:#fff;font-weight:700;text-decoration:none;border-bottom:2px solid var(--gold)}
 .hero-caption a:hover{color:var(--gold)}
 @media (prefers-reduced-motion: reduce){.hero-slides .hero-bg-img{transition:none}}
+
+/* ---------- Resources dropdown (compact) ---------- */
+.dd-menu.dd-small{grid-template-columns:1fr;width:min(360px,92vw);left:-60px}

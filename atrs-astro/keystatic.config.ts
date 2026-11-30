@@ -1,7 +1,11 @@
 import { config, collection, fields } from '@keystatic/core';
 
 export default config({
-  storage: { kind: 'local' },
+  storage: {
+    kind: 'github',
+    repo: { owner: 'Quavyl1', name: 'atrswebsite' },
+    pathPrefix: 'atrs-astro',
+  },
   ui: { brand: { name: 'ATRS Engineering' } },
   collections: {
     projects: collection({
