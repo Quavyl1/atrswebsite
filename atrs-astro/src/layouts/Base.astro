@@ -1,8 +1,9 @@
 ---
 import headerHtml from '../html/header.html?raw';
-import tailHtml from '../html/tail.html?raw';
-export interface Props { title: string; description: string; path: string; ld?: string[] }
-const { title, description, path, ld = [] } = Astro.props;
+import bandHtml from '../html/band.html?raw';
+import footHtml from '../html/foot.html?raw';
+export interface Props { title: string; description: string; path: string; ld?: string[]; showBand?: boolean }
+const { title, description, path, ld = [], showBand = true } = Astro.props;
 const url = 'https://atrseng.co.ke' + path;
 ---
 <!doctype html>
@@ -24,7 +25,8 @@ const url = 'https://atrseng.co.ke' + path;
 <a class="skip" href="#main">Skip to content</a>
 <Fragment set:html={headerHtml} />
 <main id="main"><slot /></main>
-<Fragment set:html={tailHtml} />
+{showBand && <Fragment set:html={bandHtml} />}
+<Fragment set:html={footHtml} />
 <script src="/assets/site.js" defer is:inline></script>
 </body>
 </html>

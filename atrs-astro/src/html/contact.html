@@ -1,12 +1,62 @@
-<section class="sec alt"><div class="w stack" style="gap:16px">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Contact</nav>
-  <h1>Talk to an engineer</h1>
-  <p style="max-width:680px;font-size:1.15rem">Send a brief using the form below, or reach us directly. A lead engineer replies within 24 hours.</p>
-</div></section>
-<section class="sec"><div class="w g" data-stagger>
-  <div class="card"><h3>Visit</h3><p>7th Floor, The Oval, Westlands<br>P.O. Box 577-00100<br>Nairobi, Kenya</p></div>
-  <div class="card"><h3>Email</h3><p><a href="mailto:info@atrseng.co.ke">info@atrseng.co.ke</a></p><p class="small">For tenders, attach your ToR using the proposal form below.</p></div>
-  <div class="card"><h3>Working hours</h3><p>Monday to Friday<br>8:00 to 17:00 EAT</p><p class="small">Proposal requests are acknowledged within 24 hours.</p></div>
-</div>
-<div class="w row" style="margin-top:32px"><a class="btn" href="#proposal">Go to the proposal form &darr;</a></div>
+<section class="hero-bg page-hero">
+  <img class="hero-bg-img" aria-hidden="true" src="/assets/image-2.jpg" srcset="/assets/image-3.jpg 900w, /assets/image-2.jpg 1600w" sizes="100vw" width="1600" height="900" alt="" fetchpriority="high">
+  <div class="w stack" style="gap:16px">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Contact</nav>
+    <h1>Talk to an engineer</h1>
+    <p style="max-width:680px;font-size:1.15rem">Send a brief and get a scoped response from a lead engineer within 24 hours.</p>
+  </div>
 </section>
+<section class="sec" id="proposal"><div class="w split">
+  <div class="stack">
+    <div class="card"><h3>Visit</h3><p>7th Floor, The Oval, Westlands<br>P.O. Box 577-00100<br>Nairobi, Kenya</p></div>
+    <div class="card"><h3>Email</h3><p><a href="mailto:info@atrseng.co.ke">info@atrseng.co.ke</a></p><p class="small">For tenders, attach your ToR using the form.</p></div>
+    <div class="card"><h3>Working hours</h3><p>Monday to Friday<br>8:00 to 17:00 EAT</p></div>
+    <div class="stack" style="gap:10px">
+      <h2 style="font-size:1.2rem">What happens next</h2>
+      <ol class="deliv">
+        <li><span class="tick" aria-hidden="true"></span><span><strong>We acknowledge immediately.</strong> Your brief lands with us the moment you send it.</span></li>
+        <li><span class="tick" aria-hidden="true"></span><span><strong>Eng. Derrick reads your brief.</strong> A lead engineer, not a mailbox, reviews every request.</span></li>
+        <li><span class="tick" aria-hidden="true"></span><span><strong>Scoped response within 24 hours.</strong> An itemised, scoped reply &mdash; not a holding email.</span></li>
+      </ol>
+      <div style="display:flex;gap:14px;align-items:center">
+        <img class="avatar" src="/assets/eng-derrick-lead-engineer.jpg" alt="Eng. Derrick, lead engineer at ATRS" width="240" height="240" loading="lazy" style="width:56px;height:56px">
+        <p class="small"><strong>Eng. Derrick</strong><br>Lead engineer, will read your brief</p>
+      </div>
+    </div>
+  </div>
+  <div class="stack">
+    <h2 style="font-size:1.3rem">Request a proposal</h2>
+    <form class="card form-card" data-form="proposal" action="/api/proposal/" method="post" enctype="multipart/form-data" novalidate aria-label="Request a proposal">
+    <div class="field"><label for="p-name">Name</label><input id="p-name" name="name" type="text" autocomplete="name" required></div>
+    <div class="field"><label for="p-org">Organisation</label><input id="p-org" name="organisation" type="text" autocomplete="organization" required></div>
+    <div class="field"><label for="p-email">Email</label><input id="p-email" name="email" type="email" autocomplete="email" required></div>
+    <div class="field"><label for="p-brief">Brief description of your project / tender</label><textarea id="p-brief" name="message" required></textarea></div>
+    <div class="field"><span class="label" id="p-file-l">Attach ToR / tender docs <span class="opt">(optional)</span></span>
+      <input class="sr" id="p-file" type="file" name="attachments" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.zip" aria-labelledby="p-file-l">
+      <label class="drop" for="p-file"><!-- @license lucide-static v1.77.0 - ISC -->
+<svg
+  class="lucide lucide-upload"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 3v12" />
+  <path d="m17 8-5-5-5 5" />
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+</svg>
+<span><strong>Choose files</strong> or drop them here<small>PDF, Word, Excel or ZIP. Up to 10 MB each.</small></span></label>
+      <ul class="file-list" aria-live="polite"></ul>
+    </div>
+    <p class="hp" aria-hidden="true"><label>Leave empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></p>
+    <button class="btn" type="submit">Request a proposal</button>
+    <p class="small">By sending this request you agree that ATRS may contact you about it. See our <a href="/privacy/">privacy notice</a>.</p>
+    <p class="status" role="status" aria-live="polite" data-status></p>
+  </form>
+  </div>
+</div></section>
