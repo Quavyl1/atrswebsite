@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ATRS Engineering – Website Wireframe v2 (Revised)</title>
+<style>
+  :root{
+    --ink:#1f2937; --line:#9ca3af; --line-dark:#4b5563;
+    --fill:#f3f4f6; --fill-dark:#e5e7eb;
+    --note:#b45309; --note-bg:#fffbeb; --note-line:#f59e0b;
+    --tag:#374151;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:"Segoe UI","Open Sans",-apple-system,Roboto,Arial,sans-serif; color:var(--ink); background:#d1d5db; padding:32px 16px; line-height:1.45;}
+  .page{max-width:1060px; margin:0 auto 56px; background:#fff; border:2px solid var(--line-dark); box-shadow:0 4px 18px rgba(0,0,0,.18);}
+  .page-label{max-width:1060px; margin:0 auto 10px; font-size:13px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:#374151;}
+
+  /* wireframe primitives */
+  .sec{padding:36px 44px; border-bottom:1px dashed var(--line); position:relative;}
+  .sec-tag{position:absolute; top:10px; left:12px; font-size:10px; font-weight:700; letter-spacing:.1em; color:#fff; background:var(--tag); padding:2px 8px; border-radius:2px;}
+  .note{display:block; margin:14px 0 0; padding:8px 12px; background:var(--note-bg); border-left:3px solid var(--note-line); font-size:11.5px; color:var(--note); font-style:italic;}
+  .note b{font-style:normal;}
+  .img-ph{background:var(--fill); border:1.5px solid var(--line); position:relative; display:flex; align-items:center; justify-content:center; color:#6b7280; font-size:11px; text-align:center; padding:8px; overflow:hidden;}
+  .img-ph::before,.img-ph::after{content:""; position:absolute; top:0; left:0; width:100%; height:100%;}
+  .img-ph::before{background:linear-gradient(to top right,transparent calc(50% - 1px),var(--line),transparent calc(50% + 1px));}
+  .img-ph::after{background:linear-gradient(to bottom right,transparent calc(50% - 1px),var(--line),transparent calc(50% + 1px));}
+  .img-ph span{position:relative; z-index:1; background:var(--fill); padding:3px 8px;}
+  .btn{display:inline-block; padding:11px 22px; font-size:13px; font-weight:700; border:2px solid var(--ink); background:var(--ink); color:#fff; border-radius:3px;}
+  .btn.ghost{background:#fff; color:var(--ink);}
+  .btn.small{padding:7px 14px; font-size:12px;}
+  .chip{display:inline-block; font-size:10.5px; font-weight:700; border:1px solid var(--line-dark); padding:2px 9px; border-radius:999px; color:var(--line-dark); margin-right:6px;}
+  .badge{display:inline-flex; align-items:center; gap:6px; font-size:10.5px; font-weight:700; border:1.5px solid var(--line-dark); padding:4px 10px; border-radius:3px; background:var(--fill);}
+  .badge::before{content:"✓"; font-size:11px;}
+  h1{font-family:"Franklin Gothic Medium","Franklin Gothic","Libre Franklin",Arial,sans-serif; font-size:34px; line-height:1.15; letter-spacing:-.01em;}
+  h2,h3,h4{font-family:Verdana,Geneva,Tahoma,sans-serif;}
+  h2{font-size:21px; margin-bottom:6px; letter-spacing:-.015em;}
+  h3{font-size:14px;}
+  .sub{color:#6b7280; font-size:13.5px;}
+  .grid{display:grid; gap:18px;}
+  .g2{grid-template-columns:1fr 1fr;} .g3{grid-template-columns:1fr 1fr 1fr;} .g4{grid-template-columns:repeat(4,1fr);}
+  .card{border:1.5px solid var(--line); padding:16px; background:#fff;}
+  .field{border:1.5px solid var(--line); background:#fff; padding:9px 12px; font-size:12px; color:#9ca3af; margin-bottom:10px;}
+  ul.plain{list-style:none;} ul.plain li{font-size:12px; padding:4px 0 4px 14px; position:relative;}
+  ul.plain li::before{content:"–"; position:absolute; left:0; color:#9ca3af;}
+
+  /* nav */
+  .nav{display:flex; align-items:center; gap:26px; padding:18px 44px; border-bottom:2px solid var(--line-dark); font-size:13px; font-weight:600;}
+  .nav .logo{border:1.5px solid var(--ink); padding:6px 12px; font-weight:800; font-size:12px;}
+  .nav .spacer{flex:1;}
+
+  /* hero */
+  .hero{display:grid; grid-template-columns:1.15fr 1fr; gap:36px; align-items:center;}
+  .stats{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:26px;}
+  .stat{border:1.5px solid var(--line); padding:12px 14px;}
+  .stat b{display:block; font-size:19px;}
+  .stat span{font-size:10.5px; color:#6b7280;}
+
+  /* pillars */
+  .pillar{border:1.5px solid var(--line-dark); padding:20px;}
+  .pillar .icon{width:40px; height:40px; border:1.5px solid var(--line); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:9px; color:#9ca3af; margin-bottom:12px;}
+
+  /* quote */
+  .quote{border-left:4px solid var(--line-dark); padding:14px 18px; background:var(--fill); font-size:14px; font-style:italic;}
+  .quote .who{display:block; margin-top:8px; font-size:11px; font-style:normal; font-weight:700; color:#6b7280;}
+
+  /* conversion band */
+  .conv{display:grid; grid-template-columns:1fr 1.1fr; gap:34px; align-items:start; background:var(--fill); margin:0 -44px; padding:36px 44px -0;}
+
+  /* footer */
+  .footer{display:grid; grid-template-columns:1.4fr 1fr 1fr 1.3fr; gap:28px; padding:34px 44px; background:var(--fill-dark); font-size:12px;}
+  .footer h4{font-size:11px; text-transform:uppercase; letter-spacing:.08em; margin-bottom:10px;}
+  .footer li{list-style:none; padding:3px 0; color:#4b5563;}
+
+  /* fact sheet sticky */
+  .facts{border:2px solid var(--line-dark); padding:18px; background:#fff;}
+  .facts dt{font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:#6b7280; margin-top:10px;}
+  .facts dd{font-size:12.5px;}
+
+  .perf{max-width:1060px; margin:0 auto 56px; background:#fff; border:2px solid var(--note-line); padding:28px 36px;}
+  .perf h2{color:var(--note);}
+  .perf li{font-size:12.5px; margin:6px 0 6px 18px;}
+  @media(max-width:760px){ .hero,.g2,.g3,.g4,.conv,.footer{grid-template-columns:1fr;} .sec{padding:30px 20px;} .nav{flex-wrap:wrap; padding:14px 20px;} }
+</style>
+</head>
+<body>
+
+<div class="page-label">Page 1 — Homepage (Revised wireframe v2)</div>
+<div class="page">
+
+  <!-- NAV -->
+  <div class="nav">
+    <span class="logo">LOGO ATRS.ENG</span>
+    <span>Services ▾</span><span>Projects</span><span>Insights</span><span>About</span><span>Contact</span>
+    <span class="spacer"></span>
+    <span class="btn small">Request a proposal</span>
+  </div>
+
+  <!-- S1 HERO -->
+  <div class="sec" style="padding-top:48px;">
+    <span class="sec-tag">S1 · HERO</span>
+    <div class="hero">
+      <div>
+        <h1>Traffic and road safety studies that get your project approved and funded.</h1>
+        <p class="sub" style="margin-top:12px;">Engineering safer roads, optimizing traffic and building awareness — evidence-based consultancy for road authorities, development partners and developers across Africa.</p>
+        <div style="margin-top:20px;">
+          <span class="btn">Talk to an engineer</span>&nbsp;&nbsp;
+          <span class="btn ghost">View our projects</span>
+        </div>
+        <div style="margin-top:18px; display:flex; gap:10px; flex-wrap:wrap;">
+          <span class="badge">EBK Registered</span>
+          <span class="badge">ACEK Member</span>
+          <span class="badge">Est. 2021 · Nairobi</span>
+        </div>
+      </div>
+      <div class="img-ph" style="height:290px;"><span>HERO IMAGE: field team on corridor survey<br>AVIF/WebP · ≤150 KB · preloaded · fixed aspect ratio</span></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>27</b><span>projects delivered (REAL number only)</span></div>
+      <div class="stat"><b>1,400 km</b><span>corridors &amp; junctions assessed (REAL)</span></div>
+      <div class="stat"><b>5 countries</b><span>Kenya, Ghana, Ethiopia, Egypt, Somalia</span></div>
+      <div class="stat"><b>2 days</b><span>typical proposal response time</span></div>
+    </div>
+    <span class="note"><b>CHANGED:</b> Headline is now outcome-led (buyer's job, not mission). Old mission line demoted to sub-head. Secondary CTA is a ghost button. Credential badges moved up into hero — no more “certificates on Credentials page” apology. Stat cards ship with REAL numbers or are cut entirely.</span>
+  </div>
+
+  <!-- S2 PILLARS + SERVICES MERGED -->
+  <div class="sec">
+    <span class="sec-tag">S2 · PILLARS + SERVICES (MERGED)</span>
+    <h2>One team for infrastructure, operations and road-user behaviour</h2>
+    <p class="sub">Three pillars. All six service lines nested beneath them.</p>
+    <div class="grid g3" style="margin-top:20px;">
+      <div class="pillar">
+        <div class="icon">icon</div>
+        <h3>Traffic &amp; Mobility</h3>
+        <ul class="plain" style="margin-top:10px;">
+          <li>Traffic engineering &amp; operations — studies, signals, TMP</li>
+          <li>Transport &amp; mobility planning — SUMP, BRT, demand</li>
+          <li>Sustainable &amp; low-emission transport — e-bus, charging, GHG</li>
+        </ul>
+        <p style="margin-top:12px; font-size:12px; font-weight:700;">Explore traffic &amp; mobility →</p>
+      </div>
+      <div class="pillar">
+        <div class="icon">icon</div>
+        <h3>Road Safety</h3>
+        <ul class="plain" style="margin-top:10px;">
+          <li>Road safety engineering — audits, blackspots, safe-system design</li>
+          <li>Data, analytics &amp; advisory — surveys, dashboards, CBA</li>
+        </ul>
+        <p style="margin-top:12px; font-size:12px; font-weight:700;">Explore road safety →</p>
+      </div>
+      <div class="pillar">
+        <div class="icon">icon</div>
+        <h3>Awareness</h3>
+        <ul class="plain" style="margin-top:10px;">
+          <li>Campaigns &amp; behaviour change programmes</li>
+          <li>School programmes &amp; driver training</li>
+        </ul>
+        <p style="margin-top:12px; font-size:12px; font-weight:700;">Explore awareness →</p>
+      </div>
+    </div>
+    <span class="note"><b>CHANGED:</b> Old S2 (3 pillars) + S3 (6 service cards) merged into one section — 9 overlapping choices reduced to 3. The six services live as sub-links inside their pillar card and as a “Services ▾” dropdown in the nav.</span>
+  </div>
+
+  <!-- S3 FEATURED PROJECTS -->
+  <div class="sec">
+    <span class="sec-tag">S3 · FEATURED PROJECTS</span>
+    <div style="display:flex; justify-content:space-between; align-items:baseline;">
+      <h2>Proof of delivery</h2>
+      <span style="font-size:12px; font-weight:700;">All projects →</span>
+    </div>
+    <div class="grid g3" style="margin-top:18px;">
+      <div class="card" style="padding:0;">
+        <div class="img-ph" style="height:130px;"><span>PROJECT PHOTO · lazy</span></div>
+        <div style="padding:14px;">
+          <span class="chip">Traffic</span><span class="chip">PPP</span>
+          <h3 style="margin-top:8px;">Rironi–Nakuru–Mau Summit Road PPP</h3>
+          <p class="sub" style="margin-top:6px;">KeNHA · Forecasts underpinning the corridor's traffic case for PPP financing.</p>
+          <p style="margin-top:10px; font-size:12px; font-weight:700;">Read case study →</p>
+        </div>
+      </div>
+      <div class="card" style="padding:0;">
+        <div class="img-ph" style="height:130px;"><span>PROJECT PHOTO · lazy</span></div>
+        <div style="padding:14px;">
+          <span class="chip">BRT</span><span class="chip">Road safety</span>
+          <h3 style="margin-top:8px;">Nairobi BRT Line 4 (Kifaru)</h3>
+          <p class="sub" style="margin-top:6px;">NaMATA · Service planning &amp; design adopted for the Jogoo Road corridor.</p>
+          <p style="margin-top:10px; font-size:12px; font-weight:700;">Read case study →</p>
+        </div>
+      </div>
+      <div class="card" style="padding:0;">
+        <div class="img-ph" style="height:130px;"><span>PROJECT PHOTO · lazy</span></div>
+        <div style="padding:14px;">
+          <span class="chip">Traffic</span><span class="chip">Safety</span>
+          <h3 style="margin-top:8px;">Kismayo–Baar Sanguuni Road, 60 km</h3>
+          <p class="sub" style="margin-top:6px;">UNOPS · Safety studies enabling reconstruction of a 60 km corridor.</p>
+          <p style="margin-top:10px; font-size:12px; font-weight:700;">Read case study →</p>
+        </div>
+      </div>
+    </div>
+    <span class="note"><b>CHANGED:</b> Card blurbs now state the outcome for the client, not just the activity. Single-column stack on mobile; images lazy-loaded.</span>
+  </div>
+
+  <!-- S4 CLIENTS + QUOTE -->
+  <div class="sec">
+    <span class="sec-tag">S4 · CLIENTS + TESTIMONIAL</span>
+    <h2>Trusted by road authorities and development partners</h2>
+    <div class="grid" style="grid-template-columns:repeat(6,1fr); margin-top:16px;">
+      <div class="img-ph" style="height:52px;"><span>KeNHA · SVG</span></div>
+      <div class="img-ph" style="height:52px;"><span>NaMATA · SVG</span></div>
+      <div class="img-ph" style="height:52px;"><span>AfDB · SVG</span></div>
+      <div class="img-ph" style="height:52px;"><span>World Bank · SVG</span></div>
+      <div class="img-ph" style="height:52px;"><span>UNOPS · SVG</span></div>
+      <div class="img-ph" style="height:52px;"><span>Addis CRA · SVG</span></div>
+    </div>
+    <div class="quote" style="margin-top:20px;">
+      “[One-line client quote on quality / responsiveness of ATRS deliverables.]”
+      <span class="who">[Name, Title] — [Client organisation]</span>
+    </div>
+    <span class="note"><b>NEW:</b> One real client quote added beneath the logo wall — a single attributed sentence outranks every logo. Logos are inline/sprited SVG (no PNG wall).</span>
+  </div>
+
+  <!-- S5 INSIGHTS -->
+  <div class="sec">
+    <span class="sec-tag">S5 · INSIGHTS</span>
+    <h2>Insights</h2>
+    <div class="grid g3" style="margin-top:16px;">
+      <div class="card"><div class="img-ph" style="height:90px;"><span>IMG · lazy</span></div><p style="font-size:13px; font-weight:700; margin-top:10px;">Why developments need a Traffic Impact Assessment</p></div>
+      <div class="card"><div class="img-ph" style="height:90px;"><span>IMG · lazy</span></div><p style="font-size:13px; font-weight:700; margin-top:10px;">Road safety audit stages explained</p></div>
+      <div class="card"><div class="img-ph" style="height:90px;"><span>IMG · lazy</span></div><p style="font-size:13px; font-weight:700; margin-top:10px;">BRT corridor design lessons</p></div>
+    </div>
+  </div>
+
+  <!-- S6 CONVERSION BAND -->
+  <div class="sec" style="background:var(--fill);">
+    <span class="sec-tag">S6 · CONVERSION BAND</span>
+    <div class="grid g2" style="align-items:start;">
+      <div>
+        <h2>Planning a development, tender or corridor study?</h2>
+        <p class="sub" style="margin-top:8px;">Send a brief and get a scoped response from a lead engineer.</p>
+        <div style="display:flex; gap:14px; align-items:center; margin-top:20px;">
+          <div class="img-ph" style="width:64px; height:64px; border-radius:50%; flex:none;"><span>PHOTO</span></div>
+          <div>
+            <p style="font-size:13px; font-weight:700;">Eng. [Lead Engineer Name]</p>
+            <p class="sub" style="font-size:12px;">Responds within 2 business days</p>
+          </div>
+        </div>
+        <div style="margin-top:16px; display:flex; gap:10px;">
+          <span class="badge">EBK Registered</span>
+          <span class="badge">ACEK Member</span>
+        </div>
+      </div>
+      <div class="card" style="background:#fff;">
+        <div class="field">Name</div>
+        <div class="field">Organisation</div>
+        <div class="field">Email</div>
+        <div class="field" style="height:70px;">Brief description of your project / tender</div>
+        <div class="field" style="border-style:dashed;">⬆ Attach ToR / tender docs (optional)</div>
+        <span class="btn" style="width:100%; text-align:center; display:block;">Request a proposal</span>
+      </div>
+    </div>
+    <span class="note"><b>CHANGED:</b> Added named lead engineer with photo + 2-business-day response promise + registration badges beside the CTA. Form trimmed to 4 fields + optional file upload — nothing else required.</span>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div>
+      <h4>ATRS Engineering Consultants Ltd</h4>
+      <p>7th Floor, The Oval, Westlands.<br>P.O. Box 577-00100, Nairobi</p>
+      <p style="margin-top:8px;">proposals@atrs.co.ke</p>
+      <span class="note" style="margin-top:10px;"><b>CHANGED:</b> Branded email replaces atrsengke@gmail.com — a Gmail address undercuts credibility with procurement teams.</span>
+    </div>
+    <div>
+      <h4>Services</h4>
+      <ul><li>Traffic &amp; Mobility</li><li>Road Safety</li><li>Awareness</li></ul>
+      <h4 style="margin-top:16px;">Company</h4>
+      <ul><li>About</li><li>Projects</li><li>Insights</li><li>Credentials</li></ul>
+    </div>
+    <div>
+      <h4>Capability statement</h4>
+      <p style="color:#4b5563;">Everything you need to shortlist us — in one PDF.</p>
+      <div class="field" style="margin-top:10px;">Work email</div>
+      <span class="btn small">Download PDF</span>
+      <p style="margin-top:8px; font-size:10px; color:#6b7280;">Download link sent to your inbox · <u>Privacy notice</u></p>
+    </div>
+    <div>
+      <h4>Follow your field</h4>
+      <p style="color:#4b5563;">Updates only on the topics you pick. Unsubscribe anytime.</p>
+      <div style="margin-top:10px; display:flex; flex-wrap:wrap; gap:6px; font-size:11px; color:#4b5563;">
+        <span style="border:1.5px solid var(--line); padding:3px 9px; border-radius:999px;">☐ Traffic &amp; Mobility</span>
+        <span style="border:1.5px solid var(--line); padding:3px 9px; border-radius:999px;">☐ Road Safety</span>
+        <span style="border:1.5px solid var(--line); padding:3px 9px; border-radius:999px;">☐ Awareness</span>
+      </div>
+      <div class="field" style="margin-top:10px;">Work email</div>
+      <span class="btn small">Subscribe</span>
+      <p style="margin-top:8px; font-size:10px; color:#6b7280;">By subscribing you agree to receive ATRS updates · <u>Privacy notice</u></p>
+      <span class="note" style="margin-top:10px;"><b>CHANGED:</b> Services + Company links merged into one column to make room — capability-statement download and topic subscription now sit side by side as twin capture blocks (same pattern: one line of copy, Work email field, one button, one-line fine print). On mobile they stack, capability statement first.</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PAGE 2: PROJECT PAGE ============ -->
+<div class="page-label">Page 2 — Project Case Study Template (Revised wireframe v2)</div>
+<div class="page">
+
+  <div class="nav">
+    <span class="logo">LOGO ATRS.ENG</span>
+    <span>Services ▾</span><span>Projects</span><span>Insights</span><span>About</span><span>Contact</span>
+    <span class="spacer"></span>
+    <span class="btn small">Request a proposal</span>
+  </div>
+
+  <!-- P1 TITLE -->
+  <div class="sec">
+    <span class="sec-tag">P1 · TITLE BLOCK</span>
+    <p class="sub" style="font-size:11px;">Projects / Roads and BRT / Nairobi BRT Line 4 (Kifaru)</p>
+    <h1 style="font-size:28px; margin-top:8px;">Nairobi BRT Line 4 (Kifaru): Detailed Service Planning and Design</h1>
+    <div style="margin-top:10px;"><span class="chip">BRT</span><span class="chip">Road safety</span><span class="chip">Traffic</span></div>
+  </div>
+
+  <!-- P2 BODY: content + sticky facts -->
+  <div class="sec">
+    <span class="sec-tag">P2–P5 · BODY + STICKY FACT SHEET</span>
+    <div style="display:grid; grid-template-columns:1.8fr 1fr; gap:30px; align-items:start;">
+      <div>
+        <div class="img-ph" style="height:240px;"><span>HERO PHOTO or corridor map · preloaded, fixed ratio</span></div>
+
+        <h2 style="margin-top:26px;">Project description</h2>
+        <p class="sub" style="margin-top:6px;">Integrated BRT planning and design for the Jogoo Road corridor covering traffic and passenger demand assessments, video-based surveys, service operations and road safety.</p>
+
+        <h2 style="margin-top:26px;">ATRS scope</h2>
+        <div class="grid g2" style="margin-top:12px;">
+          <div class="card"><h3>Traffic surveys &amp; demand</h3><p class="sub" style="font-size:12px; margin-top:6px;">RESULT line, e.g. “Identified 40% peak-hour demand underestimate in prior studies.”</p></div>
+          <div class="card"><h3>Road safety &amp; accessibility</h3><p class="sub" style="font-size:12px; margin-top:6px;">RESULT line, e.g. “Redesigned 6 junctions to safe-system standard.”</p></div>
+          <div class="card"><h3>Infrastructure design review</h3><p class="sub" style="font-size:12px; margin-top:6px;">RESULT line — what changed because of the review.</p></div>
+          <div class="card"><h3>Service &amp; operational planning</h3><p class="sub" style="font-size:12px; margin-top:6px;">RESULT line — headway/fleet/capacity outcome.</p></div>
+        </div>
+        <span class="note"><b>CHANGED:</b> Each scope card states a result, not a restated activity.</span>
+
+        <h2 style="margin-top:26px;">Key results</h2>
+        <div class="grid g3" style="margin-top:12px;">
+          <div class="stat"><b>[REAL #]</b><span>metric label</span></div>
+          <div class="stat"><b>[REAL #]</b><span>metric label</span></div>
+          <div class="stat"><b>[REAL #]</b><span>metric label</span></div>
+        </div>
+        <span class="note"><b>RULE:</b> Real numbers only. If no quantifiable result exists, replace this block with one strong client-outcome sentence — never ship placeholders or round guesses.</span>
+
+        <div class="quote" style="margin-top:22px;">
+          “[Short client quote about ATRS's work on this project.]”
+          <span class="who">[Name, Title] — NaMATA</span>
+        </div>
+        <span class="note"><b>NEW:</b> One client quote per case study where obtainable.</span>
+
+        <div class="grid g2" style="margin-top:22px;">
+          <div class="img-ph" style="height:150px;"><span>MAP / FIGURE · lazy</span></div>
+          <div class="img-ph" style="height:150px;"><span>CHART / SURVEY PHOTO · lazy</span></div>
+        </div>
+      </div>
+
+      <!-- sticky fact sheet -->
+      <div>
+        <div class="facts">
+          <h3 style="border-bottom:1.5px solid var(--line); padding-bottom:8px;">Project facts</h3>
+          <dl>
+            <dt>Location</dt><dd>Nairobi, Kenya</dd>
+            <dt>Period</dt><dd>Jul 2024 – Aug 2024</dd>
+            <dt>Client</dt><dd>NaMATA</dd>
+            <dt>Financier</dt><dd>AfDB</dd>
+            <dt>Lead consultant</dt><dd>LOGIT with ITDP</dd>
+            <dt>ATRS role</dt><dd>Traffic &amp; Road Safety Consultant</dd>
+          </dl>
+          <span class="btn" style="width:100%; text-align:center; display:block; margin-top:16px;">Request similar work</span>
+        </div>
+        <span class="note"><b>CHANGED:</b> Fact sheet is <b>position:sticky</b> on desktop — “Request similar work” stays in view for the whole scroll. Collapses above content on mobile.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- P7 RELATED -->
+  <div class="sec">
+    <span class="sec-tag">P6 · RELATED PROJECTS</span>
+    <h2>Related projects</h2>
+    <div class="grid g3" style="margin-top:14px;">
+      <div class="card"><div class="img-ph" style="height:85px;"><span>IMG · lazy</span></div><p style="font-size:12.5px; font-weight:700; margin-top:8px;">Kumasi BRT feasibility</p></div>
+      <div class="card"><div class="img-ph" style="height:85px;"><span>IMG · lazy</span></div><p style="font-size:12.5px; font-weight:700; margin-top:8px;">Addis Ababa BRT B4 &amp; B6</p></div>
+      <div class="card"><div class="img-ph" style="height:85px;"><span>IMG · lazy</span></div><p style="font-size:12.5px; font-weight:700; margin-top:8px;">Cairo BRT transition strategy</p></div>
+    </div>
+  </div>
+
+  <!-- FOOTER (same as homepage) -->
+  <div class="footer">
+    <div>
+      <h4>ATRS Engineering Consultants Ltd</h4>
+      <p>7th Floor, The Oval, Westlands.<br>P.O. Box 577-00100, Nairobi</p>
+      <p style="margin-top:8px;">proposals@atrs.co.ke</p>
+    </div>
+    <div>
+      <h4>Services</h4><ul><li>Traffic &amp; Mobility</li><li>Road Safety</li><li>Awareness</li></ul>
+      <h4 style="margin-top:16px;">Company</h4><ul><li>About</li><li>Projects</li><li>Insights</li><li>Credentials</li></ul>
+    </div>
+    <div>
+      <h4>Capability statement</h4>
+      <p style="color:#4b5563;">Everything you need to shortlist us — in one PDF.</p>
+      <div class="field" style="margin-top:10px;">Work email</div>
+      <span class="btn small">Download PDF</span>
+      <p style="margin-top:8px; font-size:10px; color:#6b7280;">Download link sent to your inbox · <u>Privacy notice</u></p>
+    </div>
+    <div>
+      <h4>Follow your field</h4>
+      <p style="color:#4b5563;">Updates only on the topics you pick. Unsubscribe anytime.</p>
+      <div style="margin-top:10px; display:flex; flex-wrap:wrap; gap:6px; font-size:11px; color:#4b5563;">
+        <span style="border:1.5px solid var(--line); padding:3px 9px; border-radius:999px;">☐ Traffic &amp; Mobility</span>
+        <span style="border:1.5px solid var(--line); padding:3px 9px; border-radius:999px;">☐ Road Safety</span>
+        <span style="border:1.5px solid var(--line); padding:3px 9px; border-radius:999px;">☐ Awareness</span>
+      </div>
+      <div class="field" style="margin-top:10px;">Work email</div>
+      <span class="btn small">Subscribe</span>
+      <p style="margin-top:8px; font-size:10px; color:#6b7280;">By subscribing you agree to receive ATRS updates · <u>Privacy notice</u></p>
+    </div>
+  </div>
+</div>
+
+<!-- PERFORMANCE SPEC -->
+<div class="perf">
+  <h2>Build &amp; Performance Spec (applies to all pages)</h2>
+  <ul>
+    <li><b>Stack:</b> Static-site generation (Astro / Next.js SSG / Eleventy) + headless CMS for Projects &amp; Insights. Served via CDN with African edge presence (e.g. Cloudflare).</li>
+    <li><b>Hero image:</b> AVIF/WebP, ≤150 KB, <code>fetchpriority="high"</code>, preloaded, explicit width/height (zero CLS). No sliders/carousels, no hero video.</li>
+    <li><b>Everything below S2:</b> <code>loading="lazy"</code>. Client logos and pillar icons as inline/sprited SVG.</li>
+    <li><b>Fonts:</b> Body = <code>"Segoe UI","Open Sans",-apple-system,Roboto,Arial,sans-serif</code> · H1 = <code>"Franklin Gothic Medium","Franklin Gothic","Libre Franklin",Arial,sans-serif</code> · H2–H4 = <code>Verdana,Geneva,Tahoma,sans-serif</code>. Segoe UI, Franklin Gothic and Verdana are system fonts (zero download on Windows); self-host only the two web fallbacks — Open Sans (body) and Libre Franklin (H1) — as WOFF2 subsets with <code>font-display:swap</code>. Verdana runs wide: keep secondary headings one step smaller with slight negative letter-spacing.</li>
+    <li><b>Scripts:</b> one analytics tag only. No chat widgets at launch, nothing third-party above the fold.</li>
+    <li><b>Mobile:</b> all card grids collapse to single column; test on throttled 3G/4G mid-range device profile, not just desktop Lighthouse. Targets: LCP &lt; 2.0 s, CLS &lt; 0.05, page weight &lt; 600 KB.</li>
+  </ul>
+</div>
+
+</body>
+</html>
