@@ -317,3 +317,16 @@ footer.site .ft-capture fieldset{border:0;margin:0;padding:0}
 
 .g > .insight{height:100%}
 .insight .btn-case{margin-top:auto}
+
+/* ---------- Social proof strip under hero ---------- */
+.logo-strip{padding:26px 0 22px;background:#fff;border-bottom:1px solid var(--line)}
+.strip-kicker{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--field);text-align:center}
+.logo-strip .logos li{height:64px}
+.logo-strip .logos img{max-height:44px}
+
+.g > .pillar{height:100%}
+a.pillar{text-decoration:none}
+.pillar .btn-case{margin-top:auto}
+
+.g > .svc-card{height:100%}
+.svc-card .btn-case{margin-top:auto}
