@@ -1,0 +1,57 @@
+---
+import Base from '../../layouts/Base.astro';
+const title = 'Traffic Impact Assessment (TIA) in Kenya | ATRS Engineering';
+const desc = 'Traffic impact assessments that get developments approved: video-based surveys, junction capacity analysis, access design and submission to KeNHA, KURA and county authorities.';
+const faqs: [string, string][] = [
+  ['Is a TIA mandatory for my development?', 'Yes, for most developments that add significant traffic to a public road. KeNHA requires a TIA report, including Average Daily Traffic data with a 10-year projection, before approving any new access onto a national trunk road, and county planning departments request TIAs for larger developments during building approval.'],
+  ['Who approves the TIA?', 'The authority responsible for the road your development connects to: KeNHA for national trunk roads, KURA for urban roads, and county planning and roads departments as part of development permission. ATRS prepares the report and drawings and follows the approval through with the authority.'],
+  ['How long does a TIA take?', 'Typically two to four weeks from instruction to report for a standard development; authority review time is additional. Starting while your site layout is still flexible avoids redesign later.'],
+  ['What does a TIA cost?', 'It depends on the number of survey stations, junctions analysed and the approving authority’s requirements, so we scope each study individually. Send your site location and development type and a lead engineer returns an itemised fee within 24 hours.'],
+];
+const ld = [
+  JSON.stringify({ '@context': 'https://schema.org', '@type': 'Service', name: 'Traffic Impact Assessment', provider: { '@type': 'Organization', name: 'ATRS Engineering Consultants Limited' }, areaServed: 'Kenya', description: desc }),
+  JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }),
+];
+---
+<Base title={title} description={desc} path="/services/traffic-impact-assessment/" ld={ld}>
+<section class="hero-bg page-hero">
+  <img class="hero-bg-img" aria-hidden="true" src="/assets/tia-hero-junction-kenya.jpg" alt="" width="1600" height="900" fetchpriority="high" />
+  <div class="w stack" style="gap:16px">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/services/">Services</a> / Traffic Impact Assessment</nav>
+    <span class="chip" style="align-self:flex-start">Traffic</span>
+    <h1 style="max-width:820px">Traffic Impact Assessment (TIA)</h1>
+    <p style="max-width:680px;font-size:1.15rem">The study that gets your development approved: surveys, capacity analysis and access design in the format KeNHA, KURA and county authorities expect.</p>
+  </div>
+</section>
+
+<section class="sec"><div class="w split split-r">
+  <div class="stack">
+    <h2>What you receive</h2>
+    <ol class="deliv" data-stagger>
+      <li><span class="tick" aria-hidden="true"></span><span>Video-based classified traffic counts at every survey station &mdash; auditable evidence reviewers can verify</span></li>
+      <li><span class="tick" aria-hidden="true"></span><span>Trip generation and distribution for your development, with ADT and the 10-year projection KeNHA requires</span></li>
+      <li><span class="tick" aria-hidden="true"></span><span>Junction and access capacity analysis to Highway Capacity Manual methods (SIDRA, VISSIM where needed)</span></li>
+      <li><span class="tick" aria-hidden="true"></span><span>Access and circulation design drawings &mdash; layout, cross-sections and acceleration/deceleration lanes where required</span></li>
+      <li><span class="tick" aria-hidden="true"></span><span>Road safety assessment of accesses, turning movements and pedestrian interactions</span></li>
+      <li><span class="tick" aria-hidden="true"></span><span>Submission pack and approval follow-through with the road authority</span></li>
+    </ol>
+    <h2>How it works</h2>
+    <div class="g g-2" data-stagger>
+      <div class="card"><h3>1. Brief and site review</h3><p class="small">Share your location and development type; we confirm the authority requirements that apply.</p></div>
+      <div class="card"><h3>2. Surveys</h3><p class="small">Video-based counts at the access and affected junctions, scheduled for representative conditions.</p></div>
+      <div class="card"><h3>3. Analysis and design</h3><p class="small">Capacity analysis, trip forecasting and access design, tested against authority standards.</p></div>
+      <div class="card"><h3>4. Report and approval</h3><p class="small">A submission-ready report with drawings, lodged and followed through to approval.</p></div>
+    </div>
+    <h2>Frequently asked questions</h2>
+    <div class="faq">
+      {faqs.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+    </div>
+  </div>
+  <aside class="card sticky-aside" aria-label="Approved TIA case studies"><h2 style="font-size:1.2rem">Approved TIA work</h2>
+    <a href="/projects/community-business-centre-tia/" class="card rel"><strong>Community Business Centre, Magadi Road</strong><span class="small">Kenya | 2023 &middot; ATRS lead consultant</span></a>
+    <a href="/projects/lifestyle-bustani-tia/" class="card rel"><strong>Lifestyle Bustani, B115 Road</strong><span class="small">Kenya | 2024</span></a>
+    <a href="/projects/mai-mahiu-service-station-tia/" class="card rel"><strong>Service Station, Mai Mahiu&ndash;Limuru Highway</strong><span class="small">Kenya | 2022</span></a>
+    <a class="btn" href="/contact/">Request a TIA quote</a>
+  </aside>
+</div></section>
+</Base>
