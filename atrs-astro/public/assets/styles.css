@@ -330,3 +330,6 @@ a.pillar{text-decoration:none}
 
 .g > .svc-card{height:100%}
 .svc-card .btn-case{margin-top:auto}
+
+.g.svc-grid{align-items:stretch}
+.svc-card{display:flex;flex-direction:column;gap:12px}
