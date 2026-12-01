@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 const articles = (await getCollection('articles')).sort((a, b) => +b.data.date - +a.data.date);
 const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-const desc = 'Plain-language guides to traffic impact assessments, road safety audits and blackspot studies — written for the people who commission them.';
+const desc = 'Practical plain-language guides to traffic impact assessments, road safety audits and blackspot studies, written for the people who commission them.';
 ---
 <Base title="Insights | ATRS Engineering Consultants Limited" description={desc} path="/insights/">
 <section class="hero-bg page-hero">
@@ -11,7 +11,7 @@ const desc = 'Plain-language guides to traffic impact assessments, road safety a
   <div class="w stack" style="gap:16px">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Insights</nav>
     <h1>Insights</h1>
-    <p style="max-width:680px;font-size:1.15rem">Plain-language guides to traffic studies, road safety and transport planning &mdash; written for the people who commission them.</p>
+    <p style="max-width:680px;font-size:1.15rem">Practical plain-language guides to traffic studies, road safety and transport planning, written for the people who commission them.</p>
   </div>
 </section>
 <section class="sec"><div class="w g" data-stagger>
@@ -23,7 +23,7 @@ const desc = 'Plain-language guides to traffic impact assessments, road safety a
       <div class="row" style="justify-content:space-between"><span class="chip">{a.data.topic}</span><span class="small">{fmt(a.data.date)}</span></div>
       <h3><a href={`/insights/${a.slug}/`} style="text-decoration:none">{a.data.title}</a></h3>
       <p>{a.data.excerpt}</p>
-      <a class="more" href={`/insights/${a.slug}/`}>Read article <span aria-hidden="true">&rarr;</span></a>
+      <a class="btn-case" href={`/insights/${a.slug}/`}>Read article <span aria-hidden="true">&rarr;</span></a>
     </article>
   ))}
 </div></section>

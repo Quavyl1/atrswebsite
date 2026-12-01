@@ -172,3 +172,20 @@
 document.querySelectorAll('[data-pfilter]').forEach(function(b){b.addEventListener('click',function(){
 document.querySelectorAll('[data-pfilter]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});
 var f=b.dataset.pfilter;cards.forEach(function(c){c.hidden=f!=='all'&&(' '+c.dataset.tags+' ').indexOf(' '+f+' ')===-1;});});});})();
+;(function(){
+  var tiles = [].slice.call(document.querySelectorAll('.prj-tile'));
+  if (!tiles.length) return;
+  function closeAll(except){ tiles.forEach(function(t){ if(t!==except) t.classList.remove('open'); }); }
+  tiles.forEach(function(t){
+    t.addEventListener('click', function(e){
+      if (e.target.closest('a')) return;
+      var opening = !t.classList.contains('open');
+      closeAll(t); t.classList.toggle('open', opening);
+    });
+    t.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t.classList.toggle('open'); }
+      if (e.key === 'Escape') t.classList.remove('open');
+    });
+  });
+  document.addEventListener('click', function(e){ if(!e.target.closest('.prj-tile')) closeAll(); });
+})();

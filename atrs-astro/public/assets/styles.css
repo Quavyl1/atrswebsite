@@ -261,3 +261,59 @@ footer.site .ft-capture fieldset{border:0;margin:0;padding:0}
 :root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}header.site{top:env(safe-area-inset-top,0px)}
 /* ---------- Resources dropdown (compact) ---------- */
 .dd-menu.dd-small{grid-template-columns:1fr;width:min(360px,92vw);left:-60px}
+
+/* ---------- Projects page redesign ---------- */
+.prj-strip{font-size:1.02rem;color:var(--text)}
+.prj-strip strong{color:var(--ink);font-family:'Space Grotesk',sans-serif;font-size:1.15rem}
+.prj-toolbar{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+#prj-search{flex:1 1 260px;max-width:420px;min-height:46px;padding:0 16px;border:1.5px solid var(--line);border-radius:999px;font:inherit;color:var(--ink);background:#fff}
+#prj-search:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px var(--gold-soft)}
+.chip .cnt{display:inline-block;margin-left:6px;font-size:.75rem;opacity:.65}
+.feat{display:grid;grid-template-columns:1.05fr 1fr;gap:28px;align-items:center;padding:24px}
+.feat-media{display:block;border-radius:12px;overflow:hidden}
+.feat-media img{width:100%;height:100%;min-height:240px;object-fit:cover;display:block;transition:transform .5s ease}
+.feat:hover .feat-media img{transform:scale(1.04)}
+.compact{text-decoration:none;color:inherit;transition:border-color .25s,transform .25s,box-shadow .25s}
+.compact:hover{border-color:var(--ink);transform:translateY(-3px);box-shadow:0 12px 26px rgba(20,32,46,.1)}
+.compact h3{font-size:1.02rem;line-height:1.3}
+.compact .card-media{aspect-ratio:16/9}
+.clamp2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.group-h{font-size:1.35rem}
+.prj-item[hidden],[data-group][hidden]{display:none!important}
+@media (max-width:860px){.feat{grid-template-columns:1fr;padding:16px}.feat-media img{min-height:180px}}
+
+.btn-case{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;min-height:42px;padding:0 20px;border:2px solid var(--gold);border-radius:999px;font-weight:700;font-size:.95rem;color:var(--ink);background:transparent;text-decoration:none;transition:background .25s,border-color .25s,transform .25s}
+.feat .btn-case:hover,.compact:hover .btn-case{background:var(--gold);transform:translateY(-1px)}
+.prj-num{font-family:'Space Grotesk',sans-serif;font-size:1.3rem;color:var(--ink)}
+
+.compact .btn-case{margin-top:auto}
+#prj-expand{border-radius:999px}
+
+.g > .compact{height:100%}
+.compact .clamp2{min-height:2.6em}
+
+#proof .card{height:100%}
+#proof .btn-case{margin-top:auto}
+
+/* ---------- Proof-of-delivery photo tiles ---------- */
+.prj-tile{position:relative;border-radius:var(--radius);overflow:hidden;cursor:pointer;aspect-ratio:16/11;background:var(--ink)}
+.prj-tile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.prj-tile:hover img,.prj-tile.open img{transform:scale(1.05)}
+.tile-hint{position:absolute;right:14px;bottom:14px;width:36px;height:36px;border-radius:50%;background:var(--gold);color:var(--ink);display:grid;place-items:center;font-weight:700;font-size:1.3rem;transition:opacity .3s,transform .3s}
+.tile-overlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding:20px;background:linear-gradient(to top,rgba(14,24,36,.94) 0%,rgba(14,24,36,.55) 55%,rgba(14,24,36,.08) 100%);opacity:0;transform:translateY(14px);transition:opacity .35s ease,transform .35s ease}
+.tile-overlay h3{color:#fff;font-size:1.15rem}
+.tile-overlay .small{color:#C9D1DC}
+.tile-overlay .chip{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.4)}
+.tile-overlay .btn-case{color:#fff;margin-top:4px}
+.tile-overlay .btn-case:hover{background:var(--gold);color:var(--ink)}
+.prj-tile.open .tile-overlay,.prj-tile:focus-within .tile-overlay{opacity:1;transform:none}
+.prj-tile.open .tile-hint{opacity:0;transform:rotate(45deg)}
+@media (hover:hover) and (pointer:fine){.prj-tile:hover .tile-overlay{opacity:1;transform:none}.prj-tile:hover .tile-hint{opacity:0}}
+@media (prefers-reduced-motion: reduce){.tile-overlay,.prj-tile img,.tile-hint{transition:none}}
+
+.tile-bar{position:absolute;left:0;right:0;bottom:0;padding:14px 58px 14px 18px;background:linear-gradient(to top,rgba(14,24,36,.88) 0%,rgba(14,24,36,.45) 70%,rgba(14,24,36,0) 100%);color:#fff;font-weight:700;font-size:1.02rem;line-height:1.3;transition:opacity .3s ease}
+.prj-tile.open .tile-bar,.prj-tile:focus-within .tile-bar{opacity:0}
+@media (hover:hover) and (pointer:fine){.prj-tile:hover .tile-bar{opacity:0}}
+
+.g > .insight{height:100%}
+.insight .btn-case{margin-top:auto}
