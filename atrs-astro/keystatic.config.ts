@@ -45,6 +45,13 @@ export default config({
           }),
           { label: 'ATRS scope', itemLabel: p => p.fields.title.value },
         ),
+        techQA: fields.array(
+          fields.object({
+            q: fields.text({ label: 'Technical question' }),
+            a: fields.text({ label: 'Answer', multiline: true }),
+          }),
+          { label: 'Technical questions, answered', itemLabel: p => p.fields.q.value },
+        ),
         keyPersonnel: fields.checkbox({ label: 'Key personnel experience (not an ATRS contract)' }),
         featured: fields.checkbox({ label: 'Featured on homepage' }),
         order: fields.integer({ label: 'Sort order', defaultValue: 99 }),

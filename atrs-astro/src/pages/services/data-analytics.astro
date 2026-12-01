@@ -1,7 +1,14 @@
 ---
 import Base from '../../layouts/Base.astro';
 import main from '../../html/svc-data-analytics.html?raw';
+const title = "Data, Analytics and Advisory | ATRS";
+const desc = "Transport data collection, dashboards, CBA, HDM-4 and PPP analysis, and technical advisory.";
+const faqs = [...main.matchAll(/<details><summary>(.*?)<\/summary><p>(.*?)<\/p><\/details>/gs)].map((m) => [m[1], m[2].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()]);
+const ld = [
+  JSON.stringify({ '@context': 'https://schema.org', '@type': 'Service', name: "Data, Analytics and Advisory", serviceType: "Data, Analytics and Advisory", description: desc, areaServed: 'Kenya', provider: { '@type': 'Organization', '@id': 'https://atrseng.co.ke/#org', name: 'ATRS Engineering Consultants Limited' } }),
+  JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }),
+];
 ---
-<Base title="Data, Analytics and Advisory | ATRS" description="Transport data collection, performance dashboards, CBA, PPP and HDM-4 analysis, and technical advisory." path="/services/data-analytics/">
+<Base title={title} description={desc} path="/services/data-analytics/" ld={ld}>
   <Fragment set:html={main} />
 </Base>

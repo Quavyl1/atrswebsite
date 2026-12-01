@@ -9,7 +9,12 @@ const { article } = Astro.props;
 const { Content } = await article.render();
 const d = article.data;
 const fmt = (x: Date) => x.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Article', headline: d.title, datePublished: d.date.toISOString().slice(0, 10), author: { '@type': 'Organization', name: 'ATRS Engineering Consultants Limited' } });
+const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Article', headline: d.title, description: d.excerpt,
+  image: d.image ? 'https://atrseng.co.ke' + d.image : 'https://atrseng.co.ke/og-image.jpg',
+  datePublished: d.date.toISOString().slice(0, 10), dateModified: d.date.toISOString().slice(0, 10),
+  inLanguage: 'en', mainEntityOfPage: 'https://atrseng.co.ke/insights/' + article.slug + '/',
+  author: { '@type': 'Organization', '@id': 'https://atrseng.co.ke/#org', name: 'ATRS Engineering Consultants Limited' },
+  publisher: { '@type': 'Organization', '@id': 'https://atrseng.co.ke/#org', name: 'ATRS Engineering Consultants Limited', logo: { '@type': 'ImageObject', url: 'https://atrseng.co.ke/icon-512.png' } } });
 ---
 <Base title={`${d.title} | ATRS`} description={d.excerpt} path={`/insights/${article.slug}/`} ld={[ld]}>
 <div class="progress" aria-hidden="true"><span></span></div>

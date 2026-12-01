@@ -1,7 +1,14 @@
 ---
 import Base from '../../layouts/Base.astro';
 import main from '../../html/svc-traffic-engineering.html?raw';
+const title = "Traffic Engineering and Operations | ATRS";
+const desc = "Traffic studies, video-based surveys, signal and junction design and construction traffic management plans in Kenya and East Africa.";
+const faqs = [...main.matchAll(/<details><summary>(.*?)<\/summary><p>(.*?)<\/p><\/details>/gs)].map((m) => [m[1], m[2].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()]);
+const ld = [
+  JSON.stringify({ '@context': 'https://schema.org', '@type': 'Service', name: "Traffic Engineering and Operations", serviceType: "Traffic Engineering and Operations", description: desc, areaServed: 'Kenya', provider: { '@type': 'Organization', '@id': 'https://atrseng.co.ke/#org', name: 'ATRS Engineering Consultants Limited' } }),
+  JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }),
+];
 ---
-<Base title="Traffic Engineering and Operations | ATRS" description="Traffic studies, video-based surveys, signal and junction design (HCM, SIDRA, VISSIM) and construction traffic management plans in Kenya and East Africa." path="/services/traffic-engineering/">
+<Base title={title} description={desc} path="/services/traffic-engineering/" ld={ld}>
   <Fragment set:html={main} />
 </Base>

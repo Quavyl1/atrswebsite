@@ -18,6 +18,7 @@ const projects = defineCollection({
     image: z.string().optional(),
     imageAlt: z.string().optional(),
     scope: z.array(z.object({ title: z.string(), outcome: z.string() })).default([]),
+    techQA: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
     keyPersonnel: z.boolean().default(false),
     featured: z.boolean().default(false),
     order: z.number().default(99),

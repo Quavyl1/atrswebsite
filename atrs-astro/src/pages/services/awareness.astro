@@ -1,7 +1,14 @@
 ---
 import Base from '../../layouts/Base.astro';
 import main from '../../html/svc-awareness.html?raw';
+const title = "Awareness and Behaviour Change | ATRS";
+const desc = "Road safety campaigns, school programmes and driver training that change road-user behaviour.";
+const faqs = [...main.matchAll(/<details><summary>(.*?)<\/summary><p>(.*?)<\/p><\/details>/gs)].map((m) => [m[1], m[2].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()]);
+const ld = [
+  JSON.stringify({ '@context': 'https://schema.org', '@type': 'Service', name: "Awareness and Behaviour Change", serviceType: "Awareness and Behaviour Change", description: desc, areaServed: 'Kenya', provider: { '@type': 'Organization', '@id': 'https://atrseng.co.ke/#org', name: 'ATRS Engineering Consultants Limited' } }),
+  JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }),
+];
 ---
-<Base title="Awareness and Behaviour Change | ATRS" description="Road safety campaigns, school programmes and driver training that change road-user behaviour \u2014 paired with engineering evidence." path="/services/awareness/">
+<Base title={title} description={desc} path="/services/awareness/" ld={ld}>
   <Fragment set:html={main} />
 </Base>

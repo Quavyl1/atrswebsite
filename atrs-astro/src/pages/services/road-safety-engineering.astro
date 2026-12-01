@@ -1,7 +1,14 @@
 ---
 import Base from '../../layouts/Base.astro';
 import main from '../../html/svc-road-safety-engineering.html?raw';
+const title = "Road Safety Engineering | ATRS";
+const desc = "Independent road safety audits, blackspot studies and safe-system design for roads, corridors and BRT infrastructure.";
+const faqs = [...main.matchAll(/<details><summary>(.*?)<\/summary><p>(.*?)<\/p><\/details>/gs)].map((m) => [m[1], m[2].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()]);
+const ld = [
+  JSON.stringify({ '@context': 'https://schema.org', '@type': 'Service', name: "Road Safety Engineering", serviceType: "Road Safety Engineering", description: desc, areaServed: 'Kenya', provider: { '@type': 'Organization', '@id': 'https://atrseng.co.ke/#org', name: 'ATRS Engineering Consultants Limited' } }),
+  JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }),
+];
 ---
-<Base title="Road Safety Engineering | ATRS" description="Independent road safety audits at every stage, blackspot studies and safe-system design for roads, corridors and BRT infrastructure." path="/services/road-safety-engineering/">
+<Base title={title} description={desc} path="/services/road-safety-engineering/" ld={ld}>
   <Fragment set:html={main} />
 </Base>

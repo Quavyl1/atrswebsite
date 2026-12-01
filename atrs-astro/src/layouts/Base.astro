@@ -4,6 +4,13 @@ import bandHtml from '../html/band.html?raw';
 import footHtml from '../html/foot.html?raw';
 export interface Props { title: string; description: string; path: string; ld?: string[]; showBand?: boolean }
 const { title, description, path, ld = [], showBand = true } = Astro.props;
+const SEG: Record<string, string> = { services: 'Services', projects: 'Projects', insights: 'Insights', about: 'About', partner: 'Partner with us', contact: 'Contact', credentials: 'Credentials', privacy: 'Privacy notice', terms: 'Terms of use' };
+const segs = path.split('/').filter(Boolean);
+const crumbs = [{ name: 'Home', item: 'https://atrseng.co.ke/' }];
+let acc = '';
+segs.forEach((s, i) => { acc += '/' + s; crumbs.push({ name: i === segs.length - 1 ? title.split('|')[0].trim() : (SEG[s] || s), item: 'https://atrseng.co.ke' + acc + '/' }); });
+const breadcrumbLd = segs.length ? JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: c.item })) }) : '';
+const allLd = breadcrumbLd ? [breadcrumbLd, ...ld] : ld;
 const url = 'https://atrseng.co.ke' + path;
 ---
 <!doctype html>
@@ -22,7 +29,7 @@ const url = 'https://atrseng.co.ke' + path;
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="stylesheet" href="/assets/styles.css?v=12" />
-{ld.map((j) => <script type="application/ld+json" set:html={j} />)}
+{allLd.map((j) => <script type="application/ld+json" set:html={j} />)}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>

@@ -1,7 +1,14 @@
 ---
 import Base from '../../layouts/Base.astro';
 import main from '../../html/svc-low-emission-transport.html?raw';
+const title = "Sustainable and Low-Emission Transport | ATRS";
+const desc = "E-bus feasibility, charging and depot planning, fleet transition and GHG assessment.";
+const faqs = [...main.matchAll(/<details><summary>(.*?)<\/summary><p>(.*?)<\/p><\/details>/gs)].map((m) => [m[1], m[2].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()]);
+const ld = [
+  JSON.stringify({ '@context': 'https://schema.org', '@type': 'Service', name: "Sustainable and Low-Emission Transport", serviceType: "Sustainable and Low-Emission Transport", description: desc, areaServed: 'Kenya', provider: { '@type': 'Organization', '@id': 'https://atrseng.co.ke/#org', name: 'ATRS Engineering Consultants Limited' } }),
+  JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }),
+];
 ---
-<Base title="Sustainable and Low-Emission Transport | ATRS" description="E-bus feasibility, charging and depot planning, fleet transition and GHG assessment for low-emission transport." path="/services/low-emission-transport/">
+<Base title={title} description={desc} path="/services/low-emission-transport/" ld={ld}>
   <Fragment set:html={main} />
 </Base>

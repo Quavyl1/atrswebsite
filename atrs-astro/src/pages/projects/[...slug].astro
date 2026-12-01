@@ -13,6 +13,7 @@ const i = all.findIndex((p) => p.slug === project.slug);
 const prev = all[(i - 1 + all.length) % all.length];
 const next = all[(i + 1) % all.length];
 const desc = d.summary;
+const ldExtra = d.techQA.length ? [JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: d.techQA.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) })] : [];
 const facts: [string, string][] = [
   ['Location', d.location], ['Period', d.period], ['Client', d.client],
   ...(d.financier ? [['Financier', d.financier] as [string, string]] : []),
@@ -20,7 +21,7 @@ const facts: [string, string][] = [
   [d.keyPersonnel ? 'Role' : 'ATRS role', d.role],
 ];
 ---
-<Base title={`${d.title} | ATRS`} description={desc} path={`/projects/${project.slug}/`}>
+<Base title={`${d.title} | ATRS`} description={desc} path={`/projects/${project.slug}/`} ld={ldExtra}>
 <div class="progress" aria-hidden="true"><span></span></div>
 <section class="sec alt"><div class="w stack" style="gap:16px">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/projects/">Projects</a> / {d.title}</nav>
@@ -39,6 +40,12 @@ const facts: [string, string][] = [
     <div class="g g-2" data-stagger>
       {d.scope.map((s) => <div class="card"><h3>{s.title}</h3><p class="small">{s.outcome}</p></div>)}
     </div>
+    {d.techQA.length > 0 && <>
+      <h2>Technical questions this project answers</h2>
+      <div class="faq">
+        {d.techQA.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+      </div>
+    </>}
   </div>
   <aside class="card sticky-aside" aria-label="Project facts"><h2 style="font-size:1.2rem">Project facts</h2>
     <dl class="facts">{facts.map(([k, v]) => <><dt>{k}</dt><dd>{v}</dd></>)}</dl>
