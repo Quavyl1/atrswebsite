@@ -12,7 +12,7 @@ export default defineConfig({
     react(),
     markdoc(),
     sanity({
-      projectId: 'oot573zw7',
+      projectId: 'j1m62ej1',
       dataset: 'production',
       studioBasePath: '/studio',
       useCdn: false,
