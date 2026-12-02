@@ -157,7 +157,27 @@
       button.disabled = true; say('Sending...', 'ok');
       fetch(SB + table, { method: 'POST', headers: { 'apikey': KEY, 'Authorization': 'Bearer ' + KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' }, body: JSON.stringify(data) })
         .then(function (r) {
-          if (r.ok) { form.reset(); say(kind === 'proposal' ? 'Thank you. A lead engineer will reply within 24 hours. If you have ToR or tender documents, please email them to info@atrseng.co.ke.' : kind === 'capability' ? 'Thank you. The download link is on its way to your inbox.' : 'Thank you. You are subscribed.', 'ok'); }
+          if (r.ok) {
+            form.reset();
+            if (kind === 'proposal') {
+              say('Thank you. A lead engineer will reply within 24 hours. If you have ToR or tender documents, please email them to info@atrseng.co.ke.', 'ok');
+            } else if (kind === 'capability') {
+              say('Thank you! Your download is starting now...', 'ok');
+              try {
+                var dl = document.createElement('a');
+                dl.href = '/capability-statement.pdf';
+                dl.download = 'ATRS-Capability-Statement.pdf';
+                dl.target = '_blank';
+                document.body.appendChild(dl);
+                dl.click();
+                setTimeout(function () { document.body.removeChild(dl); }, 500);
+              } catch (e) {
+                window.open('/capability-statement.pdf', '_blank');
+              }
+            } else {
+              say('Thank you. You are subscribed.', 'ok');
+            }
+          }
           else if (r.status === 409) { say('This email is already subscribed.', 'ok'); form.reset(); }
           else { say('Something went wrong. Please try again or email us directly.', 'err'); }
         })

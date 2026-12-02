@@ -1,0 +1,87 @@
+---
+import Base from '../layouts/Base.astro';
+
+const title = 'Download Capability Statement (PDF) | ATRS Engineering';
+const desc = 'Download the ATRS Engineering Consultants Limited capability statement: verified project track record, 7 technical service offerings, compliance details, and key personnel profiles in one PDF.';
+---
+<Base title={title} description={desc} path="/capability-statement/">
+<section class="hero-bg page-hero">
+  <img class="hero-bg-img" aria-hidden="true" src="/assets/atrs-engineers-reviewing-road-drawings-nairobi.jpg" alt="" width="1600" height="900" fetchpriority="high" />
+  <div class="w stack" style="gap:16px">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Capability Statement</nav>
+    <span class="chip" style="align-self:flex-start">Official Document</span>
+    <h1 style="max-width:820px">ATRS Capability Statement</h1>
+    <p style="max-width:680px;font-size:1.15rem">Everything road authorities, developers, and lead consultants need to shortlist ATRS in one comprehensive, shareable PDF.</p>
+  </div>
+</section>
+
+<section class="sec"><div class="w split split-r">
+  <div class="stack" style="gap:24px">
+    <h2>What is inside the capability statement</h2>
+    <p>The ATRS Capability Statement is compiled specifically for procurement panels, bid managers, and private developers evaluating consultant shortlists. It provides verified evidence of our technical capacity across three pillars: Awareness, Traffic, and Road Safety.</p>
+
+    <ol class="deliv" data-stagger>
+      <li>
+        <span class="tick" aria-hidden="true"></span>
+        <span><strong>7 Technical Service Lines</strong> &mdash; Comprehensive methodology and deliverable breakdowns across Traffic Engineering, TIA, Road Safety Audits, BRT Mobility, Low-Emission Transport, and Data Analytics.</span>
+      </li>
+      <li>
+        <span class="tick" aria-hidden="true"></span>
+        <span><strong>Verified Project Track Record</strong> &mdash; Key details, scopes, and outcomes from flagship assignments including the Rironi&ndash;Mau Summit PPP (KeNHA), Nairobi BRT Line 4 (NaMATA), and Kismayo Corridor (UNOPS).</span>
+      </li>
+      <li>
+        <span class="tick" aria-hidden="true"></span>
+        <span><strong>Commercial TIA Portfolio</strong> &mdash; Approved traffic impact assessments for major commercial centres, residential masterplans, and highway fuel service stations.</span>
+      </li>
+      <li>
+        <span class="tick" aria-hidden="true"></span>
+        <span><strong>Regional Advisory Experience</strong> &mdash; Team project credentials spanning Kenya, Somalia, Ghana, Ethiopia, Egypt, Tanzania, and Rwanda.</span>
+      </li>
+      <li>
+        <span class="tick" aria-hidden="true"></span>
+        <span><strong>Statutory Compliance &amp; Credentials</strong> &mdash; Company registration, KRA tax compliance, engineering board associations, and our 24-hour proposal turnaround commitment.</span>
+      </li>
+    </ol>
+
+    <div class="card" style="background:var(--gold-soft);border-color:var(--gold);padding:20px">
+      <h3 style="font-size:1.1rem;margin-bottom:6px">Looking to partner on a tender?</h3>
+      <p class="small">We regularly join consortia as specialist traffic and road safety subconsultants for development-bank funded programmes. If you have an active tender or ToR, you can also <a href="/partner/">explore partnership models</a> or <a href="/contact/">send your brief directly</a>.</p>
+    </div>
+  </div>
+
+  <aside class="card sticky-aside" style="top:100px" aria-label="Download capability statement">
+    <div class="stack" style="gap:14px">
+      <div style="display:flex;align-items:center;gap:10px">
+        <span class="ico" style="width:40px;height:40px;flex:none" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        </span>
+        <div>
+          <h2 style="font-size:1.15rem;margin:0">Get the PDF Document</h2>
+          <p class="small" style="color:var(--field)">Instant browser download</p>
+        </div>
+      </div>
+
+      <p class="small">Enter your work email below to download the official ATRS Capability Statement instantly.</p>
+
+      <form class="card" data-form="capability" action="/api/capability/" method="post" novalidate style="border:none;padding:0;background:transparent;gap:12px">
+        <div class="field">
+          <label for="cap-email-input">Work email</label>
+          <input id="cap-email-input" name="email" type="email" autocomplete="email" placeholder="you@company.com" required style="width:100%" />
+        </div>
+        <p class="hp" aria-hidden="true"><label>Leave empty<input type="text" name="website" tabindex="-1" autocomplete="off" /></label></p>
+        <button class="btn" type="submit" style="width:100%;justify-content:center">Download PDF (Instant)</button>
+        <p class="small" style="color:var(--field);font-size:0.8rem">Instant download upon submit. We respect your privacy &mdash; read our <a href="/privacy/">privacy notice</a>.</p>
+        <p class="status" role="status" aria-live="polite" data-status></p>
+      </form>
+
+      <div style="border-top:1px solid var(--line);padding-top:12px;margin-top:6px">
+        <p class="small" style="color:var(--text)">
+          <strong>File format:</strong> PDF (Printable)<br>
+          <strong>Pages:</strong> Summary overview &amp; project index<br>
+          <strong>Updated:</strong> Current 2026 Edition
+        </p>
+      </div>
+    </div>
+  </aside>
+</div></section>
+</Base>
