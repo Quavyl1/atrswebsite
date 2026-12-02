@@ -5,36 +5,42 @@ import { sanityClient } from '../../sanity/client';
 
 export const prerender = false;
 
-// 1. Attempt to fetch live articles from Sanity
+// 1. Fetch live articles from Sanity (ordered by pinned/featured first, then publication date)
 let sanityArticles: any[] = [];
 try {
   sanityArticles = await sanityClient.fetch(`
-    *[_type == "article" && defined(slug.current)] | order(date desc) {
+    *[_type == "article" && defined(slug.current)] | order(featured desc, date desc) {
       title,
       "slug": slug.current,
       date,
       topic,
+      serviceOffering,
       excerpt,
+      featured,
       "image": image.asset->url,
-      "imageAlt": image.alt
+      "imageAlt": image.alt,
+      "author": coalesce(author->name, authorName, "Eng. Derrick — ATRS Engineering")
     }
   `);
 } catch (err) {
   sanityArticles = [];
 }
 
-// 2. Fetch local markdown articles as fallback/baseline
+// 2. Fetch local markdown articles as baseline/fallback
 const localArticles = (await getCollection('articles')).map((a) => ({
   title: a.data.title,
   slug: a.slug,
   date: a.data.date,
   topic: a.data.topic,
+  serviceOffering: null,
   excerpt: a.data.excerpt,
+  featured: false,
   image: a.data.image,
   imageAlt: a.data.imageAlt,
+  author: 'Eng. Derrick — ATRS Engineering',
 }));
 
-// If Sanity has articles, display them; otherwise fallback to local seed articles
+// If Sanity has articles, display them; otherwise fallback to local articles
 const articles = sanityArticles && sanityArticles.length > 0
   ? sanityArticles.map((a) => ({ ...a, date: new Date(a.date) }))
   : localArticles.sort((a, b) => +b.date - +a.date);
@@ -49,24 +55,34 @@ const desc = 'Practical plain-language guides to traffic impact assessments, roa
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Insights</nav>
     <h1>Insights</h1>
     <p style="max-width:680px;font-size:1.15rem">Practical plain-language guides to traffic studies, road safety and transport planning, written for the people who commission them.</p>
-    <div style="margin-top:4px">
-      <a href="/studio" class="small" style="color:#C9D1DC;text-decoration:none;font-weight:600;display:inline-flex;align-items:center;gap:6px">
-        <span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold)"></span>
-        Author Studio &rarr;
-      </a>
-    </div>
   </div>
 </section>
 <section class="sec"><div class="w g" data-stagger>
   {articles.map((a) => (
-    <article class="card insight">
+    <article class={`card insight ${a.featured ? 'is-featured-article' : ''}`} style={a.featured ? 'border: 2px solid var(--gold); position: relative;' : ''}>
+      {a.featured && (
+        <span class="chip" style="position:absolute;top:12px;right:12px;z-index:2;background:var(--gold);color:var(--ink);font-weight:700;border:none;box-shadow:0 2px 6px rgba(0,0,0,0.15)">
+          📌 Pinned
+        </span>
+      )}
       {a.image
         ? <div class="card-media"><img src={a.image} alt={a.imageAlt || a.title} width="800" height="450" loading="lazy" /></div>
         : <div class="card-media" aria-hidden="true"><span>Article image to be added</span></div>}
-      <div class="row" style="justify-content:space-between"><span class="chip">{a.topic}</span><span class="small">{fmt(a.date)}</span></div>
+      <div class="row" style="justify-content:space-between;margin-top:4px">
+        <span class="chip">{a.topic}</span>
+        <span class="small">{fmt(a.date)}</span>
+      </div>
+      {a.serviceOffering && (
+        <p class="small" style="color:var(--gold-dark, #8A6500);font-weight:600;margin-top:2px">
+          {a.serviceOffering}
+        </p>
+      )}
       <h3><a href={`/insights/${a.slug}/`} style="text-decoration:none">{a.title}</a></h3>
       <p>{a.excerpt}</p>
-      <a class="btn-case" href={`/insights/${a.slug}/`}>Read article <span aria-hidden="true">&rarr;</span></a>
+      <div class="row" style="justify-content:space-between;align-items:center;margin-top:auto;padding-top:12px">
+        <span class="small" style="color:var(--field)">{a.author}</span>
+        <a class="btn-case" href={`/insights/${a.slug}/`}>Read article <span aria-hidden="true">&rarr;</span></a>
+      </div>
     </article>
   ))}
 </div></section>

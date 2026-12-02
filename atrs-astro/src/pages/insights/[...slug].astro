@@ -18,9 +18,14 @@ if (slug) {
         "slug": slug.current,
         date,
         topic,
+        serviceOffering,
         excerpt,
+        featured,
         "image": image.asset->url,
         "imageAlt": image.alt,
+        "author": coalesce(author->name, authorName, "Eng. Derrick — ATRS Engineering"),
+        "authorRole": author->role,
+        "authorAvatar": author->avatar.asset->url,
         body
       }`,
       { slug }
@@ -55,6 +60,8 @@ const articleData = isSanity ? sanityArticle : localArticle.data;
 const fmt = (x: any) => (x instanceof Date ? x : new Date(x)).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 const pubDate = articleData.date ? (articleData.date instanceof Date ? articleData.date.toISOString().slice(0, 10) : new Date(articleData.date).toISOString().slice(0, 10)) : '';
 
+const authorName = articleData.author || 'Eng. Derrick — ATRS Engineering';
+
 const ld = JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'Article',
@@ -65,7 +72,7 @@ const ld = JSON.stringify({
   dateModified: pubDate,
   inLanguage: 'en',
   mainEntityOfPage: 'https://atrseng.co.ke/insights/' + slug + '/',
-  author: { '@type': 'Organization', '@id': 'https://atrseng.co.ke/#org', name: 'ATRS Engineering Consultants Limited' },
+  author: { '@type': 'Person', name: authorName },
   publisher: { '@type': 'Organization', '@id': 'https://atrseng.co.ke/#org', name: 'ATRS Engineering Consultants Limited', logo: { '@type': 'ImageObject', url: 'https://atrseng.co.ke/icon-512.png' } }
 });
 ---
@@ -73,11 +80,33 @@ const ld = JSON.stringify({
 <div class="progress" aria-hidden="true"><span></span></div>
 <section class="sec alt"><div class="w stack" style="gap:16px">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/insights/">Insights</a> / {articleData.title}</nav>
-  <div class="row"><span class="chip">{articleData.topic}</span><span class="small">{fmt(articleData.date)}</span></div>
-  <h1 style="max-width:820px">{articleData.title}</h1>
+  <div class="row" style="align-items:center;gap:10px">
+    <span class="chip">{articleData.topic}</span>
+    {articleData.featured && (
+      <span class="chip" style="background:var(--gold);color:var(--ink);font-weight:700;border:none">
+        📌 Pinned Article
+      </span>
+    )}
+    <span class="small">{fmt(articleData.date)}</span>
+  </div>
+  <h1 style="max-width:860px">{articleData.title}</h1>
+  {articleData.serviceOffering && (
+    <p class="small" style="color:var(--gold);font-weight:600">
+      Capability: {articleData.serviceOffering}
+    </p>
+  )}
+  <div class="row" style="align-items:center;gap:12px;margin-top:6px">
+    {articleData.authorAvatar && (
+      <img src={articleData.authorAvatar} alt={authorName} class="avatar" style="width:40px;height:40px" />
+    )}
+    <div>
+      <p class="small" style="font-weight:700;color:var(--ink)">{authorName}</p>
+      {articleData.authorRole && <p class="small" style="color:var(--field)">{articleData.authorRole}</p>}
+    </div>
+  </div>
 </div></section>
 <section class="sec"><div class="w stack" style="max-width:760px;margin:0 auto">
   {isSanity ? <PortableBody value={articleData.body} client:load /> : (ContentComponent && <ContentComponent />)}
-  <p><a class="more" href="/insights/">&larr; All insights</a></p>
+  <p style="margin-top:24px"><a class="more" href="/insights/">&larr; All insights</a></p>
 </div></section>
 </Base>
