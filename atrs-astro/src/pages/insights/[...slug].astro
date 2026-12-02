@@ -1,30 +1,83 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { getCollection } from 'astro:content';
-export async function getStaticPaths() {
-  const articles = await getCollection('articles');
-  return articles.map((a) => ({ params: { slug: a.slug }, props: { article: a } }));
+import { getEntry } from 'astro:content';
+import { sanityClient } from '../../sanity/client';
+import PortableBody from '../../components/PortableBody';
+
+export const prerender = false;
+
+const { slug } = Astro.params;
+
+// 1. Check Sanity first
+let sanityArticle: any = null;
+if (slug) {
+  try {
+    sanityArticle = await sanityClient.fetch(
+      `*[_type == "article" && slug.current == $slug][0] {
+        title,
+        "slug": slug.current,
+        date,
+        topic,
+        excerpt,
+        "image": image.asset->url,
+        "imageAlt": image.alt,
+        body
+      }`,
+      { slug }
+    );
+  } catch (err) {
+    sanityArticle = null;
+  }
 }
-const { article } = Astro.props;
-const { Content } = await article.render();
-const d = article.data;
-const fmt = (x: Date) => x.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Article', headline: d.title, description: d.excerpt,
-  image: d.image ? 'https://atrseng.co.ke' + d.image : 'https://atrseng.co.ke/og-image.jpg',
-  datePublished: d.date.toISOString().slice(0, 10), dateModified: d.date.toISOString().slice(0, 10),
-  inLanguage: 'en', mainEntityOfPage: 'https://atrseng.co.ke/insights/' + article.slug + '/',
+
+// 2. If not in Sanity, check local markdown articles
+let localArticle: any = null;
+let ContentComponent: any = null;
+
+if (!sanityArticle && slug) {
+  try {
+    localArticle = await getEntry('articles', slug);
+    if (localArticle) {
+      const rendered = await localArticle.render();
+      ContentComponent = rendered.Content;
+    }
+  } catch (err) {
+    localArticle = null;
+  }
+}
+
+if (!sanityArticle && !localArticle) {
+  return Astro.redirect('/404');
+}
+
+const isSanity = !!sanityArticle;
+const articleData = isSanity ? sanityArticle : localArticle.data;
+const fmt = (x: any) => (x instanceof Date ? x : new Date(x)).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const pubDate = articleData.date ? (articleData.date instanceof Date ? articleData.date.toISOString().slice(0, 10) : new Date(articleData.date).toISOString().slice(0, 10)) : '';
+
+const ld = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: articleData.title,
+  description: articleData.excerpt,
+  image: articleData.image ? (articleData.image.startsWith('http') ? articleData.image : 'https://atrseng.co.ke' + articleData.image) : 'https://atrseng.co.ke/og-image.jpg',
+  datePublished: pubDate,
+  dateModified: pubDate,
+  inLanguage: 'en',
+  mainEntityOfPage: 'https://atrseng.co.ke/insights/' + slug + '/',
   author: { '@type': 'Organization', '@id': 'https://atrseng.co.ke/#org', name: 'ATRS Engineering Consultants Limited' },
-  publisher: { '@type': 'Organization', '@id': 'https://atrseng.co.ke/#org', name: 'ATRS Engineering Consultants Limited', logo: { '@type': 'ImageObject', url: 'https://atrseng.co.ke/icon-512.png' } } });
+  publisher: { '@type': 'Organization', '@id': 'https://atrseng.co.ke/#org', name: 'ATRS Engineering Consultants Limited', logo: { '@type': 'ImageObject', url: 'https://atrseng.co.ke/icon-512.png' } }
+});
 ---
-<Base title={`${d.title} | ATRS`} description={d.excerpt} path={`/insights/${article.slug}/`} ld={[ld]}>
+<Base title={`${articleData.title} | ATRS`} description={articleData.excerpt} path={`/insights/${slug}/`} ld={[ld]}>
 <div class="progress" aria-hidden="true"><span></span></div>
 <section class="sec alt"><div class="w stack" style="gap:16px">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/insights/">Insights</a> / {d.title}</nav>
-  <div class="row"><span class="chip">{d.topic}</span><span class="small">{fmt(d.date)}</span></div>
-  <h1 style="max-width:820px">{d.title}</h1>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/insights/">Insights</a> / {articleData.title}</nav>
+  <div class="row"><span class="chip">{articleData.topic}</span><span class="small">{fmt(articleData.date)}</span></div>
+  <h1 style="max-width:820px">{articleData.title}</h1>
 </div></section>
 <section class="sec"><div class="w stack" style="max-width:760px;margin:0 auto">
-  <Content />
+  {isSanity ? <PortableBody value={articleData.body} client:load /> : (ContentComponent && <ContentComponent />)}
   <p><a class="more" href="/insights/">&larr; All insights</a></p>
 </div></section>
 </Base>

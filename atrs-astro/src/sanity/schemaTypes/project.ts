@@ -1,0 +1,148 @@
+import { defineType, defineField } from 'sanity';
+
+export const projectType = defineType({
+  name: 'project',
+  title: 'Projects & Case Studies',
+  type: 'document',
+  fields: [
+    defineField({
+      name: 'title',
+      title: 'Title',
+      type: 'string',
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: 'heading',
+      title: 'Case Study Heading (H1)',
+      type: 'string',
+    }),
+    defineField({
+      name: 'slug',
+      title: 'Slug',
+      type: 'slug',
+      options: { source: 'title', maxLength: 96 },
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: 'client',
+      title: 'Client Name',
+      type: 'string',
+    }),
+    defineField({
+      name: 'financier',
+      title: 'Financier (optional)',
+      type: 'string',
+    }),
+    defineField({
+      name: 'leadConsultant',
+      title: 'Lead Consultant (optional)',
+      type: 'string',
+    }),
+    defineField({
+      name: 'role',
+      title: 'ATRS Role',
+      type: 'string',
+    }),
+    defineField({
+      name: 'period',
+      title: 'Project Period',
+      type: 'string',
+      description: 'e.g., July 2024 to August 2024',
+    }),
+    defineField({
+      name: 'location',
+      title: 'Location',
+      type: 'string',
+    }),
+    defineField({
+      name: 'country',
+      title: 'Country',
+      type: 'string',
+    }),
+    defineField({
+      name: 'tags',
+      title: 'Tags / Badges',
+      type: 'array',
+      of: [{ type: 'string' }],
+      options: { layout: 'tags' },
+    }),
+    defineField({
+      name: 'filters',
+      title: 'Listing Filter Categories',
+      type: 'array',
+      of: [{ type: 'string' }],
+      options: {
+        list: [
+          { title: 'Traffic', value: 'traffic' },
+          { title: 'Road Safety', value: 'safety' },
+          { title: 'BRT', value: 'brt' },
+          { title: 'TIA', value: 'tia' },
+        ],
+      },
+    }),
+    defineField({
+      name: 'summary',
+      title: 'Card Summary',
+      type: 'text',
+      rows: 3,
+    }),
+    defineField({
+      name: 'image',
+      title: 'Project Photo',
+      type: 'image',
+      options: { hotspot: true },
+      fields: [
+        defineField({
+          name: 'alt',
+          title: 'Alt Text',
+          type: 'string',
+        }),
+      ],
+    }),
+    defineField({
+      name: 'scope',
+      title: 'ATRS Scope of Services',
+      type: 'array',
+      of: [
+        {
+          type: 'object',
+          fields: [
+            { name: 'title', title: 'Scope Title', type: 'string' },
+            { name: 'outcome', title: 'Outcome / Description', type: 'text', rows: 2 },
+          ],
+        },
+      ],
+    }),
+    defineField({
+      name: 'keyPersonnel',
+      title: 'Key Personnel Experience (not direct ATRS contract)',
+      type: 'boolean',
+      initialValue: false,
+    }),
+    defineField({
+      name: 'featured',
+      title: 'Featured on Homepage',
+      type: 'boolean',
+      initialValue: false,
+    }),
+    defineField({
+      name: 'order',
+      title: 'Display Order',
+      type: 'number',
+      initialValue: 10,
+    }),
+    defineField({
+      name: 'description',
+      title: 'Detailed Project Description',
+      type: 'array',
+      of: [{ type: 'block' }, { type: 'image' }],
+    }),
+  ],
+  preview: {
+    select: {
+      title: 'title',
+      subtitle: 'client',
+      media: 'image',
+    },
+  },
+});

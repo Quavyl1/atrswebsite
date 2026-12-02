@@ -1,8 +1,45 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { getCollection } from 'astro:content';
-const articles = (await getCollection('articles')).sort((a, b) => +b.data.date - +a.data.date);
-const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+import { sanityClient } from '../../sanity/client';
+
+export const prerender = false;
+
+// 1. Attempt to fetch live articles from Sanity
+let sanityArticles: any[] = [];
+try {
+  sanityArticles = await sanityClient.fetch(`
+    *[_type == "article" && defined(slug.current)] | order(date desc) {
+      title,
+      "slug": slug.current,
+      date,
+      topic,
+      excerpt,
+      "image": image.asset->url,
+      "imageAlt": image.alt
+    }
+  `);
+} catch (err) {
+  sanityArticles = [];
+}
+
+// 2. Fetch local markdown articles as fallback/baseline
+const localArticles = (await getCollection('articles')).map((a) => ({
+  title: a.data.title,
+  slug: a.slug,
+  date: a.data.date,
+  topic: a.data.topic,
+  excerpt: a.data.excerpt,
+  image: a.data.image,
+  imageAlt: a.data.imageAlt,
+}));
+
+// If Sanity has articles, display them; otherwise fallback to local seed articles
+const articles = sanityArticles && sanityArticles.length > 0
+  ? sanityArticles.map((a) => ({ ...a, date: new Date(a.date) }))
+  : localArticles.sort((a, b) => +b.date - +a.date);
+
+const fmt = (d: Date) => (d instanceof Date ? d : new Date(d)).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 const desc = 'Practical plain-language guides to traffic impact assessments, road safety audits and blackspot studies, written for the people who commission them.';
 ---
 <Base title="Insights | ATRS Engineering Consultants Limited" description={desc} path="/insights/">
@@ -12,17 +49,23 @@ const desc = 'Practical plain-language guides to traffic impact assessments, roa
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Insights</nav>
     <h1>Insights</h1>
     <p style="max-width:680px;font-size:1.15rem">Practical plain-language guides to traffic studies, road safety and transport planning, written for the people who commission them.</p>
+    <div style="margin-top:4px">
+      <a href="/studio" class="small" style="color:#C9D1DC;text-decoration:none;font-weight:600;display:inline-flex;align-items:center;gap:6px">
+        <span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold)"></span>
+        Author Studio &rarr;
+      </a>
+    </div>
   </div>
 </section>
 <section class="sec"><div class="w g" data-stagger>
   {articles.map((a) => (
     <article class="card insight">
-      {a.data.image
-        ? <div class="card-media"><img src={a.data.image} alt={a.data.imageAlt} width="800" height="450" loading="lazy" /></div>
+      {a.image
+        ? <div class="card-media"><img src={a.image} alt={a.imageAlt || a.title} width="800" height="450" loading="lazy" /></div>
         : <div class="card-media" aria-hidden="true"><span>Article image to be added</span></div>}
-      <div class="row" style="justify-content:space-between"><span class="chip">{a.data.topic}</span><span class="small">{fmt(a.data.date)}</span></div>
-      <h3><a href={`/insights/${a.slug}/`} style="text-decoration:none">{a.data.title}</a></h3>
-      <p>{a.data.excerpt}</p>
+      <div class="row" style="justify-content:space-between"><span class="chip">{a.topic}</span><span class="small">{fmt(a.date)}</span></div>
+      <h3><a href={`/insights/${a.slug}/`} style="text-decoration:none">{a.title}</a></h3>
+      <p>{a.excerpt}</p>
       <a class="btn-case" href={`/insights/${a.slug}/`}>Read article <span aria-hidden="true">&rarr;</span></a>
     </article>
   ))}
