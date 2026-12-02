@@ -40,10 +40,16 @@ const localArticles = (await getCollection('articles')).map((a) => ({
   author: 'Eng. Derrick — ATRS Engineering',
 }));
 
-// If Sanity has articles, display them; otherwise fallback to local articles
-const articles = sanityArticles && sanityArticles.length > 0
-  ? sanityArticles.map((a) => ({ ...a, date: new Date(a.date) }))
-  : localArticles.sort((a, b) => +b.date - +a.date);
+// 3. Merge: Sanity articles + local articles (avoid duplicate slugs)
+const sanitySlugs = new Set((sanityArticles || []).map((a: any) => a.slug));
+const articles = [
+  ...(sanityArticles || []).map((a: any) => ({ ...a, date: new Date(a.date) })),
+  ...localArticles.filter((la) => !sanitySlugs.has(la.slug))
+].sort((a: any, b: any) => {
+  if (a.featured && !b.featured) return -1;
+  if (!a.featured && b.featured) return 1;
+  return +b.date - +a.date;
+});
 
 const fmt = (d: Date) => (d instanceof Date ? d : new Date(d)).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 const desc = 'Practical plain-language guides to traffic impact assessments, road safety audits and blackspot studies, written for the people who commission them.';
