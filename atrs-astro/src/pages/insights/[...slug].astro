@@ -23,7 +23,7 @@ if (slug) {
         featured,
         "image": image.asset->url,
         "imageAlt": image.alt,
-        "author": coalesce(author->name, authorName, "Eng. Derrick — ATRS Engineering"),
+        "author": coalesce(author->name, authorName, "ATRS Engineering"),
         "authorRole": author->role,
         "authorAvatar": author->avatar.asset->url,
         body
@@ -60,7 +60,7 @@ const articleData = isSanity ? sanityArticle : localArticle.data;
 const fmt = (x: any) => (x instanceof Date ? x : new Date(x)).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 const pubDate = articleData.date ? (articleData.date instanceof Date ? articleData.date.toISOString().slice(0, 10) : new Date(articleData.date).toISOString().slice(0, 10)) : '';
 
-const authorName = articleData.author || 'Eng. Derrick — ATRS Engineering';
+const authorName = articleData.author || articleData.authorName || 'ATRS Engineering';
 const heroImage = articleData.image || '/assets/transport-engineer-traffic-data-analysis.jpg';
 
 const ld = JSON.stringify({

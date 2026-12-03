@@ -19,7 +19,7 @@ try {
       featured,
       "image": image.asset->url,
       "imageAlt": image.alt,
-      "author": coalesce(author->name, authorName, "Eng. Derrick — ATRS Engineering")
+      "author": coalesce(author->name, authorName, "ATRS Engineering")
     }
   `);
 } catch (err) {
@@ -37,7 +37,7 @@ const localArticles = (await getCollection('articles')).map((a) => ({
   featured: false,
   image: a.data.image,
   imageAlt: a.data.imageAlt,
-  author: 'Eng. Derrick — ATRS Engineering',
+  author: 'ATRS Engineering',
 }));
 
 // 3. Merge: Sanity articles + local articles (avoid duplicate slugs)

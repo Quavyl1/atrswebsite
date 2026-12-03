@@ -60,6 +60,41 @@ export const projectType = defineType({
       type: 'string',
     }),
     defineField({
+      name: 'serviceOffering',
+      title: 'Primary Service Offering / Topic',
+      description: 'Select the main ATRS service offering this project represents.',
+      type: 'string',
+      options: {
+        list: [
+          { title: '1. Awareness and Behaviour Change', value: 'Awareness and Behaviour Change' },
+          { title: '2. Traffic Impact Assessment (TIA)', value: 'Traffic Impact Assessment' },
+          { title: '3. Traffic Engineering and Operations', value: 'Traffic Engineering and Operations' },
+          { title: '4. Transport and Mobility Planning', value: 'Transport and Mobility Planning' },
+          { title: '5. Sustainable and Low-Emission Transport', value: 'Sustainable and Low-Emission Transport' },
+          { title: '6. Road Safety Engineering', value: 'Road Safety Engineering' },
+          { title: '7. Data, Analytics and Advisory', value: 'Data, Analytics and Advisory' },
+        ],
+      },
+    }),
+    defineField({
+      name: 'services',
+      title: 'All Associated Service Offerings',
+      description: 'Select all service disciplines involved in this project.',
+      type: 'array',
+      of: [{ type: 'string' }],
+      options: {
+        list: [
+          { title: 'Awareness and Behaviour Change', value: 'Awareness and Behaviour Change' },
+          { title: 'Traffic Impact Assessment (TIA)', value: 'Traffic Impact Assessment' },
+          { title: 'Traffic Engineering and Operations', value: 'Traffic Engineering and Operations' },
+          { title: 'Transport and Mobility Planning', value: 'Transport and Mobility Planning' },
+          { title: 'Sustainable and Low-Emission Transport', value: 'Sustainable and Low-Emission Transport' },
+          { title: 'Road Safety Engineering', value: 'Road Safety Engineering' },
+          { title: 'Data, Analytics and Advisory', value: 'Data, Analytics and Advisory' },
+        ],
+      },
+    }),
+    defineField({
       name: 'tags',
       title: 'Tags / Badges',
       type: 'array',

@@ -8,16 +8,21 @@ export const authorType = defineType({
     defineField({
       name: 'name',
       title: 'Full Name',
+      description: 'e.g. Eng. Derrick, Eng. Alice Mwangi, or guest author name',
       type: 'string',
       validation: (rule) => rule.required(),
-      initialValue: 'Eng. Derrick',
     }),
     defineField({
       name: 'role',
       title: 'Designation / Role',
       type: 'string',
-      description: 'e.g., Lead Traffic & Road Safety Engineer',
-      initialValue: 'Lead Engineer',
+      description: 'e.g., Lead Engineer, Road Safety Specialist, Transport Planner',
+    }),
+    defineField({
+      name: 'organization',
+      title: 'Organisation / Affiliation',
+      type: 'string',
+      initialValue: 'ATRS Engineering Consultants',
     }),
     defineField({
       name: 'avatar',
@@ -29,7 +34,7 @@ export const authorType = defineType({
       name: 'bio',
       title: 'Short Bio',
       type: 'text',
-      rows: 2,
+      rows: 3,
     }),
   ],
   preview: {

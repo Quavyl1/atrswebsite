@@ -9,7 +9,6 @@ export const articleType = defineType({
       name: 'title',
       title: 'Article Title',
       type: 'string',
-      description: 'Enter your article headline or choose inspiration from the service offerings / suggested titles below.',
       validation: (rule) => rule.required(),
     }),
     defineField({
@@ -21,24 +20,23 @@ export const articleType = defineType({
     }),
     defineField({
       name: 'featured',
-      title: 'Pin as Featured Article',
-      description: 'Pin this article to the top of the Insights page with a prominent "Pinned / Featured" badge.',
+      title: 'Pin as Featured Article (Pins to Top)',
+      description: 'Pin this article to the top of the Insights page with a prominent gold "📌 Pinned" badge.',
       type: 'boolean',
       initialValue: false,
     }),
     defineField({
       name: 'author',
-      title: 'Author',
+      title: 'Author Profile',
+      description: 'Select any author from your team, or click "+ Create new" to add a new author profile.',
       type: 'reference',
       to: [{ type: 'author' }],
-      description: 'Select an author profile, or leave empty to use the byline below.',
     }),
     defineField({
       name: 'authorName',
-      title: 'Author Byline',
+      title: 'Custom Author Byline (optional)',
       type: 'string',
-      initialValue: 'Eng. Derrick — ATRS Engineering',
-      description: 'Displayed if an author profile is not selected.',
+      description: 'Use this if you prefer to type an author name directly (e.g. "Eng. Jane Doe", "ATRS Editorial Team") instead of creating an author profile above.',
     }),
     defineField({
       name: 'date',
@@ -50,62 +48,26 @@ export const articleType = defineType({
     }),
     defineField({
       name: 'topic',
-      title: 'Pillar / Topic',
+      title: 'Topic / Service Offering',
+      description: 'Choose which ATRS service offering this publication represents.',
       type: 'string',
       options: {
         list: [
-          { title: 'Awareness', value: 'Awareness' },
-          { title: 'Traffic', value: 'Traffic' },
-          { title: 'Road Safety', value: 'Road Safety' },
-          { title: 'Planning', value: 'Planning' },
+          { title: '1. Awareness and Behaviour Change', value: 'Awareness and Behaviour Change' },
+          { title: '2. Traffic Impact Assessment (TIA)', value: 'Traffic Impact Assessment' },
+          { title: '3. Traffic Engineering and Operations', value: 'Traffic Engineering and Operations' },
+          { title: '4. Transport and Mobility Planning', value: 'Transport and Mobility Planning' },
+          { title: '5. Sustainable and Low-Emission Transport', value: 'Sustainable and Low-Emission Transport' },
+          { title: '6. Road Safety Engineering', value: 'Road Safety Engineering' },
+          { title: '7. Data, Analytics and Advisory', value: 'Data, Analytics and Advisory' },
         ],
-        layout: 'radio',
       },
-      initialValue: 'Traffic',
       validation: (rule) => rule.required(),
     }),
     defineField({
-      name: 'serviceOffering',
-      title: 'Related Service Offering',
-      description: 'Choose which ATRS service capability this article highlights (summarized below).',
-      type: 'string',
-      options: {
-        list: [
-          {
-            title: '1. Awareness & Behaviour Change — Campaigns, school programmes, driver training & road-user education',
-            value: 'Awareness and Behaviour Change',
-          },
-          {
-            title: '2. Traffic Impact Assessment (TIA) — Development access approvals, counts, capacity analysis & authority submissions',
-            value: 'Traffic Impact Assessment (TIA)',
-          },
-          {
-            title: '3. Traffic Engineering & Operations — Traffic studies, signal design, junction layouts & traffic management plans',
-            value: 'Traffic Engineering and Operations',
-          },
-          {
-            title: '4. Transport & Mobility Planning — BRT service planning, SUMP, travel demand forecasting & policy support',
-            value: 'Transport and Mobility Planning',
-          },
-          {
-            title: '5. Sustainable & Low-Emission Transport — E-bus feasibility, charging infrastructure, fleet transition & GHG assessment',
-            value: 'Sustainable and Low-Emission Transport',
-          },
-          {
-            title: '6. Road Safety Engineering — Road safety audits (stages 1-4), blackspot studies, safe-system design & countermeasures',
-            value: 'Road Safety Engineering',
-          },
-          {
-            title: '7. Data, Analytics & Advisory — Traffic counts, surveys, performance dashboards, CBA, HDM-4 & economic appraisal',
-            value: 'Data, Analytics and Advisory',
-          },
-        ],
-      },
-    }),
-    defineField({
       name: 'suggestedTitle',
-      title: 'Suggested Headline Templates',
-      description: 'Quick-pick headline inspiration based on common client queries.',
+      title: 'Suggested Topic Headline Templates',
+      description: 'Optional headline inspiration based on common client search queries in Kenya.',
       type: 'string',
       options: {
         list: [
@@ -128,7 +90,8 @@ export const articleType = defineType({
     }),
     defineField({
       name: 'image',
-      title: 'Cover Image',
+      title: 'Cover Image / Page Hero',
+      description: 'This image appears on the card and becomes the full-bleed hero image at the top of the article.',
       type: 'image',
       options: { hotspot: true },
       fields: [
