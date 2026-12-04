@@ -1,13 +1,13 @@
 import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
 import markdoc from '@astrojs/markdoc';
-import node from '@astrojs/node';
+import cloudflare from '@astrojs/cloudflare';
 import sanity from '@sanity/astro';
 
 export default defineConfig({
   site: 'https://atrseng.co.ke',
   output: 'hybrid',
-  adapter: node({ mode: 'standalone' }),
+  adapter: cloudflare(),
   integrations: [
     react(),
     markdoc(),
