@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { getCollection } from 'astro:content';
+import { getCollection, getEntry } from 'astro:content';
 import { sanityClient } from '../../sanity/client';
 import PortableBody from '../../components/PortableBody';
 
@@ -47,9 +47,10 @@ export async function getStaticPaths() {
           image: a.data.image,
           imageAlt: a.data.imageAlt,
           author: 'ATRS Engineering',
-          authorRole: null,
+          authorRole: 'Technical Editorial Team',
           authorAvatar: null,
           isSanity: false,
+          rawBody: a.body || '',
           renderContent: async () => (await a.render()).Content,
         },
       },
@@ -74,9 +75,149 @@ const fmt = (x: any) => (x instanceof Date ? x : new Date(x)).toLocaleDateString
 const pubDate = d.date ? (d.date instanceof Date ? d.date.toISOString().slice(0, 10) : new Date(d.date).toISOString().slice(0, 10)) : '';
 
 const authorName = d.author || 'ATRS Engineering';
+const authorRole = d.authorRole || 'Lead Traffic & Road Safety Specialist';
 const heroImage = d.image || '/assets/transport-engineer-traffic-data-analysis.jpg';
+const canonicalUrl = `https://atrseng.co.ke/insights/${d.slug}/`;
 
-const ld = JSON.stringify({
+// Reading time calculation
+let wordCount = (d.excerpt || '').split(/\s+/).filter(Boolean).length;
+if (d.isSanity && Array.isArray(d.body)) {
+  d.body.forEach((b: any) => {
+    if (b._type === 'block' && b.children) {
+      b.children.forEach((c: any) => { if (c.text) wordCount += c.text.split(/\s+/).filter(Boolean).length; });
+    }
+  });
+} else if (d.rawBody) {
+  wordCount += d.rawBody.split(/\s+/).filter(Boolean).length;
+}
+const readingTime = Math.max(3, Math.ceil(wordCount / 200));
+
+// AEO / Search Questions Engine
+function getAEOQuestions(slug: string, topic: string) {
+  const s = (slug + ' ' + topic).toLowerCase();
+  if (s.includes('traffic-impact') || s.includes('tia')) {
+    return [
+      {
+        q: "When is a Traffic Impact Assessment (TIA) legally mandatory in Kenya?",
+        a: "A TIA is required when a proposed development generates significant vehicle trips connecting to public roads. KeNHA mandates a formal TIA with 10-year Average Daily Traffic (ADT) projections for new or altered accesses onto national trunk highways (Class A, B, C). County planning authorities (including Nairobi City County) require TIAs for commercial malls, schools, residential estates, and fuel service stations before issuing building and development permits."
+      },
+      {
+        q: "Who approves Traffic Impact Assessment (TIA) reports in Kenya?",
+        a: "Approval depends on the classification of the adjoining roadway: KeNHA approves access designs on national highways; KURA approves on classified urban roads; and County Government Roads and Planning departments review local municipal access. In many instances, formal access approval with acceleration/deceleration lane designs must be secured from KeNHA/KURA before county building permits are issued."
+      },
+      {
+        q: "What does an authority-compliant TIA report include?",
+        a: "A compliant TIA report must contain: video-based classified traffic counts; trip generation and distribution modeling (using Highway Capacity Manual methodologies); junction capacity and queue analysis (SIDRA/VISSIM); geometric site access designs with sight-distance checks; and costed mitigation measures to ensure safe traffic flow."
+      },
+      {
+        q: "How long does a Traffic Impact Assessment take to complete?",
+        a: "A standard TIA typically takes between 2 to 4 weeks from field data collection to final engineering report submission. Initiating the TIA early while architectural site plans remain flexible avoids costly structural redesigns and prevents regulatory approval delays."
+      }
+    ];
+  }
+  if (s.includes('road-safety') || s.includes('audit')) {
+    return [
+      {
+        q: "What are the four formal stages of a Road Safety Audit (RSA)?",
+        a: "Stage 1 (Feasibility / Concept Design): evaluates overall alignment and junction strategy; Stage 2 (Detailed Design): reviews geometric layouts, sight distances, pedestrian crossings, and signage before construction procurement; Stage 3 (Construction & Work Zone): audits temporary traffic management and contractor site safety; Stage 4 (Pre-opening & Operational): inspects the completed road under live traffic conditions."
+      },
+      {
+        q: "Why must a Road Safety Auditor be independent of the design team?",
+        a: "Independence ensures that safety assessments are conducted without bias or defensive attachment to prior engineering choices. Development partners like the World Bank, AfDB, and national authorities mandate independent audit teams to ensure safe-system compliance."
+      },
+      {
+        q: "What deliverables does an ATRS Road Safety Audit produce?",
+        a: "Clients receive a structured Road Safety Audit Report itemising all identified hazard locations, risk severity ratings, and prioritised engineering recommendations that designers and contractors must formally respond to."
+      }
+    ];
+  }
+  if (s.includes('blackspot')) {
+    return [
+      {
+        q: "How are traffic blackspots identified on African road corridors?",
+        a: "Blackspots are identified using historical collision data (police accident registers and hospital records) over a multi-year period, combined with field traffic volume surveys, operating speed measurements, and roadway geometry investigations to identify hazardous collision clusters."
+      },
+      {
+        q: "What engineering countermeasures are applied to treat high-collision locations?",
+        a: "Treatments follow Safe-System engineering: optical speed bars and speed management measures; junction channelization; chevron warning signage on sharp curves; high-visibility pedestrian refuge islands; and roadside hazard barrier protection."
+      }
+    ];
+  }
+  return [
+    {
+      q: "How does travel demand modeling inform BRT corridor service design?",
+      a: "Video-based origin-destination and passenger counts establish real-world travel patterns, peak-hour volumes, and boarding demands, allowing transit planners to optimize bus fleet sizing, headways, station spacing, and feeder route integration."
+    },
+    {
+      q: "What determines the feasibility of electric bus fleet transitions?",
+      a: "Electric bus feasibility depends on route energy consumption profiles, daily mileage duty cycles, depot charging power capacity, utility tariff structures, and total cost of ownership (TCO) comparisons against diesel fleets."
+    }
+  ];
+}
+
+const aeoQuestions = getAEOQuestions(d.slug, d.topic || '');
+
+// Hub-and-Spoke Content Relationships
+function getContentRelationships(slug: string, topic: string) {
+  const s = (slug + ' ' + topic).toLowerCase();
+  if (s.includes('traffic-impact') || s.includes('tia')) {
+    return {
+      services: [
+        { title: "Traffic Impact Assessment (TIA)", path: "/services/traffic-impact-assessment/", desc: "Development access approvals for KeNHA, KURA & County authorities." },
+        { title: "Traffic Engineering & Operations", path: "/services/traffic-engineering/", desc: "Traffic studies, signal timing, and junction optimisation." }
+      ],
+      projects: [
+        { title: "Community Business Centre, Magadi Road (B19)", path: "/projects/community-business-centre-tia/", meta: "Commercial TIA • ATRS Lead Consultant" },
+        { title: "Lifestyle Bustani, B115 Road Corridor", path: "/projects/lifestyle-bustani-tia/", meta: "Residential Masterplan TIA • Kiambu County" }
+      ],
+      cta: {
+        heading: "Planning a development or highway access?",
+        subtitle: "Request a compliant Traffic Impact Assessment (TIA) scoped and delivered to KeNHA, KURA, and County standards.",
+        btnText: "Request a TIA Quotation",
+        href: "/services/traffic-impact-assessment/"
+      }
+    };
+  }
+  if (s.includes('road-safety') || s.includes('audit') || s.includes('blackspot')) {
+    return {
+      services: [
+        { title: "Road Safety Engineering", path: "/services/road-safety-engineering/", desc: "Independent audits (Stages 1-4), blackspot analysis & safe design." },
+        { title: "Data, Analytics & Advisory", path: "/services/data-analytics/", desc: "Traffic crash data modeling, surveys and safety performance dashboards." }
+      ],
+      projects: [
+        { title: "Kismayo–Baar Sanguuni Road (60 km)", path: "/projects/kismayo-baar-sanguuni-road/", meta: "Corridor Safety Studies • UNOPS & World Bank" },
+        { title: "Eldoret Bypass Road Safety Study", path: "/projects/eldoret-bypass-road-safety-study/", meta: "Blackspot Analysis & Countermeasures • KeNHA & AfDB" }
+      ],
+      cta: {
+        heading: "Need an independent Road Safety Audit or Blackspot Study?",
+        subtitle: "Speak with an accredited road safety engineering team. Get an itemised technical proposal within 24 hours.",
+        btnText: "Speak to a Road Safety Engineer",
+        href: "/contact/"
+      }
+    };
+  }
+  return {
+    services: [
+      { title: "Transport & Mobility Planning", path: "/services/mobility-planning/", desc: "BRT corridor service planning, demand modelling & SUMP." },
+      { title: "Sustainable & Low-Emission Transport", path: "/services/low-emission-transport/", desc: "E-bus fleet transition, charging infrastructure & GHG assessment." }
+    ],
+    projects: [
+      { title: "Nairobi BRT Line 4 (Kifaru)", path: "/projects/nairobi-brt-line-4-kifaru/", meta: "Jogoo Road Corridor BRT Design • NaMATA & AfDB" },
+      { title: "Rironi–Nakuru–Mau Summit Road PPP", path: "/projects/rironi-mau-summit-ppp/", meta: "233 km Corridor Traffic Demand & Revenue Modelling • KeNHA" }
+    ],
+    cta: {
+      heading: "Planning a transport corridor study or traffic plan?",
+      subtitle: "Send your brief and receive an itemised, scoped proposal from our lead engineer within 24 hours.",
+      btnText: "Request a Project Proposal",
+      href: "/contact/"
+    }
+  };
+}
+
+const relations = getContentRelationships(d.slug, d.topic || '');
+
+// Structured Data
+const articleLd = JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'Article',
   headline: d.title,
@@ -85,19 +226,36 @@ const ld = JSON.stringify({
   datePublished: pubDate,
   dateModified: pubDate,
   inLanguage: 'en',
-  mainEntityOfPage: 'https://atrseng.co.ke/insights/' + d.slug + '/',
-  author: { '@type': 'Person', name: authorName },
-  publisher: { '@type': 'Organization', '@id': 'https://atrseng.co.ke/#org', name: 'ATRS Engineering Consultants Limited', logo: { '@type': 'ImageObject', url: 'https://atrseng.co.ke/icon-512.png' } }
+  mainEntityOfPage: canonicalUrl,
+  author: { '@type': 'Person', name: authorName, jobTitle: authorRole },
+  publisher: {
+    '@type': 'Organization',
+    '@id': 'https://atrseng.co.ke/#org',
+    name: 'ATRS Engineering Consultants Limited',
+    logo: { '@type': 'ImageObject', url: 'https://atrseng.co.ke/icon-512.png' }
+  }
 });
 
+const faqLd = aeoQuestions.length > 0 ? JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: aeoQuestions.map((q) => ({
+    '@type': 'Question',
+    name: q.q,
+    acceptedAnswer: { '@type': 'Answer', text: q.a }
+  }))
+}) : '';
+
+const allLd = faqLd ? [articleLd, faqLd] : [articleLd];
 const ContentComponent = !d.isSanity && d.renderContent ? await d.renderContent() : null;
 ---
-<Base title={`${d.title} | ATRS`} description={d.excerpt} path={`/insights/${d.slug}/`} ld={[ld]}>
+<Base title={`${d.title} | ATRS`} description={d.excerpt} path={`/insights/${d.slug}/`} ld={allLd}>
 <div class="progress" aria-hidden="true"><span></span></div>
+
 <section class="hero-bg page-hero">
   <img class="hero-bg-img" aria-hidden="true" src={heroImage} alt="" width="1600" height="900" fetchpriority="high" />
   <div class="w stack" style="gap:16px">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/insights/">Insights</a> / {d.title}</nav>
+    <nav class="crumbs" aria-label="Breadcrumb" style="color:#E8ECF1"><a href="/" style="color:#E8ECF1">Home</a> / <a href="/insights/" style="color:#E8ECF1">Insights</a> / {d.title}</nav>
     <div class="row" style="align-items:center;gap:10px">
       <span class="chip">{d.topic}</span>
       {d.featured && (
@@ -105,27 +263,148 @@ const ContentComponent = !d.isSanity && d.renderContent ? await d.renderContent(
           📌 Pinned Article
         </span>
       )}
-      <span class="small" style="color:#E8ECF1">{fmt(d.date)}</span>
+      <span class="small" style="color:#E8ECF1">{fmt(d.date)} &bull; {readingTime} min read</span>
     </div>
     <h1 style="max-width:860px;color:#fff">{d.title}</h1>
     {d.serviceOffering && (
       <p class="small" style="color:var(--gold);font-weight:600">
-        Capability: {d.serviceOffering}
+        Discipline: {d.serviceOffering}
       </p>
     )}
     <div class="row" style="align-items:center;gap:12px;margin-top:6px">
-      {d.authorAvatar && (
+      {d.authorAvatar ? (
         <img src={d.authorAvatar} alt={authorName} class="avatar" style="width:40px;height:40px;border-color:var(--gold)" />
+      ) : (
+        <span class="ico" style="width:40px;height:40px;border-radius:50%;background:rgba(242,183,5,0.2);color:var(--gold)" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+        </span>
       )}
       <div>
         <p class="small" style="font-weight:700;color:#fff">{authorName}</p>
-        {d.authorRole && <p class="small" style="color:#C9D1DC">{d.authorRole}</p>}
+        <p class="small" style="color:#C9D1DC">{authorRole}</p>
       </div>
     </div>
   </div>
 </section>
-<section class="sec"><div class="w stack" style="max-width:760px;margin:0 auto">
-  {d.isSanity ? <PortableBody value={d.body} client:load /> : (ContentComponent && <ContentComponent />)}
-  <p style="margin-top:32px"><a class="btn-case" href="/insights/">&larr; All insights</a></p>
+
+<section class="sec"><div class="w stack" style="max-width:780px;margin:0 auto">
+
+  <!-- Social Sharing Bar -->
+  <div class="article-share">
+    <span class="article-share-label">Share publication:</span>
+    <a class="share-btn" href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(canonicalUrl)}`} target="_blank" rel="noopener" aria-label="Share on LinkedIn">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+      LinkedIn
+    </a>
+    <a class="share-btn" href={`https://api.whatsapp.com/send?text=${encodeURIComponent(d.title + ' ' + canonicalUrl)}`} target="_blank" rel="noopener" aria-label="Share on WhatsApp">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      WhatsApp
+    </a>
+    <a class="share-btn" href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(canonicalUrl)}&text=${encodeURIComponent(d.title)}`} target="_blank" rel="noopener" aria-label="Share on X">
+      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      Post
+    </a>
+    <button class="share-btn" type="button" id="copy-btn">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+      Copy Link
+    </button>
+  </div>
+
+  <!-- Article Main Content -->
+  <div class="stack" style="gap:16px;line-height:1.75;font-size:1.05rem">
+    {d.isSanity ? <PortableBody value={d.body} client:load /> : (ContentComponent && <ContentComponent />)}
+  </div>
+
+  <!-- AEO & GEO Search Questions (Answer Engine Optimization) -->
+  {aeoQuestions.length > 0 && (
+    <div class="article-aeo">
+      <div class="article-aeo-header">
+        <h3>Search Questions &amp; Direct Technical Answers</h3>
+        <span class="aeo-badge">AEO Knowledge Base</span>
+      </div>
+      <p class="small" style="color:var(--text);margin-bottom:14px">Direct technical answers addressing regulatory and industry search queries on this topic.</p>
+      <div class="faq">
+        {aeoQuestions.map((qa) => (
+          <details style="background:#fff">
+            <summary style="font-size:1rem;color:var(--ink)">{qa.q}</summary>
+            <p style="margin-top:10px;line-height:1.6">{qa.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  )}
+
+  <!-- In-Article Contextual Commercial CTA -->
+  <div class="article-cta">
+    <h3>{relations.cta.heading}</h3>
+    <p>{relations.cta.subtitle}</p>
+    <a class="btn" href={relations.cta.href}>{relations.cta.btnText} &rarr;</a>
+  </div>
+
+  <!-- Author Bio Card -->
+  <div class="article-author-card">
+    {d.authorAvatar ? (
+      <img src={d.authorAvatar} alt={authorName} />
+    ) : (
+      <div class="ico" style="width:68px;height:68px;border-radius:50%;background:var(--gold-soft);color:var(--ink);flex:none;display:grid;place-items:center" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+      </div>
+    )}
+    <div class="article-author-info">
+      <span class="small" style="letter-spacing:0.06em;text-transform:uppercase;color:var(--gold-dark,#8A6500);font-weight:700">Author &bull; Engineering Specialist</span>
+      <h4>{authorName}</h4>
+      <p class="article-author-role">{authorRole} &bull; ATRS Engineering Consultants</p>
+      <p class="article-author-bio">Specialist engineering consultant advising road authorities, funding partners, and private developers on traffic engineering, safe-system infrastructure, and corridor transit planning across East Africa.</p>
+    </div>
+  </div>
+
+  <!-- Content Relationships (Hub & Spoke Architecture) -->
+  <div class="article-relations">
+    <h3>Related Engineering Services</h3>
+    <div class="relation-cards" style="margin-bottom:28px">
+      {relations.services.map((svc) => (
+        <a class="relation-card" href={svc.path}>
+          <span class="type-tag">Core Service</span>
+          <h4>{svc.title}</h4>
+          <p>{svc.desc}</p>
+          <span class="link-text">Explore service &rarr;</span>
+        </a>
+      ))}
+    </div>
+
+    <h3>Related Project Evidence</h3>
+    <div class="relation-cards">
+      {relations.projects.map((prj) => (
+        <a class="relation-card" href={prj.path}>
+          <span class="type-tag">Delivered Project Case Study</span>
+          <h4>{prj.title}</h4>
+          <p>{prj.meta}</p>
+          <span class="link-text">Read case study &rarr;</span>
+        </a>
+      ))}
+    </div>
+  </div>
+
+  <p style="margin-top:32px"><a class="btn-case" href="/insights/">&larr; Return to all publications</a></p>
 </div></section>
+
+<script is:inline>
+(function () {
+  var copyBtn = document.getElementById('copy-btn');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function () {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(window.location.href).then(function () {
+          copyBtn.classList.add('copied');
+          copyBtn.textContent = 'Copied!';
+          setTimeout(function () {
+            copyBtn.classList.remove('copied');
+            copyBtn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg> Copy Link';
+          }, 2000);
+        });
+      }
+    });
+  }
+})();
+</script>
 </Base>

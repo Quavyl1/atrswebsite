@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 import { sanityClient } from '../../sanity/client';
 
-// 1. Fetch live articles from Sanity (ordered by pinned/featured first, then publication date)
+// 1. Fetch live articles from Sanity (ordered by pinned/featured first, then date)
 let sanityArticles: any[] = [];
 try {
   sanityArticles = await sanityClient.fetch(`
@@ -17,77 +17,237 @@ try {
       featured,
       "image": image.asset->url,
       "imageAlt": image.alt,
-      "author": coalesce(author->name, authorName, "ATRS Engineering")
+      "author": coalesce(author->name, authorName, "ATRS Engineering"),
+      body
     }
   `);
 } catch (err) {
   sanityArticles = [];
 }
 
-// 2. Fetch local markdown articles as baseline/fallback
-const localArticles = (await getCollection('articles')).map((a) => ({
-  title: a.data.title,
-  slug: a.slug,
-  date: a.data.date,
-  topic: a.data.topic,
-  serviceOffering: null,
-  excerpt: a.data.excerpt,
-  featured: false,
-  image: a.data.image,
-  imageAlt: a.data.imageAlt,
-  author: 'ATRS Engineering',
-}));
+// Helper to calculate approximate reading time
+function calcReadingTime(text: string, blocks?: any[]): number {
+  let wordCount = (text || '').split(/\s+/).filter(Boolean).length;
+  if (blocks && Array.isArray(blocks)) {
+    blocks.forEach((b: any) => {
+      if (b._type === 'block' && b.children) {
+        b.children.forEach((c: any) => {
+          if (c.text) wordCount += c.text.split(/\s+/).filter(Boolean).length;
+        });
+      }
+    });
+  }
+  return Math.max(3, Math.ceil(wordCount / 200));
+}
 
-// 3. Merge: Sanity articles + local articles (avoid duplicate slugs)
+// 2. Fetch local markdown articles as baseline/fallback
+const localArticlesRaw = await getCollection('articles');
+const localArticles = await Promise.all(
+  localArticlesRaw.map(async (a) => {
+    const rawBody = a.body || '';
+    const readMin = Math.max(3, Math.ceil(rawBody.split(/\s+/).filter(Boolean).length / 200));
+    return {
+      title: a.data.title,
+      slug: a.slug,
+      date: new Date(a.data.date),
+      topic: a.data.topic,
+      serviceOffering: null,
+      excerpt: a.data.excerpt,
+      featured: false,
+      image: a.data.image,
+      imageAlt: a.data.imageAlt,
+      author: 'ATRS Engineering',
+      readingTime: readMin,
+    };
+  })
+);
+
+// 3. Merge: Sanity articles first, then local fallback articles (deduplicate slugs)
 const sanitySlugs = new Set((sanityArticles || []).map((a: any) => a.slug));
-const articles = [
-  ...(sanityArticles || []).map((a: any) => ({ ...a, date: new Date(a.date) })),
-  ...localArticles.filter((la) => !sanitySlugs.has(la.slug))
+const allArticles = [
+  ...(sanityArticles || []).map((a: any) => ({
+    ...a,
+    date: new Date(a.date),
+    readingTime: calcReadingTime(a.excerpt, a.body),
+  })),
+  ...localArticles.filter((la) => !sanitySlugs.has(la.slug)),
 ].sort((a: any, b: any) => {
   if (a.featured && !b.featured) return -1;
   if (!a.featured && b.featured) return 1;
   return +b.date - +a.date;
 });
 
+// Category helper counts
+function matchesCat(art: any, cat: string): boolean {
+  if (cat === 'all') return true;
+  const str = `${art.topic || ''} ${art.serviceOffering || ''} ${art.title || ''}`.toLowerCase();
+  if (cat === 'tia') return str.includes('traffic impact') || str.includes('tia');
+  if (cat === 'traffic') return str.includes('traffic engineering') || str.includes('modelling') || str.includes('surveys');
+  if (cat === 'safety') return str.includes('safety') || str.includes('audit') || str.includes('blackspot');
+  if (cat === 'brt') return str.includes('brt') || str.includes('mobility') || str.includes('transport planning');
+  if (cat === 'sustainable') return str.includes('emission') || str.includes('electric') || str.includes('sustainable');
+  return false;
+}
+
+const countFor = (cat: string) => allArticles.filter((a) => matchesCat(a, cat)).length;
+
 const fmt = (d: Date) => (d instanceof Date ? d : new Date(d)).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 const desc = 'Practical plain-language guides to traffic impact assessments, road safety audits and blackspot studies, written for the people who commission them.';
 ---
-<Base title="Insights | ATRS Engineering Consultants Limited" description={desc} path="/insights/">
+<Base title="Insights & Technical Knowledge Platform | ATRS Engineering" description={desc} path="/insights/">
 <section class="hero-bg page-hero">
   <img class="hero-bg-img" aria-hidden="true" src="/assets/transport-engineer-traffic-data-analysis.jpg" alt="" width="1600" height="900" fetchpriority="high" />
   <div class="w stack" style="gap:16px">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Insights</nav>
-    <h1>Insights</h1>
-    <p style="max-width:680px;font-size:1.15rem">Practical plain-language guides to traffic studies, road safety and transport planning, written for the people who commission them.</p>
+    <span class="chip" style="align-self:flex-start">Technical Knowledge Platform</span>
+    <h1 style="max-width:820px">Insights &amp; Publications</h1>
+    <p style="max-width:700px;font-size:1.15rem">Authoritative engineering guides, regulatory walkthroughs, and practical insights on traffic studies, road safety, and transport planning across East Africa.</p>
   </div>
 </section>
-<section class="sec"><div class="w g" data-stagger>
-  {articles.map((a) => (
-    <article class={`card insight ${a.featured ? 'is-featured-article' : ''}`} style={a.featured ? 'border: 2px solid var(--gold); position: relative;' : ''}>
-      {a.featured && (
-        <span class="chip" style="position:absolute;top:12px;right:12px;z-index:2;background:var(--gold);color:var(--ink);font-weight:700;border:none;box-shadow:0 2px 6px rgba(0,0,0,0.15)">
-          📌 Pinned
-        </span>
-      )}
-      {a.image
-        ? <div class="card-media"><img src={a.image} alt={a.imageAlt || a.title} width="800" height="450" loading="lazy" /></div>
-        : <div class="card-media" aria-hidden="true"><span>Article image to be added</span></div>}
-      <div class="row" style="justify-content:space-between;margin-top:4px">
-        <span class="chip">{a.topic}</span>
-        <span class="small">{fmt(a.date)}</span>
+
+<section class="sec" style="padding-bottom:16px">
+  <div class="w stack" style="gap:20px">
+    <div class="insights-toolbar">
+      <div class="insights-search-row">
+        <input id="insight-search" type="search" placeholder="Search technical guides, topics, questions..." aria-label="Search articles" autocomplete="off" />
       </div>
-      {a.serviceOffering && (
-        <p class="small" style="color:var(--gold-dark, #8A6500);font-weight:600;margin-top:2px">
-          {a.serviceOffering}
-        </p>
-      )}
-      <h3><a href={`/insights/${a.slug}/`} style="text-decoration:none">{a.title}</a></h3>
-      <p>{a.excerpt}</p>
-      <div class="row" style="justify-content:space-between;align-items:center;margin-top:auto;padding-top:12px">
-        <span class="small" style="color:var(--field)">{a.author}</span>
-        <a class="btn-case" href={`/insights/${a.slug}/`}>Read article <span aria-hidden="true">&rarr;</span></a>
+      <div class="insights-filter-row" role="group" aria-label="Filter publications by discipline">
+        <button class="chip" type="button" data-cat="all" aria-pressed="true">All Publications <span class="cnt" style="opacity:0.7;font-size:0.8rem">({allArticles.length})</span></button>
+        <button class="chip" type="button" data-cat="tia" aria-pressed="false">Traffic Impact Assessment <span class="cnt" style="opacity:0.7;font-size:0.8rem">({countFor('tia')})</span></button>
+        <button class="chip" type="button" data-cat="traffic" aria-pressed="false">Traffic Engineering <span class="cnt" style="opacity:0.7;font-size:0.8rem">({countFor('traffic')})</span></button>
+        <button class="chip" type="button" data-cat="safety" aria-pressed="false">Road Safety <span class="cnt" style="opacity:0.7;font-size:0.8rem">({countFor('safety')})</span></button>
+        <button class="chip" type="button" data-cat="brt" aria-pressed="false">BRT &amp; Mobility <span class="cnt" style="opacity:0.7;font-size:0.8rem">({countFor('brt')})</span></button>
+        <button class="chip" type="button" data-cat="sustainable" aria-pressed="false">Sustainable Transport <span class="cnt" style="opacity:0.7;font-size:0.8rem">({countFor('sustainable')})</span></button>
       </div>
-    </article>
-  ))}
+    </div>
+    <p class="small" id="insight-none" hidden style="padding:24px;text-align:center;background:var(--grey);border-radius:var(--radius)">No publications found matching your search. Clear the search box or select another discipline above.</p>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0"><div class="w g" data-stagger>
+  {allArticles.map((a) => {
+    const cats = [
+      matchesCat(a, 'tia') ? 'tia' : '',
+      matchesCat(a, 'traffic') ? 'traffic' : '',
+      matchesCat(a, 'safety') ? 'safety' : '',
+      matchesCat(a, 'brt') ? 'brt' : '',
+      matchesCat(a, 'sustainable') ? 'sustainable' : '',
+    ].filter(Boolean).join(' ');
+    const searchHaystack = `${a.title} ${a.excerpt} ${a.topic} ${a.serviceOffering || ''} ${a.author}`.toLowerCase();
+
+    return (
+      <article
+        class={`card insight article-card ${a.featured ? 'is-featured-article' : ''}`}
+        data-cats={cats}
+        data-search={searchHaystack}
+        style={a.featured ? 'border: 2px solid var(--gold); position: relative;' : ''}
+      >
+        {a.featured && (
+          <span class="chip" style="position:absolute;top:12px;right:12px;z-index:2;background:var(--gold);color:var(--ink);font-weight:700;border:none;box-shadow:0 2px 6px rgba(0,0,0,0.15)">
+            📌 Pinned
+          </span>
+        )}
+        {a.image
+          ? <div class="card-media"><img src={a.image} alt={a.imageAlt || a.title} width="800" height="450" loading="lazy" /></div>
+          : <div class="card-media" aria-hidden="true"><span>Article image to be added</span></div>}
+        <div class="row" style="justify-content:space-between;margin-top:4px">
+          <span class="chip">{a.topic}</span>
+          <span class="small">{fmt(a.date)} &bull; {a.readingTime} min read</span>
+        </div>
+        {a.serviceOffering && (
+          <p class="small" style="color:var(--gold-dark, #8A6500);font-weight:600;margin-top:2px">
+            {a.serviceOffering}
+          </p>
+        )}
+        <h3><a href={`/insights/${a.slug}/`} style="text-decoration:none">{a.title}</a></h3>
+        <p>{a.excerpt}</p>
+        <div class="row" style="justify-content:space-between;align-items:center;margin-top:auto;padding-top:12px">
+          <span class="small" style="color:var(--field);font-weight:600">{a.author}</span>
+          <a class="btn-case" href={`/insights/${a.slug}/`}>Read article <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+    );
+  })}
 </div></section>
+
+<!-- Related Services Strip -->
+<section class="sec alt" style="border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="w stack" style="gap:16px">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px">
+      <div>
+        <h2 style="font-size:1.3rem;margin:0">Commission a study or assessment</h2>
+        <p class="small" style="color:var(--text);margin-top:4px">Our publications reflect work delivered across core ATRS engineering service lines.</p>
+      </div>
+      <a class="more" href="/services/">All services &rarr;</a>
+    </div>
+    <div class="g" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
+      <a class="card" href="/services/traffic-impact-assessment/" style="text-decoration:none;padding:16px;border-color:var(--gold)">
+        <span class="chip" style="align-self:flex-start;font-size:0.75rem">Fast Approval</span>
+        <h3 style="font-size:1rem;margin:6px 0 2px">Traffic Impact Assessment (TIA)</h3>
+        <p class="small">Developer submissions to KeNHA, KURA &amp; County standards.</p>
+      </a>
+      <a class="card" href="/services/traffic-engineering/" style="text-decoration:none;padding:16px">
+        <span class="chip" style="align-self:flex-start;font-size:0.75rem">Engineering</span>
+        <h3 style="font-size:1rem;margin:6px 0 2px">Traffic Engineering &amp; Operations</h3>
+        <p class="small">Video surveys, signal design &amp; junction layouts.</p>
+      </a>
+      <a class="card" href="/services/road-safety-engineering/" style="text-decoration:none;padding:16px">
+        <span class="chip" style="align-self:flex-start;font-size:0.75rem">Audits</span>
+        <h3 style="font-size:1rem;margin:6px 0 2px">Road Safety Engineering</h3>
+        <p class="small">Independent audits (Stages 1-4) &amp; blackspot mitigation.</p>
+      </a>
+      <a class="card" href="/services/mobility-planning/" style="text-decoration:none;padding:16px">
+        <span class="chip" style="align-self:flex-start;font-size:0.75rem">Transit</span>
+        <h3 style="font-size:1rem;margin:6px 0 2px">Transport &amp; Mobility Planning</h3>
+        <p class="small">BRT corridor service design, demand modelling &amp; SUMP.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+(function () {
+  var cards = [].slice.call(document.querySelectorAll('.article-card'));
+  var searchInput = document.getElementById('insight-search');
+  var filterButtons = [].slice.call(document.querySelectorAll('[data-cat]'));
+  var emptyMsg = document.getElementById('insight-none');
+  var activeCat = 'all';
+  var query = '';
+
+  function filterArticles() {
+    var matchCount = 0;
+    cards.forEach(function (card) {
+      var catString = card.getAttribute('data-cats') || '';
+      var searchString = card.getAttribute('data-search') || '';
+
+      var matchesCategory = (activeCat === 'all') || (catString.indexOf(activeCat) !== -1);
+      var matchesSearch = (!query) || (searchString.indexOf(query) !== -1);
+
+      var visible = matchesCategory && matchesSearch;
+      card.style.display = visible ? '' : 'none';
+      if (visible) matchCount++;
+    });
+
+    if (emptyMsg) {
+      emptyMsg.hidden = (matchCount > 0);
+    }
+  }
+
+  filterButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      filterButtons.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+      btn.setAttribute('aria-pressed', 'true');
+      activeCat = btn.getAttribute('data-cat') || 'all';
+      filterArticles();
+    });
+  });
+
+  if (searchInput) {
+    searchInput.addEventListener('input', function () {
+      query = searchInput.value.trim().toLowerCase();
+      filterArticles();
+    });
+  }
+})();
+</script>
 </Base>
