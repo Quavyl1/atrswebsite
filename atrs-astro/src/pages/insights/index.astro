@@ -3,8 +3,6 @@ import Base from '../../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 import { sanityClient } from '../../sanity/client';
 
-export const prerender = false;
-
 // 1. Fetch live articles from Sanity (ordered by pinned/featured first, then publication date)
 let sanityArticles: any[] = [];
 try {

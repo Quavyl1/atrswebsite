@@ -1,19 +1,15 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { getEntry } from 'astro:content';
+import { getCollection } from 'astro:content';
 import { sanityClient } from '../../sanity/client';
 import PortableBody from '../../components/PortableBody';
 
-export const prerender = false;
-
-const { slug } = Astro.params;
-
-// 1. Check Sanity first
-let sanityArticle: any = null;
-if (slug) {
+export async function getStaticPaths() {
+  const localArticles = await getCollection('articles');
+  let sanityArticles: any[] = [];
   try {
-    sanityArticle = await sanityClient.fetch(
-      `*[_type == "article" && slug.current == $slug][0] {
+    sanityArticles = await sanityClient.fetch(`
+      *[_type == "article" && defined(slug.current)] {
         title,
         "slug": slug.current,
         date,
@@ -27,90 +23,109 @@ if (slug) {
         "authorRole": author->role,
         "authorAvatar": author->avatar.asset->url,
         body
-      }`,
-      { slug }
-    );
+      }
+    `);
   } catch (err) {
-    sanityArticle = null;
+    sanityArticles = [];
   }
+
+  const sanitySlugs = new Set((sanityArticles || []).map((a: any) => a.slug));
+
+  const localPaths = localArticles
+    .filter((a) => !sanitySlugs.has(a.slug))
+    .map((a) => ({
+      params: { slug: a.slug },
+      props: {
+        article: {
+          title: a.data.title,
+          slug: a.slug,
+          date: a.data.date,
+          topic: a.data.topic,
+          serviceOffering: null,
+          excerpt: a.data.excerpt,
+          featured: false,
+          image: a.data.image,
+          imageAlt: a.data.imageAlt,
+          author: 'ATRS Engineering',
+          authorRole: null,
+          authorAvatar: null,
+          isSanity: false,
+          renderContent: async () => (await a.render()).Content,
+        },
+      },
+    }));
+
+  const sanityPaths = (sanityArticles || []).map((sa: any) => ({
+    params: { slug: sa.slug },
+    props: {
+      article: {
+        ...sa,
+        isSanity: true,
+      },
+    },
+  }));
+
+  return [...sanityPaths, ...localPaths];
 }
 
-// 2. If not in Sanity, check local markdown articles
-let localArticle: any = null;
-let ContentComponent: any = null;
-
-if (!sanityArticle && slug) {
-  try {
-    localArticle = await getEntry('articles', slug);
-    if (localArticle) {
-      const rendered = await localArticle.render();
-      ContentComponent = rendered.Content;
-    }
-  } catch (err) {
-    localArticle = null;
-  }
-}
-
-if (!sanityArticle && !localArticle) {
-  return Astro.redirect('/404');
-}
-
-const isSanity = !!sanityArticle;
-const articleData = isSanity ? sanityArticle : localArticle.data;
+const { article } = Astro.props;
+const d = article;
 const fmt = (x: any) => (x instanceof Date ? x : new Date(x)).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-const pubDate = articleData.date ? (articleData.date instanceof Date ? articleData.date.toISOString().slice(0, 10) : new Date(articleData.date).toISOString().slice(0, 10)) : '';
+const pubDate = d.date ? (d.date instanceof Date ? d.date.toISOString().slice(0, 10) : new Date(d.date).toISOString().slice(0, 10)) : '';
 
-const authorName = articleData.author || articleData.authorName || 'ATRS Engineering';
-const heroImage = articleData.image || '/assets/transport-engineer-traffic-data-analysis.jpg';
+const authorName = d.author || 'ATRS Engineering';
+const heroImage = d.image || '/assets/transport-engineer-traffic-data-analysis.jpg';
 
 const ld = JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'Article',
-  headline: articleData.title,
-  description: articleData.excerpt,
-  image: articleData.image ? (articleData.image.startsWith('http') ? articleData.image : 'https://atrseng.co.ke' + articleData.image) : 'https://atrseng.co.ke/og-image.jpg',
+  headline: d.title,
+  description: d.excerpt,
+  image: d.image ? (d.image.startsWith('http') ? d.image : 'https://atrseng.co.ke' + d.image) : 'https://atrseng.co.ke/og-image.jpg',
   datePublished: pubDate,
   dateModified: pubDate,
   inLanguage: 'en',
-  mainEntityOfPage: 'https://atrseng.co.ke/insights/' + slug + '/',
+  mainEntityOfPage: 'https://atrseng.co.ke/insights/' + d.slug + '/',
   author: { '@type': 'Person', name: authorName },
   publisher: { '@type': 'Organization', '@id': 'https://atrseng.co.ke/#org', name: 'ATRS Engineering Consultants Limited', logo: { '@type': 'ImageObject', url: 'https://atrseng.co.ke/icon-512.png' } }
 });
+
+const ContentComponent = !d.isSanity && d.renderContent ? await d.renderContent() : null;
 ---
-<Base title={`${articleData.title} | ATRS`} description={articleData.excerpt} path={`/insights/${slug}/`} ld={[ld]}>
+<Base title={`${d.title} | ATRS`} description={d.excerpt} path={`/insights/${d.slug}/`} ld={[ld]}>
 <div class="progress" aria-hidden="true"><span></span></div>
 <section class="hero-bg page-hero">
   <img class="hero-bg-img" aria-hidden="true" src={heroImage} alt="" width="1600" height="900" fetchpriority="high" />
   <div class="w stack" style="gap:16px">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/insights/">Insights</a> / {articleData.title}</nav>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/insights/">Insights</a> / {d.title}</nav>
     <div class="row" style="align-items:center;gap:10px">
-      <span class="chip">{articleData.topic}</span>
-      {articleData.featured && (
+      <span class="chip">{d.topic}</span>
+      {d.featured && (
         <span class="chip" style="background:var(--gold);color:var(--ink);font-weight:700;border:none">
           📌 Pinned Article
         </span>
       )}
-      <span class="small" style="color:#E8ECF1">{fmt(articleData.date)}</span>
+      <span class="small" style="color:#E8ECF1">{fmt(d.date)}</span>
     </div>
-    <h1 style="max-width:860px;color:#fff">{articleData.title}</h1>
-    {articleData.serviceOffering && (
+    <h1 style="max-width:860px;color:#fff">{d.title}</h1>
+    {d.serviceOffering && (
       <p class="small" style="color:var(--gold);font-weight:600">
-        Capability: {articleData.serviceOffering}
+        Capability: {d.serviceOffering}
       </p>
     )}
     <div class="row" style="align-items:center;gap:12px;margin-top:6px">
-      {articleData.authorAvatar && (
-        <img src={articleData.authorAvatar} alt={authorName} class="avatar" style="width:40px;height:40px;border-color:var(--gold)" />
+      {d.authorAvatar && (
+        <img src={d.authorAvatar} alt={authorName} class="avatar" style="width:40px;height:40px;border-color:var(--gold)" />
       )}
       <div>
         <p class="small" style="font-weight:700;color:#fff">{authorName}</p>
-        {articleData.authorRole && <p class="small" style="color:#C9D1DC">{articleData.authorRole}</p>}
+        {d.authorRole && <p class="small" style="color:#C9D1DC">{d.authorRole}</p>}
       </div>
     </div>
   </div>
 </section>
 <section class="sec"><div class="w stack" style="max-width:760px;margin:0 auto">
-  {isSanity ? <PortableBody value={articleData.body} client:load /> : (ContentComponent && <ContentComponent />)}
+  {d.isSanity ? <PortableBody value={d.body} client:load /> : (ContentComponent && <ContentComponent />)}
   <p style="margin-top:32px"><a class="btn-case" href="/insights/">&larr; All insights</a></p>
 </div></section>
 </Base>

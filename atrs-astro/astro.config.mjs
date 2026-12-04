@@ -1,22 +1,13 @@
-import { defineConfig } from 'astro/config';
+import { defineConfig, passthroughImageService } from 'astro/config';
 import react from '@astrojs/react';
 import markdoc from '@astrojs/markdoc';
-import cloudflare from '@astrojs/cloudflare';
-import sanity from '@sanity/astro';
 
 export default defineConfig({
   site: 'https://atrseng.co.ke',
-  output: 'hybrid',
-  adapter: cloudflare(),
+      image: { service: passthroughImageService() },
   integrations: [
     react(),
     markdoc(),
-    sanity({
-      projectId: 'j1m62ej1',
-      dataset: 'production',
-      studioBasePath: '/studio',
-      useCdn: false,
-    }),
   ],
   vite: { server: { allowedHosts: true } },
 });
