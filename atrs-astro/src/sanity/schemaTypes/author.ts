@@ -8,7 +8,7 @@ export const authorType = defineType({
     defineField({
       name: 'name',
       title: 'Full Name',
-      description: 'e.g. Eng. Derrick, Eng. Alice Mwangi, or guest author name',
+      description: 'e.g. Lead Engineer, Transport Planner, or guest author name',
       type: 'string',
       validation: (rule) => rule.required(),
     }),
