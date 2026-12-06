@@ -315,14 +315,13 @@ const ContentComponent = !d.isSanity && d.renderContent ? await d.renderContent(
     {d.isSanity ? <PortableBody value={d.body} client:load /> : (ContentComponent && <ContentComponent />)}
   </div>
 
-  <!-- AEO & GEO Search Questions (Answer Engine Optimization) -->
+  <!-- Search & Technical FAQs -->
   {aeoQuestions.length > 0 && (
     <div class="article-aeo">
       <div class="article-aeo-header">
-        <h3>Search Questions &amp; Direct Technical Answers</h3>
-        <span class="aeo-badge">AEO Knowledge Base</span>
+        <h3>Key Technical Questions &amp; Answers</h3>
       </div>
-      <p class="small" style="color:var(--text);margin-bottom:14px">Direct technical answers addressing regulatory and industry search queries on this topic.</p>
+      <p class="small" style="color:var(--text);margin-bottom:14px">Practical technical answers addressing regulatory and project requirements on this topic.</p>
       <div class="faq">
         {aeoQuestions.map((qa) => (
           <details style="background:#fff">
