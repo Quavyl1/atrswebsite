@@ -450,3 +450,23 @@ a.pillar{text-decoration:none}
     transform: none !important;
   }
 }
+
+/* ---------- DotPonder for Countries of Experience Card ---------- */
+.stat-dotponder-wrap {
+  margin-top: auto;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  min-height: 88px;
+  opacity: 0.92;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.stat:hover .stat-dotponder-wrap {
+  opacity: 1;
+  transform: scale(1.04);
+}
+@media (prefers-reduced-motion: reduce) {
+  .stat-dotponder-wrap {
+    transform: none !important;
+  }
+}

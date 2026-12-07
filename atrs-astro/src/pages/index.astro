@@ -23,6 +23,7 @@ const org = JSON.stringify({
   import { createRoot } from 'react-dom/client';
   import ArcLoad from '../components/ArcLoad';
   import WaveThink from '../components/WaveThink';
+  import DotPonder from '../components/DotPonder';
 
   function initStatsAnimation() {
     // 1. Mount WaveThink on Projects Delivered (stat-a)
@@ -65,6 +66,28 @@ const org = JSON.stringify({
           color: '#14202E', // ATRS brand dark ink matching the stat-b card and website
           minOpacity: 0.3,
           label: 'Kilometres covered rotating arcs',
+        })
+      );
+    }
+
+    // 3. Mount DotPonder on Countries of Experience (stat-c)
+    const dotMount = document.getElementById('dotponder-mount');
+    if (dotMount && !dotMount.hasAttribute('data-mounted')) {
+      dotMount.setAttribute('data-mounted', 'true');
+      createRoot(dotMount).render(
+        createElement(DotPonder, {
+          size: 88,
+          pattern: 'rings',
+          dotSize: 3,
+          density: 10,
+          duration: 1.6,
+          stagger: 0.08,
+          gap: 0.5,
+          direction: 'left',
+          tilt: 18,
+          color: '#14202E', // ATRS Brand Dark Ink matching stat-c border and text
+          backOpacity: 0.2,
+          label: 'Countries of experience 3D globe animation',
         })
       );
     }
