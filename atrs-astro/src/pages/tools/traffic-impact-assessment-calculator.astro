@@ -1,0 +1,323 @@
+---
+import Base from '../../layouts/Base.astro';
+
+const title = 'Kenya Traffic Impact Assessment (TIA) Calculator & Threshold Checker | ATRS Engineering';
+const desc = 'Free interactive TIA checker for developers in Kenya. Calculate expected peak hour trips, determine whether KeNHA, KURA or County approval is legally required, and get your technical scope checklist instantly.';
+
+const ld = [
+  JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Kenya Traffic Impact Assessment (TIA) Threshold & Trip Calculator',
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'All',
+    browserRequirements: 'Requires JavaScript',
+    description: desc,
+    url: 'https://atrseng.co.ke/tools/traffic-impact-assessment-calculator/',
+    creator: {
+      '@type': 'Organization',
+      name: 'ATRS Engineering Consultants Limited',
+      url: 'https://atrseng.co.ke/'
+    }
+  })
+];
+---
+<Base title={title} description={desc} path="/tools/traffic-impact-assessment-calculator/" ld={ld}>
+<section class="hero-bg page-hero">
+  <img class="hero-bg-img" aria-hidden="true" src="/assets/tia-hero-junction-kenya.jpg" alt="" width="1600" height="900" fetchpriority="high" />
+  <div class="w stack" style="gap:16px">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/services/">Tools</a> / TIA Calculator</nav>
+    <span class="chip" style="align-self:flex-start">Free Developer Tool &bull; No Signup</span>
+    <h1 style="max-width:860px">Kenya TIA Threshold &amp; Trip Generation Calculator</h1>
+    <p style="max-width:720px;font-size:1.15rem">Check if your development legally requires a Traffic Impact Assessment, identify your approving authority, and estimate your peak hour traffic impact instantly.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="w split split-r">
+    <!-- Calculator Card -->
+    <div class="stack" style="gap:24px">
+      <div class="card" style="padding:28px;border:2px solid var(--gold);background:#fff">
+        <h2 style="font-size:1.4rem;margin-bottom:8px">1. Development Parameters</h2>
+        <p class="small" style="color:var(--text);margin-bottom:20px">Configure your proposed development to determine statutory requirements under KeNHA, KURA and County Development Control regulations.</p>
+
+        <div class="stack" style="gap:18px">
+          <div class="field">
+            <label for="dev-type">Development Category</label>
+            <select id="dev-type" style="min-height:46px;font-weight:600">
+              <option value="commercial_retail">Commercial Shopping Centre / Retail Mall</option>
+              <option value="residential_apartments">Multi-Family Residential Apartments</option>
+              <option value="office_park">Commercial Office Park / Complex</option>
+              <option value="fuel_station">Petrol / Fuel Service Station</option>
+              <option value="institution_school">Educational Institution / School</option>
+              <option value="industrial_warehouse">Industrial / Logistics Warehouse</option>
+              <option value="mixed_use">Mixed-Use Commercial &amp; Residential</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="dev-scale" id="scale-label">Gross Floor Area (Square Metres - GFA)</label>
+            <div style="display:flex;gap:12px;align-items:center">
+              <input type="number" id="dev-scale" value="5000" min="50" step="50" style="font-size:1.1rem;font-weight:700;max-width:200px" />
+              <span class="small" id="scale-unit" style="font-weight:600;color:var(--field)">sq. metres GFA</span>
+            </div>
+            <input type="range" id="dev-scale-range" min="100" max="25000" value="5000" step="100" style="margin-top:8px" />
+          </div>
+
+          <div class="field">
+            <label for="road-class">Adjoining Road Access Jurisdiction</label>
+            <select id="road-class" style="min-height:46px;font-weight:600">
+              <option value="kenha_trunk">National Trunk Road — KeNHA (Class A, B, or C Highway)</option>
+              <option value="kura_urban">Urban Arterial / Collector — KURA (Class U)</option>
+              <option value="county_local">County / Municipal Road — County Government</option>
+            </select>
+            <p class="small" style="color:var(--field);margin-top:4px">Connecting directly to a national trunk highway triggers mandatory KeNHA access permits regardless of development scale.</p>
+          </div>
+
+          <div class="field">
+            <label for="location-zone">Regional Location</label>
+            <select id="location-zone" style="min-height:46px;font-weight:600">
+              <option value="nairobi_metro">Nairobi Metropolitan (Nairobi, Kiambu, Machakos, Kajiado)</option>
+              <option value="mombasa_coast">Mombasa &amp; Coastal Corridor</option>
+              <option value="regional_county">Other Regional County</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Instant Results Panel -->
+      <div class="card" id="results-panel" style="padding:28px;background:var(--ink);color:#fff">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px">
+          <h2 style="font-size:1.35rem;color:#fff;margin:0">2. Assessment Findings</h2>
+          <span id="status-badge" class="chip" style="background:var(--gold);color:var(--ink);font-weight:800;border:none">MANDATORY TIA REQUIRED</span>
+        </div>
+
+        <div class="g g-2" style="gap:16px;margin-bottom:24px">
+          <div style="background:rgba(255,255,255,0.06);padding:18px;border-radius:var(--radius);border:1px solid rgba(255,255,255,0.12)">
+            <p class="small" style="color:#C9D1DC;text-transform:uppercase;letter-spacing:0.06em;font-weight:700">Approving Jurisdiction</p>
+            <h3 id="res-authority" style="font-size:1.2rem;color:#fff;margin:6px 0 4px">KeNHA (National Trunk)</h3>
+            <p class="small" id="res-authority-note" style="color:#D5DAE1">Requires formal TIA with 10-year Average Daily Traffic (ADT) projections and geometric access drawings.</p>
+          </div>
+
+          <div style="background:rgba(255,255,255,0.06);padding:18px;border-radius:var(--radius);border:1px solid rgba(255,255,255,0.12)">
+            <p class="small" style="color:#C9D1DC;text-transform:uppercase;letter-spacing:0.06em;font-weight:700">Estimated Peak Traffic</p>
+            <h3 id="res-trips" style="font-size:1.8rem;color:var(--gold);margin:4px 0 2px">190 trips/hr</h3>
+            <p class="small" id="res-trips-note" style="color:#D5DAE1">Combined inbound &amp; outbound trips during peak commuter hour (based on ITE standard trip rates).</p>
+          </div>
+        </div>
+
+        <h3 style="font-size:1.1rem;color:#fff;margin-bottom:12px">Required Technical Scope Items</h3>
+        <ul id="res-scope-list" class="plain" style="display:grid;gap:8px;color:#D5DAE1;font-size:0.95rem;margin-bottom:24px">
+          <li>&bull; Video-recorded classified traffic turning counts at access junctions</li>
+          <li>&bull; Average Daily Traffic (ADT) data with mandatory 10-year growth projection</li>
+          <li>&bull; SIDRA / VISSIM intersection capacity &amp; queue length analysis</li>
+          <li>&bull; Site access geometry drawings (acceleration / deceleration lanes if required)</li>
+          <li>&bull; Safe-system pedestrian crossing &amp; sight-distance verification</li>
+        </ul>
+
+        <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;border-top:1px solid rgba(255,255,255,0.15);padding-top:20px">
+          <a class="btn" id="res-quote-btn" href="/contact/" style="background:var(--gold);color:var(--ink)">Request Official TIA Quotation &rarr;</a>
+          <span class="small" style="color:#C9D1DC">24-hour response &bull; Itemised fee &bull; KeNHA &amp; County Compliant</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Sidebar Guidance -->
+    <aside class="card sticky-aside" style="top:96px">
+      <h3 style="font-size:1.15rem;margin-bottom:12px">Why Accuracy Matters</h3>
+      <p class="small" style="color:var(--text);margin-bottom:16px">In Kenya, building approvals stall when traffic impact is underestimated or submitted in an unapproved format. A compliant TIA protects your project from costly construction-stage redesigns.</p>
+
+      <div style="border-top:1px solid var(--line);padding-top:14px;margin-bottom:16px">
+        <h4 style="font-size:0.95rem;margin-bottom:6px">Relevant Authorities</h4>
+        <ul class="plain" style="display:grid;gap:6px;font-size:0.85rem;color:var(--text)">
+          <li><strong>KeNHA</strong>: Class A, B, C national highways</li>
+          <li><strong>KURA</strong>: City &amp; municipality arterials</li>
+          <li><strong>County Gov</strong>: Development Control Section</li>
+          <li><strong>NEMA</strong>: Second Schedule coordination</li>
+        </ul>
+      </div>
+
+      <div style="border-top:1px solid var(--line);padding-top:14px">
+        <h4 style="font-size:0.95rem;margin-bottom:6px">Verified TIA Track Record</h4>
+        <p class="small" style="color:var(--text);margin-bottom:10px">ATRS has delivered approved TIAs for major shopping complexes, service stations and mixed-use estates across Kenya.</p>
+        <a class="more" href="/projects/community-business-centre-tia/">See Community Business Centre TIA &rarr;</a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<script is:inline>
+(function() {
+  var devType = document.getElementById('dev-type');
+  var devScale = document.getElementById('dev-scale');
+  var devScaleRange = document.getElementById('dev-scale-range');
+  var scaleLabel = document.getElementById('scale-label');
+  var scaleUnit = document.getElementById('scale-unit');
+  var roadClass = document.getElementById('road-class');
+  var locationZone = document.getElementById('location-zone');
+
+  var statusBadge = document.getElementById('status-badge');
+  var resAuthority = document.getElementById('res-authority');
+  var resAuthorityNote = document.getElementById('res-authority-note');
+  var resTrips = document.getElementById('res-trips');
+  var resTripsNote = document.getElementById('res-trips-note');
+  var resScopeList = document.getElementById('res-scope-list');
+  var resQuoteBtn = document.getElementById('res-quote-btn');
+
+  var CONFIG = {
+    commercial_retail: {
+      label: "Gross Floor Area (Square Metres - GFA)",
+      unit: "sq. metres GFA",
+      rate: 0.038, // 38 trips per 1000 sqm
+      min: 200, max: 25000, default: 5000,
+      threshold: 1500,
+      name: "Commercial Shopping Mall / Retail"
+    },
+    residential_apartments: {
+      label: "Number of Dwelling Units / Apartments",
+      unit: "apartments / units",
+      rate: 0.65, // trips per unit peak hour
+      min: 10, max: 800, default: 120,
+      threshold: 40,
+      name: "Residential Apartment Complex"
+    },
+    office_park: {
+      label: "Gross Office Area (Square Metres - GFA)",
+      unit: "sq. metres GFA",
+      rate: 0.018, // 18 trips per 1000 sqm
+      min: 500, max: 30000, default: 6000,
+      threshold: 2000,
+      name: "Commercial Office Building / Park"
+    },
+    fuel_station: {
+      label: "Number of Fuel Dispensing Nozzles",
+      unit: "dispensing nozzles",
+      rate: 14, // trips per nozzle
+      min: 2, max: 24, default: 6,
+      threshold: 2,
+      name: "Petrol / Fuel Service Station"
+    },
+    institution_school: {
+      label: "Enrolled Student Capacity",
+      unit: "students",
+      rate: 0.42, // trips per student peak
+      min: 50, max: 3000, default: 500,
+      threshold: 150,
+      name: "Educational Institution / School"
+    },
+    industrial_warehouse: {
+      label: "Gross Warehouse / Logistics Area (GFA)",
+      unit: "sq. metres GFA",
+      rate: 0.006, // 6 trips per 1000 sqm (high heavy-vehicle share)
+      min: 500, max: 50000, default: 10000,
+      threshold: 3000,
+      name: "Industrial & Logistics Warehouse"
+    },
+    mixed_use: {
+      label: "Combined Development Area (Square Metres GFA)",
+      unit: "sq. metres GFA",
+      rate: 0.028,
+      min: 1000, max: 40000, default: 8000,
+      threshold: 2000,
+      name: "Mixed-Use Commercial & Residential"
+    }
+  };
+
+  function updateInputControls() {
+    var c = CONFIG[devType.value];
+    scaleLabel.textContent = c.label;
+    scaleUnit.textContent = c.unit;
+    devScale.min = c.min;
+    devScale.max = c.max;
+    devScaleRange.min = c.min;
+    devScaleRange.max = c.max;
+    if (parseInt(devScale.value) < c.min || parseInt(devScale.value) > c.max) {
+      devScale.value = c.default;
+      devScaleRange.value = c.default;
+    }
+    calculate();
+  }
+
+  function calculate() {
+    var type = devType.value;
+    var c = CONFIG[type];
+    var scale = parseFloat(devScale.value) || 0;
+    var road = roadClass.value;
+
+    var estimatedTrips = Math.round(scale * c.rate);
+    if (type === 'fuel_station') {
+      // 40% pass-by discount for fuel stations
+      estimatedTrips = Math.round(estimatedTrips * 0.65);
+    }
+
+    var isMandatory = (scale >= c.threshold) || (estimatedTrips >= 80) || (road === 'kenha_trunk');
+
+    // Status Badge
+    if (isMandatory) {
+      statusBadge.textContent = "MANDATORY TIA REQUIRED";
+      statusBadge.style.background = "var(--gold)";
+      statusBadge.style.color = "var(--ink)";
+    } else {
+      statusBadge.textContent = "MINOR STUDY / TRAFFIC OPINION";
+      statusBadge.style.background = "#22c55e";
+      statusBadge.style.color = "#fff";
+    }
+
+    // Trips Output
+    resTrips.textContent = estimatedTrips + " trips/hr";
+    resTripsNote.textContent = "Estimated peak hour vehicular trips generated by " + scale + " " + c.unit + " based on standard trip generation rates.";
+
+    // Authority output
+    var scope = [];
+    if (road === 'kenha_trunk') {
+      resAuthority.textContent = "KeNHA (National Highway)";
+      resAuthorityNote.textContent = "Mandatory approval by Kenya National Highways Authority. Requires formal 10-year ADT projection and geometric approval for any acceleration/deceleration lanes.";
+      scope.push("Video-recorded classified counts at highway interface and access points");
+      scope.push("Mandatory 10-year Average Daily Traffic (ADT) demand forecasting");
+      scope.push("SIDRA / VISSIM intersection capacity & queue simulation");
+      scope.push("Detailed geometric engineering drawings for acceleration/deceleration lanes");
+      scope.push("Road safety review addressing heavy goods vehicles and highway speeds");
+    } else if (road === 'kura_urban') {
+      resAuthority.textContent = "KURA (Urban Arterial)";
+      resAuthorityNote.textContent = "Reviewed by Kenya Urban Roads Authority alongside County Development Control. Focuses on urban congestion, signal timings, and pedestrian connectivity.";
+      scope.push("Classified turning movement counts at surrounding urban junctions");
+      scope.push("Peak-hour traffic signal priority and queue spillback analysis");
+      scope.push("Non-motorized transport (pedestrian / cyclist) safety and crossing facilities");
+      scope.push("Internal site circulation and parking queue absorption assessment");
+      scope.push("Submission documentation for KURA & County Development Control");
+    } else {
+      resAuthority.textContent = "County Government (Physical Planning)";
+      resAuthorityNote.textContent = "Submitted to the County Department of Lands and Physical Planning (e.g. Nairobi, Kiambu, Machakos) as part of architectural approval under EMCA / Physical Planning Act.";
+      scope.push("Surrounding road network traffic counts and peak-hour assessment");
+      scope.push("Site entry/exit layout and line-of-sight safety verification");
+      scope.push("Adequacy of on-site parking provision against County Planning Bylaws");
+      scope.push("Traffic management plan to prevent on-street queue obstruction");
+    }
+
+    // Render scope list
+    resScopeList.innerHTML = scope.map(function(item) {
+      return "<li>&bull; " + item + "</li>";
+    }).join("");
+
+    // Update CTA link with pre-filled subject
+    var msg = "Inquiry: " + c.name + " (" + scale + " " + c.unit + ") on " + resAuthority.textContent;
+    resQuoteBtn.href = "/contact/?brief=" + encodeURIComponent(msg);
+  }
+
+  devType.addEventListener('change', updateInputControls);
+  devScale.addEventListener('input', function() {
+    devScaleRange.value = devScale.value;
+    calculate();
+  });
+  devScaleRange.addEventListener('input', function() {
+    devScale.value = devScaleRange.value;
+    calculate();
+  });
+  roadClass.addEventListener('change', calculate);
+  locationZone.addEventListener('change', calculate);
+
+  // Initial run
+  updateInputControls();
+})();
+</script>
+</Base>

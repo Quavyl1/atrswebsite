@@ -8,7 +8,7 @@ export async function GET() {
     '/services/mobility-planning/', '/services/low-emission-transport/',
     '/services/road-safety-engineering/', '/services/data-analytics/',
     '/projects/', '/insights/', '/about/', '/partner/', '/contact/',
-    '/capability-statement/', '/credentials/', '/privacy/', '/terms/'];
+    '/capability-statement/', '/tools/traffic-impact-assessment-calculator/', '/credentials/', '/privacy/', '/terms/'];
   const projects = (await getCollection('projects')).map((p) => ({ u: `/projects/${p.slug}/`, d: today }));
   const articles = (await getCollection('articles')).map((a) => ({ u: `/insights/${a.slug}/`, d: a.data.date.toISOString().slice(0, 10) }));
   const urls = [...fixed.map((u) => ({ u, d: today })), ...projects, ...articles]

@@ -5,3 +5,16 @@ import main from '../html/contact.html?raw';
 <Base title="Contact | ATRS Engineering Consultants Limited" description="Talk to an ATRS engineer: office at The Oval, Westlands, Nairobi. Send a brief and get a scoped response within 24 hours." path="/contact/" showBand={false}>
   <Fragment set:html={main} />
 </Base>
+
+<script is:inline>
+(function() {
+  var params = new URLSearchParams(window.location.search);
+  var brief = params.get('brief');
+  if (brief) {
+    var ta = document.getElementById('p-brief');
+    if (ta && !ta.value) {
+      ta.value = decodeURIComponent(brief);
+    }
+  }
+})();
+</script>
