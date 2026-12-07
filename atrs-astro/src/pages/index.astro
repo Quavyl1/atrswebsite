@@ -17,3 +17,37 @@ const org = JSON.stringify({
 <Base title="ATRS Engineering Consultants Limited" description="Traffic engineering, road safety and awareness consultancy in Nairobi. Evidence-based studies for road authorities, development partners and developers across Africa." path="/" ld={[org]}>
   <Fragment set:html={main} />
 </Base>
+
+<script>
+  import { createElement } from 'react';
+  import { createRoot } from 'react-dom/client';
+  import ArcLoad from '../components/ArcLoad';
+
+  function initArc() {
+    const mount = document.getElementById('arcload-mount');
+    if (mount && !mount.hasAttribute('data-mounted')) {
+      mount.setAttribute('data-mounted', 'true');
+      createRoot(mount).render(
+        createElement(ArcLoad, {
+          size: 88,
+          lines: 3,
+          cuts: 3,
+          cutSpacing: 32,
+          lineSpacing: 8,
+          lineWidth: 2,
+          speed: 0.32,
+          alternate: true,
+          color: '#14202E', // ATRS brand dark ink matching the stat-b card and website
+          minOpacity: 0.3,
+          label: 'Kilometres covered rotating arcs',
+        })
+      );
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initArc);
+  } else {
+    initArc();
+  }
+</script>
