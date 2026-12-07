@@ -22,12 +22,37 @@ const org = JSON.stringify({
   import { createElement } from 'react';
   import { createRoot } from 'react-dom/client';
   import ArcLoad from '../components/ArcLoad';
+  import WaveThink from '../components/WaveThink';
 
-  function initArc() {
-    const mount = document.getElementById('arcload-mount');
-    if (mount && !mount.hasAttribute('data-mounted')) {
-      mount.setAttribute('data-mounted', 'true');
-      createRoot(mount).render(
+  function initStatsAnimation() {
+    // 1. Mount WaveThink on Projects Delivered (stat-a)
+    const waveMount = document.getElementById('wavethink-mount');
+    if (waveMount && !waveMount.hasAttribute('data-mounted')) {
+      waveMount.setAttribute('data-mounted', 'true');
+      createRoot(waveMount).render(
+        createElement(WaveThink, {
+          size: 88,
+          bars: 9,
+          barWidth: 5,
+          gap: 5,
+          radius: 2.5,
+          minHeight: 12,
+          maxHeight: 46,
+          duration: 2.4,
+          stagger: 0.28,
+          align: 'center',
+          color: '#F2B705', // ATRS Brand Gold matching stat-a card and website
+          minOpacity: 0.35,
+          label: 'Projects delivered pulse animation',
+        })
+      );
+    }
+
+    // 2. Mount ArcLoad on Kilometres Covered (stat-b)
+    const arcMount = document.getElementById('arcload-mount');
+    if (arcMount && !arcMount.hasAttribute('data-mounted')) {
+      arcMount.setAttribute('data-mounted', 'true');
+      createRoot(arcMount).render(
         createElement(ArcLoad, {
           size: 88,
           lines: 3,
@@ -46,8 +71,8 @@ const org = JSON.stringify({
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initArc);
+    document.addEventListener('DOMContentLoaded', initStatsAnimation);
   } else {
-    initArc();
+    initStatsAnimation();
   }
 </script>
