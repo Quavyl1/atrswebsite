@@ -3,9 +3,18 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 export function getStaticPaths() {
-  return [
-    { params: { index: undefined } },
+  const routes = [
+    undefined,
+    'structure',
+    'structure/article',
+    'structure/project',
+    'structure/author',
+    'desk',
+    'intent',
+    'intent/create',
+    'intent/edit',
   ];
+  return routes.map((r) => ({ params: { index: r } }));
 }
 
 const html = fs.readFileSync(path.resolve('./public/studio/index.html'), 'utf-8');
