@@ -1,0 +1,13 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+
+export function getStaticPaths() {
+  return [
+    { params: { index: undefined } },
+  ];
+}
+
+const html = fs.readFileSync(path.resolve('./public/studio/index.html'), 'utf-8');
+---
+<Fragment set:html={html} />

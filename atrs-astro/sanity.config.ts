@@ -5,6 +5,7 @@ import { schemaTypes } from './src/sanity/schemaTypes';
 export default defineConfig({
   name: 'atrs-studio',
   title: 'ATRS Studio',
+  basePath: '/studio',
   projectId: 'j1m62ej1',
   dataset: 'production',
   plugins: [structureTool()],
