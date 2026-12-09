@@ -73,6 +73,53 @@ export const articleType = defineType({
       rows: 2,
     }),
     defineField({
+      name: 'targetAudience',
+      title: 'Target Audience',
+      type: 'string',
+    }),
+    defineField({
+      name: 'geographicFocus',
+      title: 'Geographic Focus',
+      type: 'string',
+    }),
+    defineField({
+      name: 'pubType',
+      title: 'Publication Type',
+      type: 'string',
+    }),
+    defineField({
+      name: 'primaryKeyword',
+      title: 'Primary Keyword',
+      type: 'string',
+    }),
+    defineField({
+      name: 'secondaryKeywords',
+      title: 'Secondary Keywords',
+      type: 'array',
+      of: [{ type: 'string' }],
+    }),
+    defineField({
+      name: 'searchIntent',
+      title: 'Search Intent Classification',
+      type: 'string',
+    }),
+    defineField({
+      name: 'seoTitle',
+      title: 'SEO Meta Title Override',
+      type: 'string',
+    }),
+    defineField({
+      name: 'metaDescription',
+      title: 'SEO Meta Description Override',
+      type: 'text',
+      rows: 2,
+    }),
+    defineField({
+      name: 'qualityScore',
+      title: 'Editorial Quality Gate Score (out of 80)',
+      type: 'number',
+    }),
+    defineField({
       name: 'suggestedTitle',
       title: 'Suggested Topic Headline Templates',
       description: 'Optional headline inspiration based on common client search queries in Kenya.',
