@@ -66,13 +66,14 @@ export const projectType = defineType({
       type: 'string',
       options: {
         list: [
-          { title: '1. Awareness and Behaviour Change', value: 'Awareness and Behaviour Change' },
-          { title: '2. Traffic Impact Assessment (TIA)', value: 'Traffic Impact Assessment' },
-          { title: '3. Traffic Engineering and Operations', value: 'Traffic Engineering and Operations' },
-          { title: '4. Transport and Mobility Planning', value: 'Transport and Mobility Planning' },
-          { title: '5. Sustainable and Low-Emission Transport', value: 'Sustainable and Low-Emission Transport' },
-          { title: '6. Road Safety Engineering', value: 'Road Safety Engineering' },
-          { title: '7. Data, Analytics and Advisory', value: 'Data, Analytics and Advisory' },
+          { title: '1. Transport Planning and Engineering', value: 'Transport Planning and Engineering' },
+          { title: '2. Awareness and Behaviour Change', value: 'Awareness and Behaviour Change' },
+          { title: '3. Traffic Impact Assessment (TIA)', value: 'Traffic Impact Assessment' },
+          { title: '4. Traffic Engineering and Operations', value: 'Traffic Engineering and Operations' },
+          { title: '5. Transport and Mobility Planning', value: 'Transport and Mobility Planning' },
+          { title: '6. Sustainable and Low-Emission Transport', value: 'Sustainable and Low-Emission Transport' },
+          { title: '7. Road Safety Engineering', value: 'Road Safety Engineering' },
+          { title: '8. Data, Analytics and Advisory', value: 'Data, Analytics and Advisory' },
         ],
       },
     }),
@@ -84,6 +85,7 @@ export const projectType = defineType({
       of: [{ type: 'string' }],
       options: {
         list: [
+          { title: 'Transport Planning and Engineering', value: 'Transport Planning and Engineering' },
           { title: 'Awareness and Behaviour Change', value: 'Awareness and Behaviour Change' },
           { title: 'Traffic Impact Assessment (TIA)', value: 'Traffic Impact Assessment' },
           { title: 'Traffic Engineering and Operations', value: 'Traffic Engineering and Operations' },
