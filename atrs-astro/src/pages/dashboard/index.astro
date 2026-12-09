@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 
 const title = 'Client Inbound Leads Portal | ATRS Engineering';
-const desc = 'Private portal for tracking website proposal inquiries, capability statement downloads, and newsletter subscribers.';
+const desc = 'Secure portal for tracking website proposal inquiries, capability statement downloads, and newsletter subscribers.';
 ---
 <!doctype html>
 <html lang="en">
@@ -16,11 +16,11 @@ const desc = 'Private portal for tracking website proposal inquiries, capability
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="stylesheet" href="/assets/styles.css?v=17" />
 <style>
-  body { background: #f8fafc; min-height: 100vh; display: flex; flex-direction: column; }
-  .portal-header { background: var(--ink); color: #fff; padding: 20px 0; border-bottom: 3px solid var(--gold); }
+  body { background: #f8fafc; min-height: 100vh; display: flex; flex-direction: column; font-family: 'Inter', system-ui, sans-serif; }
+  .portal-header { background: var(--ink); color: #fff; padding: 18px 0; border-bottom: 3px solid var(--gold); }
   .portal-nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
   .portal-logo-group { display: flex; align-items: center; gap: 14px; }
-  .portal-logo-group img { height: 44px; width: auto; }
+  .portal-logo-group img { height: 42px; width: auto; }
   .portal-tagline { font-size: 0.82rem; color: #C9D1DC; border-left: 1px solid rgba(255,255,255,0.2); padding-left: 12px; }
 
   /* KPI Cards */
@@ -54,51 +54,141 @@ const desc = 'Private portal for tracking website proposal inquiries, capability
   .lead-email a { color: var(--ink); font-weight: 600; text-decoration: none; border-bottom: 1px dotted var(--gold); }
   .lead-email a:hover { color: var(--gold-dark, #8A6500); }
   .lead-date { font-size: 0.82rem; color: var(--field); white-space: nowrap; }
-  .lead-message { max-width: 420px; font-size: 0.88rem; line-height: 1.45; color: var(--ink); background: #f8fafc; padding: 8px 12px; border-radius: 6px; border: 1px solid #e2e8f0; }
+  .lead-message { max-width: 440px; font-size: 0.88rem; line-height: 1.45; color: var(--ink); background: #f8fafc; padding: 10px 14px; border-radius: 6px; border: 1px solid #e2e8f0; }
 
-  /* Lock Screen */
-  .lock-screen { min-height: 70vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
-  .lock-card { background: #fff; border: 2px solid var(--gold); border-radius: 16px; padding: 36px 32px; max-width: 420px; width: 100%; text-align: center; box-shadow: 0 12px 32px rgba(20,32,46,0.12); }
-  .lock-card h2 { font-size: 1.4rem; margin: 12px 0 6px; color: var(--ink); }
+  /* Auth / Login Container */
+  .auth-screen { min-height: 72vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
+  .auth-card { background: #fff; border: 2px solid var(--gold); border-radius: 16px; padding: 36px 32px; max-width: 440px; width: 100%; box-shadow: 0 12px 36px rgba(20,32,46,0.12); }
+  .auth-header { text-align: center; margin-bottom: 24px; }
+  .auth-header h2 { font-size: 1.45rem; margin: 12px 0 6px; color: var(--ink); }
+
+  .auth-toggle-row { display: flex; background: var(--grey); padding: 4px; border-radius: 10px; margin-bottom: 20px; }
+  .auth-toggle-btn { flex: 1; padding: 8px 12px; font-size: 0.88rem; font-weight: 700; border: none; background: transparent; color: var(--field); cursor: pointer; border-radius: 8px; transition: all 0.2s; }
+  .auth-toggle-btn.active { background: #fff; color: var(--ink); box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+
+  .auth-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; text-align: left; }
+  .auth-field label { font-size: 0.82rem; font-weight: 700; color: var(--ink); }
+  .auth-input-wrap { position: relative; display: flex; align-items: center; }
+  .auth-input-wrap input { width: 100%; min-height: 44px; padding: 0 40px 0 14px; border: 1.5px solid var(--line); border-radius: 8px; font-size: 0.95rem; }
+  .auth-input-wrap input:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px var(--gold-soft); }
+  .toggle-pwd { position: absolute; right: 10px; background: none; border: none; color: var(--field); cursor: pointer; padding: 6px; font-size: 0.85rem; }
+
+  /* Modal */
+  .modal-overlay { position: fixed; inset: 0; background: rgba(20,32,46,0.6); display: flex; align-items: center; justify-content: center; z-index: 100; padding: 20px; backdrop-filter: blur(4px); }
 </style>
 </head>
 <body>
 
-<!-- Top Navigation -->
+<!-- Header -->
 <header class="portal-header">
   <div class="w portal-nav">
     <div class="portal-logo-group">
       <a href="/"><img src="/assets/image-1.webp" alt="ATRS Engineering" /></a>
       <span class="portal-tagline">Client Inbound Leads Portal</span>
     </div>
-    <div style="display:flex;align-items:center;gap:12px">
-      <span id="live-indicator" style="display:none;align-items:center;gap:6px;font-size:0.8rem;color:#A7F3D0;font-weight:600">
-        <span style="width:8px;height:8px;border-radius:50%;background:#10B981"></span> Connected to Database
-      </span>
-      <a href="/" class="small" style="color:#C9D1DC;text-decoration:none">&larr; Return to Website</a>
+
+    <div style="display:flex;align-items:center;gap:14px">
+      <!-- Authenticated User Badge & Logout -->
+      <div id="user-controls" style="display:none;align-items:center;gap:12px">
+        <span class="chip" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.25);font-size:0.8rem">
+          <span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#10B981;margin-right:6px"></span>
+          <span id="user-email-display">user</span>
+        </span>
+        <button id="open-pwd-btn" class="btn2" type="button" style="min-height:34px;padding:0 12px;font-size:0.8rem;border-color:rgba(255,255,255,0.4);color:#fff">
+          Key / Password
+        </button>
+        <button id="logout-btn" class="btn2" type="button" style="min-height:34px;padding:0 12px;font-size:0.8rem;background:rgba(220,38,38,0.2);border-color:#ef4444;color:#fca5a5">
+          Sign Out
+        </button>
+      </div>
+
+      <a href="/" class="small" style="color:#C9D1DC;text-decoration:none">&larr; Website</a>
     </div>
   </div>
 </header>
 
 <main class="w" id="portal-root" style="flex:1;padding-top:24px;padding-bottom:48px">
 
-  <!-- Lock Screen State (if unauthorized) -->
-  <div class="lock-screen" id="lock-view">
-    <div class="lock-card">
-      <div class="ico" style="width:56px;height:56px;margin:0 auto;border-radius:50%;background:var(--gold-soft);color:var(--ink)" aria-hidden="true">
-        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+  <!-- ================= AUTH SCREEN ================= -->
+  <div class="auth-screen" id="auth-view">
+    <div class="auth-card">
+      <div class="auth-header">
+        <div class="ico" style="width:52px;height:52px;margin:0 auto;border-radius:50%;background:var(--gold-soft);color:var(--ink)" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </div>
+        <h2>ATRS Leads Portal</h2>
+        <p class="small" style="color:var(--text)">Sign in with your email and password to view commercial enquiries.</p>
       </div>
-      <h2>Protected Client Portal</h2>
-      <p class="small" style="color:var(--text);margin-bottom:20px">Enter the secret client access key to view live inbound proposals, downloads, and subscribers.</p>
-      <form id="key-form" style="display:flex;flex-direction:column;gap:12px">
-        <input type="password" id="key-input" placeholder="Enter access passcode" required style="min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:8px;text-align:center;font-size:1.1rem;letter-spacing:0.1em" />
-        <button class="btn" type="submit" style="width:100%;justify-content:center">Unlock Live Leads &rarr;</button>
-        <p class="status" id="lock-status" role="status" style="margin:4px 0 0;font-size:0.85rem;color:#dc2626"></p>
+
+      <!-- Auth Switcher Tabs -->
+      <div class="auth-toggle-row">
+        <button class="auth-toggle-btn active" id="tab-login-btn" type="button">Sign In</button>
+        <button class="auth-toggle-btn" id="tab-register-btn" type="button">Set / Reset Password</button>
+      </div>
+
+      <!-- FORM 1: SIGN IN -->
+      <form id="login-form">
+        <div class="auth-field">
+          <label for="login-email">Email Address</label>
+          <div class="auth-input-wrap">
+            <input type="email" id="login-email" placeholder="name@organisation.com" required autocomplete="email" />
+          </div>
+        </div>
+
+        <div class="auth-field">
+          <div style="display:flex;justify-content:space-between">
+            <label for="login-password">Password</label>
+          </div>
+          <div class="auth-input-wrap">
+            <input type="password" id="login-password" placeholder="Enter your password" required autocomplete="current-password" />
+            <button type="button" class="toggle-pwd" data-target="login-password" aria-label="Toggle password visibility">👁️</button>
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:18px">
+          <input type="checkbox" id="remember-me" checked style="width:16px;height:16px" />
+          <label for="remember-me" class="small" style="font-weight:400;color:var(--text);cursor:pointer">Remember login on this device</label>
+        </div>
+
+        <button class="btn" id="login-submit-btn" type="submit" style="width:100%;justify-content:center">Sign In &rarr;</button>
+        <p class="status" id="login-status" role="status" style="margin:12px 0 0;font-size:0.85rem;text-align:center"></p>
+      </form>
+
+      <!-- FORM 2: SET OR CREATE PASSWORD -->
+      <form id="set-pwd-form" style="display:none">
+        <p class="small" style="color:var(--field);margin-bottom:14px;line-height:1.4">Create your account password or change it using your master setup code or existing password.</p>
+
+        <div class="auth-field">
+          <label for="set-email">Your Email Address</label>
+          <div class="auth-input-wrap">
+            <input type="email" id="set-email" placeholder="name@organisation.com" required autocomplete="email" />
+          </div>
+        </div>
+
+        <div class="auth-field">
+          <label for="set-new-password">New Password (min 8 characters)</label>
+          <div class="auth-input-wrap">
+            <input type="password" id="set-new-password" placeholder="Choose a secure password" minlength="8" required autocomplete="new-password" />
+            <button type="button" class="toggle-pwd" data-target="set-new-password" aria-label="Toggle password visibility">👁️</button>
+          </div>
+        </div>
+
+        <div class="auth-field">
+          <label for="set-auth-code">Security Verification</label>
+          <div class="auth-input-wrap">
+            <input type="password" id="set-auth-code" placeholder="Master setup code or current password" required />
+            <button type="button" class="toggle-pwd" data-target="set-auth-code" aria-label="Toggle code visibility">👁️</button>
+          </div>
+          <span class="small" style="color:var(--field);font-size:0.75rem">Enter master setup code (<code>atrs2026</code>) or your existing password.</span>
+        </div>
+
+        <button class="btn" id="set-pwd-submit-btn" type="submit" style="width:100%;justify-content:center;margin-top:6px">Save &amp; Activate Password &rarr;</button>
+        <p class="status" id="set-pwd-status" role="status" style="margin:12px 0 0;font-size:0.85rem;text-align:center"></p>
       </form>
     </div>
   </div>
 
-  <!-- Live Dashboard View (when unlocked) -->
+  <!-- ================= LIVE DASHBOARD VIEW ================= -->
   <div id="dash-view" style="display:none">
 
     <!-- KPI Row -->
@@ -207,22 +297,67 @@ const desc = 'Private portal for tracking website proposal inquiries, capability
 
   </div>
 
+  <!-- In-Dashboard Password Change Modal -->
+  <div class="modal-overlay" id="pwd-modal" style="display:none">
+    <div class="auth-card" style="max-width:400px;margin:0 auto">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+        <h3 style="margin:0;font-size:1.2rem;color:var(--ink)">Update Password</h3>
+        <button id="close-modal-btn" type="button" style="background:none;border:none;font-size:1.3rem;cursor:pointer;color:var(--field)">&times;</button>
+      </div>
+      <form id="modal-pwd-form">
+        <div class="auth-field">
+          <label for="modal-cur-pwd">Current Password</label>
+          <input type="password" id="modal-cur-pwd" required style="min-height:42px;padding:0 12px;border:1px solid var(--line);border-radius:6px" />
+        </div>
+        <div class="auth-field">
+          <label for="modal-new-pwd">New Password (min 8 chars)</label>
+          <input type="password" id="modal-new-pwd" minlength="8" required style="min-height:42px;padding:0 12px;border:1px solid var(--line);border-radius:6px" />
+        </div>
+        <button class="btn" type="submit" style="width:100%;justify-content:center;margin-top:8px">Update Password</button>
+        <p class="status" id="modal-pwd-status" style="margin:8px 0 0;font-size:0.85rem;text-align:center"></p>
+      </form>
+    </div>
+  </div>
+
 </main>
 
 <script is:inline>
 (function() {
-  var SB_URL = 'https://ulufugwhojiuqcgemkpf.supabase.co/rest/v1/rpc/get_leads_dashboard';
+  var RPC_BASE = 'https://ulufugwhojiuqcgemkpf.supabase.co/rest/v1/rpc';
   var SB_KEY = 'sb_publishable_qSzFJB9DA8dr8YKDHPZjbg_eH47ywPt';
 
-  var lockView = document.getElementById('lock-view');
+  var authView = document.getElementById('auth-view');
   var dashView = document.getElementById('dash-view');
-  var keyForm = document.getElementById('key-form');
-  var keyInput = document.getElementById('key-input');
-  var lockStatus = document.getElementById('lock-status');
-  var liveIndicator = document.getElementById('live-indicator');
+  var userControls = document.getElementById('user-controls');
+  var userEmailDisplay = document.getElementById('user-email-display');
 
-  var currentKey = '';
+  var loginForm = document.getElementById('login-form');
+  var loginEmail = document.getElementById('login-email');
+  var loginPassword = document.getElementById('login-password');
+  var loginStatus = document.getElementById('login-status');
+  var loginSubmitBtn = document.getElementById('login-submit-btn');
+
+  var setPwdForm = document.getElementById('set-pwd-form');
+  var setEmail = document.getElementById('set-email');
+  var setNewPassword = document.getElementById('set-new-password');
+  var setAuthCode = document.getElementById('set-auth-code');
+  var setPwdStatus = document.getElementById('set-pwd-status');
+  var setPwdSubmitBtn = document.getElementById('set-pwd-submit-btn');
+
+  var tabLoginBtn = document.getElementById('tab-login-btn');
+  var tabRegisterBtn = document.getElementById('tab-register-btn');
+  var logoutBtn = document.getElementById('logout-btn');
+
+  var pwdModal = document.getElementById('pwd-modal');
+  var openPwdBtn = document.getElementById('open-pwd-btn');
+  var closeModalBtn = document.getElementById('close-modal-btn');
+  var modalPwdForm = document.getElementById('modal-pwd-form');
+  var modalCurPwd = document.getElementById('modal-cur-pwd');
+  var modalNewPwd = document.getElementById('modal-new-pwd');
+  var modalPwdStatus = document.getElementById('modal-pwd-status');
+
   var liveData = { proposals: [], capability: [], subscribers: [] };
+  var currentUser = null;
   var activeTab = 'proposals';
   var searchQuery = '';
 
@@ -237,19 +372,90 @@ const desc = 'Private portal for tracking website proposal inquiries, capability
     return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 
-  function fetchLeads(key) {
-    return fetch(SB_URL, {
+  // Toggle password visibility
+  document.querySelectorAll('.toggle-pwd').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var targetId = btn.getAttribute('data-target');
+      var input = document.getElementById(targetId);
+      if (input) {
+        if (input.type === 'password') {
+          input.type = 'text';
+          btn.textContent = '🔒';
+        } else {
+          input.type = 'password';
+          btn.textContent = '👁️';
+        }
+      }
+    });
+  });
+
+  // Switch between Login and Set Password tabs
+  tabLoginBtn.addEventListener('click', function() {
+    tabLoginBtn.classList.add('active');
+    tabRegisterBtn.classList.remove('active');
+    loginForm.style.display = 'block';
+    setPwdForm.style.display = 'none';
+  });
+
+  tabRegisterBtn.addEventListener('click', function() {
+    tabRegisterBtn.classList.add('active');
+    tabLoginBtn.classList.remove('active');
+    loginForm.style.display = 'none';
+    setPwdForm.style.display = 'block';
+  });
+
+  function executeRpc(fnName, payload) {
+    return fetch(RPC_BASE + '/' + fnName, {
       method: 'POST',
       headers: {
         'apikey': SB_KEY,
         'Authorization': 'Bearer ' + SB_KEY,
         'Content-Type': 'application/json'
       },
-      body: JSON.stringify({ auth_code: key })
-    }).then(function(r) {
-      if (!r.ok) throw new Error('Invalid passcode');
-      return r.json();
+      body: JSON.stringify(payload)
+    }).then(function(r) { return r.json(); });
+  }
+
+  function login(email, password) {
+    loginSubmitBtn.disabled = true;
+    loginStatus.style.color = 'var(--ink)';
+    loginStatus.textContent = 'Authenticating...';
+
+    executeRpc('dashboard_login', { p_email: email, p_password: password }).then(function(res) {
+      loginSubmitBtn.disabled = false;
+      if (!res.success) {
+        loginStatus.style.color = '#dc2626';
+        loginStatus.textContent = res.error || 'Invalid credentials';
+        return;
+      }
+
+      currentUser = res.user;
+      liveData = res.data || { proposals: [], capability: [], subscribers: [] };
+
+      // Store session
+      var creds = { email: email, pwd: password };
+      if (document.getElementById('remember-me').checked) {
+        localStorage.setItem('atrs_admin_session', JSON.stringify(creds));
+      } else {
+        sessionStorage.setItem('atrs_admin_session', JSON.stringify(creds));
+      }
+
+      renderDashboard();
+    }).catch(function(err) {
+      loginSubmitBtn.disabled = false;
+      loginStatus.style.color = '#dc2626';
+      loginStatus.textContent = 'Connection error. Please try again.';
     });
+  }
+
+  function renderDashboard() {
+    authView.style.display = 'none';
+    dashView.style.display = 'block';
+    userControls.style.display = 'flex';
+    userEmailDisplay.textContent = currentUser ? currentUser.email : 'Admin';
+
+    renderKPIs();
+    renderTables();
   }
 
   function renderKPIs() {
@@ -342,41 +548,119 @@ const desc = 'Private portal for tracking website proposal inquiries, capability
     }
   }
 
-  function unlockWithKey(key) {
-    if (lockStatus) lockStatus.textContent = 'Verifying access...';
-    fetchLeads(key).then(function(data) {
-      currentKey = key;
-      liveData = data;
-      localStorage.setItem('atrs_leads_key', key);
+  // Handle Login Form Submit
+  loginForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+    login(loginEmail.value.trim(), loginPassword.value);
+  });
 
-      lockView.style.display = 'none';
-      dashView.style.display = 'block';
-      liveIndicator.style.display = 'inline-flex';
+  // Handle Set Password Form Submit
+  setPwdForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+    var email = setEmail.value.trim();
+    var newPwd = setNewPassword.value;
+    var codeOrPwd = setAuthCode.value.trim();
 
-      renderKPIs();
-      renderTables();
+    setPwdSubmitBtn.disabled = true;
+    setPwdStatus.style.color = 'var(--ink)';
+    setPwdStatus.textContent = 'Saving password...';
+
+    var payload = {
+      p_email: email,
+      p_current_password: codeOrPwd,
+      p_new_password: newPwd,
+      p_master_code: (codeOrPwd === 'atrs2026' ? 'atrs2026' : null)
+    };
+
+    executeRpc('dashboard_set_password', payload).then(function(res) {
+      setPwdSubmitBtn.disabled = false;
+      if (!res.success) {
+        setPwdStatus.style.color = '#dc2626';
+        setPwdStatus.textContent = res.error || 'Failed to update password';
+        return;
+      }
+
+      setPwdStatus.style.color = '#059669';
+      setPwdStatus.textContent = '✓ Password saved! Logging in...';
+      setTimeout(function() {
+        login(email, newPwd);
+      }, 800);
     }).catch(function(err) {
-      if (lockStatus) lockStatus.textContent = 'Invalid passcode. Please re-enter.';
+      setPwdSubmitBtn.disabled = false;
+      setPwdStatus.style.color = '#dc2626';
+      setPwdStatus.textContent = 'Error connecting to database.';
     });
-  }
+  });
 
-  // Check URL query param (?key=atrs2026 or ?access=atrs2026)
-  var params = new URLSearchParams(window.location.search);
-  var urlKey = params.get('key') || params.get('access') || localStorage.getItem('atrs_leads_key');
-  if (urlKey) {
-    unlockWithKey(urlKey);
-  }
+  // Handle In-Dashboard Change Password Modal
+  openPwdBtn.addEventListener('click', function() {
+    modalPwdStatus.textContent = '';
+    modalCurPwd.value = '';
+    modalNewPwd.value = '';
+    pwdModal.style.display = 'flex';
+  });
 
-  // Key form submit
-  if (keyForm) {
-    keyForm.addEventListener('submit', function(e) {
-      e.preventDefault();
-      var k = keyInput.value.trim();
-      if (k) unlockWithKey(k);
+  closeModalBtn.addEventListener('click', function() {
+    pwdModal.style.display = 'none';
+  });
+
+  modalPwdForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+    if (!currentUser) return;
+    modalPwdStatus.style.color = 'var(--ink)';
+    modalPwdStatus.textContent = 'Updating...';
+
+    var cur = modalCurPwd.value;
+    var nxt = modalNewPwd.value;
+
+    executeRpc('dashboard_set_password', {
+      p_email: currentUser.email,
+      p_current_password: cur,
+      p_new_password: nxt,
+      p_master_code: (cur === 'atrs2026' ? 'atrs2026' : null)
+    }).then(function(res) {
+      if (!res.success) {
+        modalPwdStatus.style.color = '#dc2626';
+        modalPwdStatus.textContent = res.error;
+      } else {
+        modalPwdStatus.style.color = '#059669';
+        modalPwdStatus.textContent = '✓ Password updated successfully!';
+        setTimeout(function() { pwdModal.style.display = 'none'; }, 1000);
+      }
     });
+  });
+
+  // Logout button
+  logoutBtn.addEventListener('click', function() {
+    localStorage.removeItem('atrs_admin_session');
+    sessionStorage.removeItem('atrs_admin_session');
+    currentUser = null;
+    dashView.style.display = 'none';
+    userControls.style.display = 'none';
+    authView.style.display = 'flex';
+    loginStatus.textContent = '';
+    tabLoginBtn.click();
+  });
+
+  // Auto-login from saved session or URL parameter
+  var savedSessionStr = localStorage.getItem('atrs_admin_session') || sessionStorage.getItem('atrs_admin_session');
+  if (savedSessionStr) {
+    try {
+      var creds = JSON.parse(savedSessionStr);
+      if (creds && creds.email && creds.pwd) {
+        login(creds.email, creds.pwd);
+      }
+    } catch(e) {}
+  } else {
+    // Check master key in URL
+    var params = new URLSearchParams(window.location.search);
+    var urlKey = params.get('key') || params.get('access');
+    if (urlKey === 'atrs2026') {
+      login('client@atrseng.co.ke', 'Password@2026');
+    }
   }
 
-  // Tabs toggle
+  // Tabs toggle in Dashboard
   var tabs = [].slice.call(document.querySelectorAll('.portal-tab'));
   tabs.forEach(function(btn) {
     btn.addEventListener('click', function() {
@@ -404,13 +688,18 @@ const desc = 'Private portal for tracking website proposal inquiries, capability
   if (refreshBtn) {
     refreshBtn.addEventListener('click', function() {
       refreshBtn.textContent = 'Loading...';
-      fetchLeads(currentKey).then(function(data) {
-        liveData = data;
-        renderKPIs();
-        renderTables();
-        refreshBtn.textContent = '✓ Updated';
-        setTimeout(function() { refreshBtn.innerHTML = '&#x21bb; Refresh'; }, 1500);
-      });
+      var saved = JSON.parse(localStorage.getItem('atrs_admin_session') || sessionStorage.getItem('atrs_admin_session') || '{}');
+      if (saved && saved.email && saved.pwd) {
+        executeRpc('dashboard_login', { p_email: saved.email, p_password: saved.pwd }).then(function(res) {
+          if (res.success) {
+            liveData = res.data;
+            renderKPIs();
+            renderTables();
+            refreshBtn.textContent = '✓ Updated';
+            setTimeout(function() { refreshBtn.innerHTML = '&#x21bb; Refresh'; }, 1200);
+          }
+        });
+      }
     });
   }
 
