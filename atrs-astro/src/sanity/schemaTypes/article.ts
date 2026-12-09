@@ -66,6 +66,12 @@ export const articleType = defineType({
       validation: (rule) => rule.required(),
     }),
     defineField({
+      name: 'serviceOffering',
+      title: 'Related Service Offering (Full Title)',
+      description: 'Full name of the associated ATRS service line.',
+      type: 'string',
+    }),
+    defineField({
       name: 'imageDescription',
       title: 'Recommended Cover Photo Description / Prompt',
       description: 'AI-generated specification of what photo or visual to upload for this publication.',
