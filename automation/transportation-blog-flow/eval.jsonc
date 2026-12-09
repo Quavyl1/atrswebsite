@@ -1,0 +1,28 @@
+{
+  "criteria": [
+    {
+      "name": "Research is relevant and recent",
+      "description": "The output addresses the supplied transportation-planning topic and geographic focus, prioritises the requested research period, and distinguishes older foundational sources from recent developments."
+    },
+    {
+      "name": "Evidence is traceable",
+      "description": "Important factual claims are supported by direct source links, publisher names and dates where available; unsupported or conflicting claims are explicitly qualified."
+    },
+    {
+      "name": "Technical usefulness for ATRS audiences",
+      "description": "The article explains practical implications for transport authorities, road agencies, development partners or infrastructure decision-makers, with a meaningful Kenya/East Africa lens where evidence supports it."
+    },
+    {
+      "name": "SEO and editorial completeness",
+      "description": "The draft includes a clear H1, standfirst, key takeaways, research approach, structured headings, conclusion, SEO title, meta description, suggested slug, natural keywords and references."
+    },
+    {
+      "name": "No fabricated claims or automatic publication",
+      "description": "The article does not invent statistics, citations, project credentials or quotations and is saved only as a draft; it does not publish to the live ATRS website."
+    }
+  ],
+  "assertions": [
+    { "name": "Draft output path returned", "contains": "Draft created:" },
+    { "name": "Regional context included", "contains": "Region:" }
+  ]
+}
