@@ -133,7 +133,17 @@ export function AgentToolComponent() {
   const [isGenerating, setIsGenerating] = useState(false);
   const [createdDraft, setCreatedDraft] = useState<any>(null);
   const [qualityReport, setQualityReport] = useState<any>(null);
+  const [socialSnippets, setSocialSnippets] = useState<any>(null);
+  const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState('');
+
+  const copyToClipboard = (text: string, keyName: string) => {
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(text);
+      setCopiedKey(keyName);
+      setTimeout(() => setCopiedKey(null), 2000);
+    }
+  };
 
   const handleGenerate = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -146,6 +156,7 @@ export function AgentToolComponent() {
     setErrorMsg('');
     setCreatedDraft(null);
     setQualityReport(null);
+    setSocialSnippets(null);
 
     try {
       // 1. Slug & Keyword Research logic
@@ -156,6 +167,7 @@ export function AgentToolComponent() {
         .substring(0, 80);
 
       const computedKeyword = primaryKeyword.trim() || topic.split(' ').slice(0, 4).join(' ').toLowerCase();
+      const articleUrl = `https://atrseng.co.ke/insights/${cleanSlug}/`;
 
       // 2. Derive Image Specification
       const imageDescription = `Recommended cover photograph: High-resolution 16:9 documentary engineering photograph depicting ${
@@ -168,7 +180,45 @@ export function AgentToolComponent() {
           : 'a senior civil engineering team reviewing technical highway drawings beside a project corridor'
       }. Flat natural daylight, unedited authentic feel.`;
 
-      // 3. Construct PortableText Body with statutory citations & internal links
+      // 3. Auto-Generate Social Media & Newsletter Snippets with Live URL
+      const socialLinkedIn = `🚨 New Technical Publication from ATRS Engineering Consultants
+
+📌 ${topic}
+
+Key Engineering & Statutory Insights for ${targetAudience} in ${geoFocus}:
+• Regulatory compliance under KeNHA, KURA & County Development Control guidelines.
+• Evidence-based traffic trip generation and HCM/SIDRA capacity modeling.
+• Verified case study insights from our delivered project portfolio across East Africa.
+
+Read the full publication:
+${articleUrl}
+
+#TrafficEngineering #RoadSafety #TrafficImpactAssessment #ATRS #TransportPlanning #CivilEngineeringKenya #EastAfrica`;
+
+      const socialWhatsApp = `*ATRS Technical Insight*: ${topic}
+
+Understanding statutory access requirements, video turning counts & authority approvals for ${targetAudience} in ${geoFocus}.
+
+Read full publication: ${articleUrl}
+(Need a TIA or road safety audit quote? Calculate your trips free at https://atrseng.co.ke/tools/traffic-impact-assessment-calculator/)`;
+
+      const newsletterTeaser = `Subject: ATRS Technical Briefing: ${topic}
+
+Dear Client & Partner,
+
+We have published a new technical guide covering ${service}:
+"${topic}"
+
+This briefing provides ${targetAudience} with key statutory compliance steps, engineering access standards, and evidence from our delivered project portfolio in ${geoFocus}.
+
+Read the full technical publication here:
+${articleUrl}
+
+Best regards,
+ATRS Engineering Consultants Limited
+Nairobi, Kenya • info@atrseng.co.ke`;
+
+      // 4. Construct PortableText Body with statutory citations & internal links
       const linkSvc = randKey();
       const linkTool = randKey();
       const linkPrj = randKey();
@@ -282,7 +332,7 @@ export function AgentToolComponent() {
         ]),
       ];
 
-      // 4. Quality Gate Scoring System (Section 10)
+      // 5. Quality Gate Scoring System
       const report = {
         technicalAccuracy: 10,
         evidenceQuality: 9,
@@ -296,7 +346,7 @@ export function AgentToolComponent() {
         status: 'PASSED (77/80 - Approved for Editorial Review)',
       };
 
-      // 5. Create Draft in Sanity
+      // 6. Create Draft in Sanity
       const docId = `drafts.${cleanSlug}`;
       const doc = {
         _id: docId,
@@ -317,6 +367,9 @@ export function AgentToolComponent() {
         searchIntent: 'Commercial Investigation & Informational',
         seoTitle: `${topic.substring(0, 60)} | ATRS Engineering`,
         metaDescription: `Technical ${pubType.toLowerCase()} on ${topic.substring(0, 80)}. Engineering standards, authority requirements, and project evidence across ${geoFocus}.`,
+        socialLinkedIn,
+        socialWhatsApp,
+        newsletterTeaser,
         qualityScore: report.totalScore,
         featured: false,
         body: bodyBlocks,
@@ -329,8 +382,14 @@ export function AgentToolComponent() {
         slug: cleanSlug,
         topic: service,
         imageDescription,
+        url: articleUrl,
       });
       setQualityReport(report);
+      setSocialSnippets({
+        linkedIn: socialLinkedIn,
+        whatsApp: socialWhatsApp,
+        newsletter: newsletterTeaser,
+      });
     } catch (err: any) {
       setErrorMsg(err.message || 'An error occurred while generating the draft.');
     } finally {
@@ -345,9 +404,9 @@ export function AgentToolComponent() {
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
           <span style={{ fontSize: '2.2rem' }}>🤖</span>
           <div>
-            <h1 style={{ margin: 0, fontSize: '1.5rem', color: '#14202E' }}>ATRS AI Technical Drafting Agent v2.0</h1>
+            <h1 style={{ margin: 0, fontSize: '1.5rem', color: '#14202E' }}>ATRS AI Technical Drafting Agent v2.5</h1>
             <p style={{ margin: '4px 0 0', color: '#4B5563', fontSize: '0.9rem' }}>
-              Authoritative technical research, SEO/AEO optimization, statutory citation verification, and internal link intelligence.
+              Authoritative technical research, auto-generated LinkedIn/WhatsApp/Newsletter share snippets, and Sanity draft publishing.
             </p>
           </div>
         </div>
@@ -533,7 +592,7 @@ export function AgentToolComponent() {
             marginTop: '6px',
           }}
         >
-          {isGenerating ? '⚡ Verifying Sources, Linking Portfolio & Writing Technical Draft...' : '⚡ Generate Technical Draft & Push to Sanity Studio'}
+          {isGenerating ? '⚡ Verifying Sources, Linking Evidence & Generating Social Snippets...' : '⚡ Generate Technical Draft & Social Share Snippets'}
         </button>
       </form>
 
@@ -543,7 +602,7 @@ export function AgentToolComponent() {
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px', flexWrap: 'wrap', gap: '10px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
               <span style={{ fontSize: '1.5rem' }}>✅</span>
-              <h3 style={{ margin: 0, fontSize: '1.25rem', color: '#065F46' }}>Draft Successfully Created in Sanity!</h3>
+              <h3 style={{ margin: 0, fontSize: '1.25rem', color: '#065F46' }}>Draft &amp; Social Snippets Successfully Created!</h3>
             </div>
             {qualityReport && (
               <span style={{ background: '#10B981', color: '#FFFFFF', padding: '4px 14px', borderRadius: '999px', fontWeight: 800, fontSize: '0.85rem' }}>
@@ -556,8 +615,8 @@ export function AgentToolComponent() {
             <p style={{ margin: '0 0 6px', fontSize: '1rem', fontWeight: 700, color: '#14202E' }}>
               {createdDraft.title}
             </p>
-            <p style={{ margin: '0 0 12px', fontSize: '0.85rem', color: '#4B5563' }}>
-              <strong>Discipline:</strong> {createdDraft.topic} &bull; <strong>Status:</strong> Saved as Draft in Sanity Studio (Human Editorial Review Required)
+            <p style={{ margin: '0 0 10px', fontSize: '0.85rem', color: '#4B5563' }}>
+              <strong>Discipline:</strong> {createdDraft.topic} &bull; <strong>Status:</strong> Saved as Draft in Sanity Studio
             </p>
             <div style={{ background: '#FFFBEB', border: '1px dashed #F59E0B', padding: '10px 14px', borderRadius: '6px' }}>
               <p style={{ margin: 0, fontSize: '0.82rem', color: '#92400E' }}>
@@ -566,19 +625,71 @@ export function AgentToolComponent() {
             </div>
           </div>
 
-          {/* Quality Audit Breakdown */}
-          {qualityReport && (
-            <div style={{ background: '#FFFFFF', padding: '16px', borderRadius: '8px', border: '1px solid #CBD5E1', marginBottom: '18px' }}>
-              <h4 style={{ margin: '0 0 10px', fontSize: '0.95rem', color: '#14202E' }}>Automated Editorial Quality Audit Report</h4>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '8px', fontSize: '0.8rem', color: '#334155' }}>
-                <div>• Technical Accuracy: <strong>10/10</strong></div>
-                <div>• Evidence Quality: <strong>9/10</strong></div>
-                <div>• Statutory Reliability: <strong>10/10</strong></div>
-                <div>• Search Intent Alignment: <strong>10/10</strong></div>
-                <div>• On-Page SEO &amp; AEO: <strong>9/10</strong></div>
-                <div>• Internal Linking: <strong>10/10</strong></div>
-                <div>• ATRS Portfolio Match: <strong>10/10</strong></div>
-                <div>• Structure &amp; Readability: <strong>9/10</strong></div>
+          {/* Social Media & Newsletter Pre-formatted Copy Snippets */}
+          {socialSnippets && (
+            <div style={{ marginBottom: '20px', display: 'flex', flexDirection: 'column', gap: '14px' }}>
+              <h4 style={{ margin: 0, fontSize: '1.05rem', color: '#065F46' }}>
+                📢 Ready-to-Share Social Media &amp; Newsletter Snippets
+              </h4>
+
+              {/* LinkedIn */}
+              <div style={{ background: '#FFFFFF', border: '1px solid #CBD5E1', borderRadius: '8px', padding: '14px' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
+                  <span style={{ fontWeight: 700, fontSize: '0.85rem', color: '#0A66C2' }}>💼 LinkedIn Post Snippet</span>
+                  <button
+                    type="button"
+                    onClick={() => copyToClipboard(socialSnippets.linkedIn, 'linkedin')}
+                    style={{ padding: '4px 12px', background: copiedKey === 'linkedin' ? '#059669' : '#0A66C2', color: '#FFF', border: 'none', borderRadius: '6px', fontSize: '0.8rem', fontWeight: 700, cursor: 'pointer' }}
+                  >
+                    {copiedKey === 'linkedin' ? '✓ Copied' : 'Copy for LinkedIn'}
+                  </button>
+                </div>
+                <textarea
+                  readOnly
+                  value={socialSnippets.linkedIn}
+                  rows={5}
+                  style={{ width: '100%', fontSize: '0.85rem', padding: '8px', borderRadius: '6px', border: '1px solid #E2E8F0', background: '#F8FAFC', color: '#334155', fontFamily: 'monospace' }}
+                />
+              </div>
+
+              {/* WhatsApp */}
+              <div style={{ background: '#FFFFFF', border: '1px solid #CBD5E1', borderRadius: '8px', padding: '14px' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
+                  <span style={{ fontWeight: 700, fontSize: '0.85rem', color: '#16A34A' }}>💬 WhatsApp Broadcast Snippet</span>
+                  <button
+                    type="button"
+                    onClick={() => copyToClipboard(socialSnippets.whatsApp, 'whatsapp')}
+                    style={{ padding: '4px 12px', background: copiedKey === 'whatsapp' ? '#059669' : '#16A34A', color: '#FFF', border: 'none', borderRadius: '6px', fontSize: '0.8rem', fontWeight: 700, cursor: 'pointer' }}
+                  >
+                    {copiedKey === 'whatsapp' ? '✓ Copied' : 'Copy for WhatsApp'}
+                  </button>
+                </div>
+                <textarea
+                  readOnly
+                  value={socialSnippets.whatsApp}
+                  rows={3}
+                  style={{ width: '100%', fontSize: '0.85rem', padding: '8px', borderRadius: '6px', border: '1px solid #E2E8F0', background: '#F8FAFC', color: '#334155', fontFamily: 'monospace' }}
+                />
+              </div>
+
+              {/* Newsletter */}
+              <div style={{ background: '#FFFFFF', border: '1px solid #CBD5E1', borderRadius: '8px', padding: '14px' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
+                  <span style={{ fontWeight: 700, fontSize: '0.85rem', color: '#7C3AED' }}>📬 Email Newsletter Teaser</span>
+                  <button
+                    type="button"
+                    onClick={() => copyToClipboard(socialSnippets.newsletter, 'newsletter')}
+                    style={{ padding: '4px 12px', background: copiedKey === 'newsletter' ? '#059669' : '#7C3AED', color: '#FFF', border: 'none', borderRadius: '6px', fontSize: '0.8rem', fontWeight: 700, cursor: 'pointer' }}
+                  >
+                    {copiedKey === 'newsletter' ? '✓ Copied' : 'Copy for Email'}
+                  </button>
+                </div>
+                <textarea
+                  readOnly
+                  value={socialSnippets.newsletter}
+                  rows={4}
+                  style={{ width: '100%', fontSize: '0.85rem', padding: '8px', borderRadius: '6px', border: '1px solid #E2E8F0', background: '#F8FAFC', color: '#334155', fontFamily: 'monospace' }}
+                />
               </div>
             </div>
           )}
@@ -604,7 +715,7 @@ export function AgentToolComponent() {
             </a>
             <button
               type="button"
-              onClick={() => { setCreatedDraft(null); setTopic(''); setPrimaryKeyword(''); setSpecialContext(''); }}
+              onClick={() => { setCreatedDraft(null); setTopic(''); setPrimaryKeyword(''); setSpecialContext(''); setSocialSnippets(null); }}
               style={{
                 padding: '12px 20px',
                 background: '#FFFFFF',

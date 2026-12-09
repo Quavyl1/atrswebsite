@@ -126,6 +126,27 @@ export const articleType = defineType({
       type: 'number',
     }),
     defineField({
+      name: 'socialLinkedIn',
+      title: 'Auto-Generated LinkedIn Post Snippet',
+      description: 'Pre-formatted post for the ATRS Engineering LinkedIn company page.',
+      type: 'text',
+      rows: 4,
+    }),
+    defineField({
+      name: 'socialWhatsApp',
+      title: 'Auto-Generated WhatsApp Broadcast Snippet',
+      description: 'Short, punchy broadcast message for real estate, architect & developer WhatsApp groups.',
+      type: 'text',
+      rows: 3,
+    }),
+    defineField({
+      name: 'newsletterTeaser',
+      title: 'Auto-Generated Newsletter Email Teaser',
+      description: 'Pre-formatted email snippet for client newsletter broadcasts.',
+      type: 'text',
+      rows: 3,
+    }),
+    defineField({
       name: 'suggestedTitle',
       title: 'Suggested Topic Headline Templates',
       description: 'Optional headline inspiration based on common client search queries in Kenya.',

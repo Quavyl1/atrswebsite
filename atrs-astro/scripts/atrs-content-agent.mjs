@@ -296,6 +296,8 @@ async function runAgent(blueprintKey = 'petrol-station-tia') {
   const bodyBlocks = bp.buildBody();
   const documentId = `drafts.${bp.slug}`;
 
+  const articleUrl = `https://atrseng.co.ke/insights/${bp.slug}/`;
+
   const doc = {
     _id: documentId,
     _type: 'article',
@@ -306,6 +308,9 @@ async function runAgent(blueprintKey = 'petrol-station-tia') {
     serviceOffering: bp.topic,
     authorName: bp.authorName,
     excerpt: bp.excerpt,
+    socialLinkedIn: `🚨 New Technical Publication from ATRS Engineering Consultants\n\n📌 ${bp.title}\n\nKey Engineering Takeaways:\n• Compliance with KeNHA, KURA & County guidelines.\n• HCM/SIDRA capacity modeling & auditable counts.\n• Real case study evidence from East African corridors.\n\nRead full publication:\n${articleUrl}\n\n#TrafficEngineering #RoadSafety #TrafficImpactAssessment #ATRS #KenyaCivilEngineering`,
+    socialWhatsApp: `*ATRS Technical Insight*: ${bp.title}\n\nRead full publication: ${articleUrl}\n(Calculate TIA trips free: https://atrseng.co.ke/tools/traffic-impact-assessment-calculator/)`,
+    newsletterTeaser: `Subject: ATRS Technical Briefing: ${bp.title}\n\nWe have published a new technical guide covering ${bp.topic}.\n\nRead the full technical publication here: ${articleUrl}`,
     featured: false,
     body: bodyBlocks,
   };
