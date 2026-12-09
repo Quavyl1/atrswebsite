@@ -131,7 +131,7 @@ const desc = 'Secure portal for tracking website proposal inquiries, capability 
         <div class="auth-field">
           <label for="login-email">Email Address</label>
           <div class="auth-input-wrap">
-            <input type="email" id="login-email" placeholder="name@organisation.com" required autocomplete="email" />
+            <input type="email" id="login-email" value="info@atrseng.co.ke" placeholder="info@atrseng.co.ke" required autocomplete="email" />
           </div>
         </div>
 
@@ -656,7 +656,7 @@ const desc = 'Secure portal for tracking website proposal inquiries, capability 
     var params = new URLSearchParams(window.location.search);
     var urlKey = params.get('key') || params.get('access');
     if (urlKey === 'atrs2026') {
-      login('client@atrseng.co.ke', 'Password@2026');
+      login('info@atrseng.co.ke', 'atrs2026');
     }
   }
 
