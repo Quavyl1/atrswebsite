@@ -1,20 +1,24 @@
 ---
 import Base from '../layouts/Base.astro';
 import main from '../html/index.html?raw';
+const title = "ATRS Engineering | Transportation Planning and Engineering, Awareness, Traffic and Road Safety Consultation Firm";
+const desc = "Transportation planning and engineering, awareness, traffic and road safety consultation firm in Nairobi, Kenya. Evidence-based studies for road authorities, development partners and developers across Africa.";
+
 const org = JSON.stringify({
   '@context': 'https://schema.org', '@type': ['Organization', 'LocalBusiness', 'ProfessionalService'],
   '@id': 'https://atrseng.co.ke/#org', name: 'ATRS Engineering Consultants Limited',
   url: 'https://atrseng.co.ke/', logo: 'https://atrseng.co.ke/icon-512.png',
   image: 'https://atrseng.co.ke/og-image.jpg', email: 'info@atrseng.co.ke', foundingDate: '2021',
-  slogan: 'Awareness | Traffic | Road Safety',
+  slogan: 'Transportation Planning and Engineering | Awareness | Traffic | Road Safety',
+  description: desc,
   address: { '@type': 'PostalAddress', streetAddress: '7th Floor, The Oval, Westlands', postOfficeBoxNumber: '577-00100', addressLocality: 'Nairobi', addressCountry: 'KE' },
   sameAs: ['https://www.linkedin.com/company/atrs-engineering/'],
   areaServed: ['Kenya', 'Somalia', 'Ghana', 'Ethiopia', 'Egypt', 'Tanzania', 'Rwanda'],
-  knowsAbout: ['Traffic impact assessment', 'Traffic engineering', 'Road safety audit', 'Blackspot studies', 'BRT service planning', 'Transport demand forecasting', 'Road safety awareness campaigns'],
+  knowsAbout: ['Transportation planning and engineering', 'Traffic impact assessment', 'Traffic engineering', 'Road safety audit', 'Blackspot studies', 'BRT service planning', 'Transport demand forecasting', 'Road safety awareness campaigns'],
   contactPoint: { '@type': 'ContactPoint', contactType: 'sales', email: 'info@atrseng.co.ke', areaServed: 'KE' },
 });
 ---
-<Base title="ATRS Engineering Consultants Limited" description="Traffic engineering, road safety and awareness consultancy in Nairobi. Evidence-based studies for road authorities, development partners and developers across Africa." path="/" ld={[org]}>
+<Base title={title} description={desc} path="/" ld={[org]}>
   <Fragment set:html={main} />
 </Base>
 
