@@ -1,0 +1,459 @@
+---
+import Base from '../../layouts/Base.astro';
+
+const title = 'Client Inbound Leads Portal | ATRS Engineering';
+const desc = 'Private portal for tracking website proposal inquiries, capability statement downloads, and newsletter subscribers.';
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>{title}</title>
+<meta name="description" content={desc} />
+<meta name="robots" content="noindex, nofollow" />
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="stylesheet" href="/assets/styles.css?v=17" />
+<style>
+  body { background: #f8fafc; min-height: 100vh; display: flex; flex-direction: column; }
+  .portal-header { background: var(--ink); color: #fff; padding: 20px 0; border-bottom: 3px solid var(--gold); }
+  .portal-nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .portal-logo-group { display: flex; align-items: center; gap: 14px; }
+  .portal-logo-group img { height: 44px; width: auto; }
+  .portal-tagline { font-size: 0.82rem; color: #C9D1DC; border-left: 1px solid rgba(255,255,255,0.2); padding-left: 12px; }
+
+  /* KPI Cards */
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; margin: 28px 0; }
+  .kpi-card { background: #fff; border: 1.5px solid var(--line); border-radius: var(--radius); padding: 20px; display: flex; flex-direction: column; gap: 6px; box-shadow: 0 4px 14px rgba(0,0,0,0.03); }
+  .kpi-label { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--field); display: flex; justify-content: space-between; align-items: center; }
+  .kpi-badge { font-size: 0.72rem; padding: 2px 8px; border-radius: 999px; font-weight: 700; }
+  .kpi-value { font-family: 'Space Grotesk', sans-serif; font-size: 2.2rem; font-weight: 700; color: var(--ink); line-height: 1; margin: 4px 0; }
+  .kpi-sub { font-size: 0.82rem; color: var(--text); }
+
+  /* Toolbar */
+  .portal-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
+  .portal-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+  .portal-tab { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid var(--line); background: #fff; color: var(--ink); font-weight: 700; font-size: 0.9rem; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: all 0.2s; }
+  .portal-tab.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .tab-badge { background: rgba(0,0,0,0.08); font-size: 0.78rem; padding: 2px 7px; border-radius: 999px; }
+  .portal-tab.active .tab-badge { background: var(--gold); color: var(--ink); }
+
+  .portal-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  #lead-search { min-height: 42px; padding: 0 14px; border: 1.5px solid var(--line); border-radius: 8px; font-size: 0.88rem; width: 240px; }
+  #lead-search:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px var(--gold-soft); }
+
+  /* Table */
+  .table-card { background: #fff; border: 1.5px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: 0 4px 14px rgba(0,0,0,0.03); margin-bottom: 40px; }
+  .leads-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem; }
+  .leads-table th { background: #f1f5f9; padding: 12px 18px; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--field); border-bottom: 1.5px solid var(--line); }
+  .leads-table td { padding: 14px 18px; border-bottom: 1px solid var(--line); color: var(--text); vertical-align: top; }
+  .leads-table tr:last-child td { border-bottom: none; }
+  .leads-table tr:hover td { background: #fafcff; }
+  .lead-name { font-weight: 700; color: var(--ink); }
+  .lead-email a { color: var(--ink); font-weight: 600; text-decoration: none; border-bottom: 1px dotted var(--gold); }
+  .lead-email a:hover { color: var(--gold-dark, #8A6500); }
+  .lead-date { font-size: 0.82rem; color: var(--field); white-space: nowrap; }
+  .lead-message { max-width: 420px; font-size: 0.88rem; line-height: 1.45; color: var(--ink); background: #f8fafc; padding: 8px 12px; border-radius: 6px; border: 1px solid #e2e8f0; }
+
+  /* Lock Screen */
+  .lock-screen { min-height: 70vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
+  .lock-card { background: #fff; border: 2px solid var(--gold); border-radius: 16px; padding: 36px 32px; max-width: 420px; width: 100%; text-align: center; box-shadow: 0 12px 32px rgba(20,32,46,0.12); }
+  .lock-card h2 { font-size: 1.4rem; margin: 12px 0 6px; color: var(--ink); }
+</style>
+</head>
+<body>
+
+<!-- Top Navigation -->
+<header class="portal-header">
+  <div class="w portal-nav">
+    <div class="portal-logo-group">
+      <a href="/"><img src="/assets/image-1.webp" alt="ATRS Engineering" /></a>
+      <span class="portal-tagline">Client Inbound Leads Portal</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px">
+      <span id="live-indicator" style="display:none;align-items:center;gap:6px;font-size:0.8rem;color:#A7F3D0;font-weight:600">
+        <span style="width:8px;height:8px;border-radius:50%;background:#10B981"></span> Connected to Database
+      </span>
+      <a href="/" class="small" style="color:#C9D1DC;text-decoration:none">&larr; Return to Website</a>
+    </div>
+  </div>
+</header>
+
+<main class="w" id="portal-root" style="flex:1;padding-top:24px;padding-bottom:48px">
+
+  <!-- Lock Screen State (if unauthorized) -->
+  <div class="lock-screen" id="lock-view">
+    <div class="lock-card">
+      <div class="ico" style="width:56px;height:56px;margin:0 auto;border-radius:50%;background:var(--gold-soft);color:var(--ink)" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      </div>
+      <h2>Protected Client Portal</h2>
+      <p class="small" style="color:var(--text);margin-bottom:20px">Enter the secret client access key to view live inbound proposals, downloads, and subscribers.</p>
+      <form id="key-form" style="display:flex;flex-direction:column;gap:12px">
+        <input type="password" id="key-input" placeholder="Enter access passcode" required style="min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:8px;text-align:center;font-size:1.1rem;letter-spacing:0.1em" />
+        <button class="btn" type="submit" style="width:100%;justify-content:center">Unlock Live Leads &rarr;</button>
+        <p class="status" id="lock-status" role="status" style="margin:4px 0 0;font-size:0.85rem;color:#dc2626"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Live Dashboard View (when unlocked) -->
+  <div id="dash-view" style="display:none">
+
+    <!-- KPI Row -->
+    <div class="kpi-grid">
+      <div class="kpi-card" style="border-top:4px solid var(--gold)">
+        <div class="kpi-label">Total Inbound Leads <span class="kpi-badge" style="background:var(--gold-soft);color:var(--ink)">All Time</span></div>
+        <div class="kpi-value" id="kpi-total">&mdash;</div>
+        <div class="kpi-sub">Commercial enquiries across all channels</div>
+      </div>
+      <div class="kpi-card" style="border-top:4px solid var(--ink)">
+        <div class="kpi-label">Proposal Requests <span class="kpi-badge" style="background:#e0f2fe;color:#0369a1">High Intent</span></div>
+        <div class="kpi-value" id="kpi-proposals" style="color:#0369a1">&mdash;</div>
+        <div class="kpi-sub">Client briefs for TIA, traffic &amp; safety studies</div>
+      </div>
+      <div class="kpi-card" style="border-top:4px solid #10b981">
+        <div class="kpi-label">Capability Downloads <span class="kpi-badge" style="background:#d1fae5;color:#065f46">Procurement</span></div>
+        <div class="kpi-value" id="kpi-capability" style="color:#059669">&mdash;</div>
+        <div class="kpi-sub">Procurement teams reviewing ATRS credentials</div>
+      </div>
+      <div class="kpi-card" style="border-top:4px solid #8b5cf6">
+        <div class="kpi-label">Newsletter Subscriptions <span class="kpi-badge" style="background:#ede9fe;color:#5b21b6">Audience</span></div>
+        <div class="kpi-value" id="kpi-subscribers" style="color:#7c3aed">&mdash;</div>
+        <div class="kpi-sub">Subscribers mapped by technical topics</div>
+      </div>
+    </div>
+
+    <!-- Toolbar: Tabs + Search + Export -->
+    <div class="portal-toolbar">
+      <div class="portal-tabs" role="tablist">
+        <button class="portal-tab active" data-tab="proposals" type="button" role="tab">
+          <span>📝 Proposal Requests</span> <span class="tab-badge" id="badge-proposals">0</span>
+        </button>
+        <button class="portal-tab" data-tab="capability" type="button" role="tab">
+          <span>📄 Capability Downloads</span> <span class="tab-badge" id="badge-capability">0</span>
+        </button>
+        <button class="portal-tab" data-tab="subscribers" type="button" role="tab">
+          <span>📬 Newsletter Subscribers</span> <span class="tab-badge" id="badge-subscribers">0</span>
+        </button>
+      </div>
+
+      <div class="portal-actions">
+        <input type="search" id="lead-search" placeholder="Search by name, email, org..." aria-label="Search leads" />
+        <button class="btn2" id="export-csv-btn" type="button" style="min-height:42px;padding:0 14px;font-size:0.85rem">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+          Export CSV
+        </button>
+        <button class="btn2" id="refresh-btn" type="button" style="min-height:42px;padding:0 14px;font-size:0.85rem" title="Refresh Live Data">
+          &#x21bb; Refresh
+        </button>
+      </div>
+    </div>
+
+    <!-- Active Table Card -->
+    <div class="table-card">
+      <div style="overflow-x:auto">
+
+        <!-- Table 1: Proposals -->
+        <table class="leads-table" id="table-proposals">
+          <thead>
+            <tr>
+              <th>Client / Lead</th>
+              <th>Organisation</th>
+              <th>Contact Email</th>
+              <th>Project Brief / Scope</th>
+              <th>Date Received</th>
+              <th>Quick Action</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-proposals">
+            <tr><td colspan="6" style="text-align:center;padding:32px;color:var(--field)">Loading proposals from database...</td></tr>
+          </tbody>
+        </table>
+
+        <!-- Table 2: Capability Downloads -->
+        <table class="leads-table" id="table-capability" style="display:none">
+          <thead>
+            <tr>
+              <th>Work Email</th>
+              <th>Timestamp</th>
+              <th>Lead Classification</th>
+              <th>Quick Action</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-capability">
+            <tr><td colspan="4" style="text-align:center;padding:32px;color:var(--field)">Loading capability downloads...</td></tr>
+          </tbody>
+        </table>
+
+        <!-- Table 3: Subscribers -->
+        <table class="leads-table" id="table-subscribers" style="display:none">
+          <thead>
+            <tr>
+              <th>Subscriber Email</th>
+              <th>Topic Interests</th>
+              <th>Subscribed Date</th>
+              <th>Quick Action</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-subscribers">
+            <tr><td colspan="4" style="text-align:center;padding:32px;color:var(--field)">Loading subscribers...</td></tr>
+          </tbody>
+        </table>
+
+      </div>
+    </div>
+
+  </div>
+
+</main>
+
+<script is:inline>
+(function() {
+  var SB_URL = 'https://ulufugwhojiuqcgemkpf.supabase.co/rest/v1/rpc/get_leads_dashboard';
+  var SB_KEY = 'sb_publishable_qSzFJB9DA8dr8YKDHPZjbg_eH47ywPt';
+
+  var lockView = document.getElementById('lock-view');
+  var dashView = document.getElementById('dash-view');
+  var keyForm = document.getElementById('key-form');
+  var keyInput = document.getElementById('key-input');
+  var lockStatus = document.getElementById('lock-status');
+  var liveIndicator = document.getElementById('live-indicator');
+
+  var currentKey = '';
+  var liveData = { proposals: [], capability: [], subscribers: [] };
+  var activeTab = 'proposals';
+  var searchQuery = '';
+
+  function formatDate(dStr) {
+    if (!dStr) return '';
+    var d = new Date(dStr);
+    return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+  }
+
+  function esc(s) {
+    if (!s) return '';
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function fetchLeads(key) {
+    return fetch(SB_URL, {
+      method: 'POST',
+      headers: {
+        'apikey': SB_KEY,
+        'Authorization': 'Bearer ' + SB_KEY,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ auth_code: key })
+    }).then(function(r) {
+      if (!r.ok) throw new Error('Invalid passcode');
+      return r.json();
+    });
+  }
+
+  function renderKPIs() {
+    var pCount = liveData.proposals.length;
+    var cCount = liveData.capability.length;
+    var sCount = liveData.subscribers.length;
+    var total = pCount + cCount + sCount;
+
+    document.getElementById('kpi-total').textContent = total;
+    document.getElementById('kpi-proposals').textContent = pCount;
+    document.getElementById('kpi-capability').textContent = cCount;
+    document.getElementById('kpi-subscribers').textContent = sCount;
+
+    document.getElementById('badge-proposals').textContent = pCount;
+    document.getElementById('badge-capability').textContent = cCount;
+    document.getElementById('badge-subscribers').textContent = sCount;
+  }
+
+  function renderTables() {
+    var q = searchQuery.toLowerCase();
+
+    // 1. Proposals
+    var pBody = document.getElementById('tbody-proposals');
+    var filteredProposals = liveData.proposals.filter(function(row) {
+      if (!q) return true;
+      return (row.name || '').toLowerCase().indexOf(q) !== -1 ||
+             (row.organisation || '').toLowerCase().indexOf(q) !== -1 ||
+             (row.email || '').toLowerCase().indexOf(q) !== -1 ||
+             (row.message || '').toLowerCase().indexOf(q) !== -1;
+    });
+
+    if (filteredProposals.length === 0) {
+      pBody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:32px;color:var(--field)">No proposal requests found.</td></tr>';
+    } else {
+      pBody.innerHTML = filteredProposals.map(function(r) {
+        return '<tr>' +
+          '<td class="lead-name">' + esc(r.name) + '</td>' +
+          '<td><span class="chip" style="font-size:0.8rem">' + esc(r.organisation || 'Direct') + '</span></td>' +
+          '<td class="lead-email"><a href="mailto:' + esc(r.email) + '">' + esc(r.email) + '</a></td>' +
+          '<td><div class="lead-message">' + esc(r.message || 'No details provided.') + '</div></td>' +
+          '<td class="lead-date">' + formatDate(r.created_at) + '</td>' +
+          '<td><a class="btn2" style="font-size:0.75rem;padding:4px 10px;min-height:30px" href="mailto:' + esc(r.email) + '?subject=RE:%20ATRS%20Engineering%20Proposal%20Inquiry">Reply &rarr;</a></td>' +
+        '</tr>';
+      }).join('');
+    }
+
+    // 2. Capability Downloads
+    var cBody = document.getElementById('tbody-capability');
+    var filteredCapability = liveData.capability.filter(function(row) {
+      if (!q) return true;
+      return (row.email || '').toLowerCase().indexOf(q) !== -1;
+    });
+
+    if (filteredCapability.length === 0) {
+      cBody.innerHTML = '<tr><td colspan="4" style="text-align:center;padding:32px;color:var(--field)">No capability statement downloads found.</td></tr>';
+    } else {
+      cBody.innerHTML = filteredCapability.map(function(r) {
+        return '<tr>' +
+          '<td class="lead-email"><a href="mailto:' + esc(r.email) + '"><strong>' + esc(r.email) + '</strong></a></td>' +
+          '<td class="lead-date">' + formatDate(r.created_at) + '</td>' +
+          '<td><span class="chip" style="font-size:0.78rem;background:#d1fae5;color:#065f46;border-color:#a7f3d0">Capability Downloaded</span></td>' +
+          '<td><a class="btn2" style="font-size:0.75rem;padding:4px 10px;min-height:30px" href="mailto:' + esc(r.email) + '?subject=ATRS%20Engineering%20Capability%20Statement%20Follow-up">Follow Up &rarr;</a></td>' +
+        '</tr>';
+      }).join('');
+    }
+
+    // 3. Subscribers
+    var sBody = document.getElementById('tbody-subscribers');
+    var filteredSubscribers = liveData.subscribers.filter(function(row) {
+      if (!q) return true;
+      var topicsStr = Array.isArray(row.topics) ? row.topics.join(' ') : '';
+      return (row.email || '').toLowerCase().indexOf(q) !== -1 || topicsStr.toLowerCase().indexOf(q) !== -1;
+    });
+
+    if (filteredSubscribers.length === 0) {
+      sBody.innerHTML = '<tr><td colspan="4" style="text-align:center;padding:32px;color:var(--field)">No subscribers found.</td></tr>';
+    } else {
+      sBody.innerHTML = filteredSubscribers.map(function(r) {
+        var topicsHtml = Array.isArray(r.topics) && r.topics.length
+          ? r.topics.map(function(t) { return '<span class="chip" style="font-size:0.75rem;margin:2px">' + esc(t) + '</span>'; }).join('')
+          : '<span class="small" style="color:var(--field)">All technical updates</span>';
+
+        return '<tr>' +
+          '<td class="lead-email"><a href="mailto:' + esc(r.email) + '"><strong>' + esc(r.email) + '</strong></a></td>' +
+          '<td>' + topicsHtml + '</td>' +
+          '<td class="lead-date">' + formatDate(r.created_at) + '</td>' +
+          '<td><a class="btn2" style="font-size:0.75rem;padding:4px 10px;min-height:30px" href="mailto:' + esc(r.email) + '">Contact &rarr;</a></td>' +
+        '</tr>';
+      }).join('');
+    }
+  }
+
+  function unlockWithKey(key) {
+    if (lockStatus) lockStatus.textContent = 'Verifying access...';
+    fetchLeads(key).then(function(data) {
+      currentKey = key;
+      liveData = data;
+      localStorage.setItem('atrs_leads_key', key);
+
+      lockView.style.display = 'none';
+      dashView.style.display = 'block';
+      liveIndicator.style.display = 'inline-flex';
+
+      renderKPIs();
+      renderTables();
+    }).catch(function(err) {
+      if (lockStatus) lockStatus.textContent = 'Invalid passcode. Please re-enter.';
+    });
+  }
+
+  // Check URL query param (?key=atrs2026 or ?access=atrs2026)
+  var params = new URLSearchParams(window.location.search);
+  var urlKey = params.get('key') || params.get('access') || localStorage.getItem('atrs_leads_key');
+  if (urlKey) {
+    unlockWithKey(urlKey);
+  }
+
+  // Key form submit
+  if (keyForm) {
+    keyForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      var k = keyInput.value.trim();
+      if (k) unlockWithKey(k);
+    });
+  }
+
+  // Tabs toggle
+  var tabs = [].slice.call(document.querySelectorAll('.portal-tab'));
+  tabs.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      tabs.forEach(function(b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      activeTab = btn.getAttribute('data-tab');
+
+      document.getElementById('table-proposals').style.display = activeTab === 'proposals' ? '' : 'none';
+      document.getElementById('table-capability').style.display = activeTab === 'capability' ? '' : 'none';
+      document.getElementById('table-subscribers').style.display = activeTab === 'subscribers' ? '' : 'none';
+    });
+  });
+
+  // Search input
+  var searchInput = document.getElementById('lead-search');
+  if (searchInput) {
+    searchInput.addEventListener('input', function() {
+      searchQuery = searchInput.value.trim();
+      renderTables();
+    });
+  }
+
+  // Refresh button
+  var refreshBtn = document.getElementById('refresh-btn');
+  if (refreshBtn) {
+    refreshBtn.addEventListener('click', function() {
+      refreshBtn.textContent = 'Loading...';
+      fetchLeads(currentKey).then(function(data) {
+        liveData = data;
+        renderKPIs();
+        renderTables();
+        refreshBtn.textContent = '✓ Updated';
+        setTimeout(function() { refreshBtn.innerHTML = '&#x21bb; Refresh'; }, 1500);
+      });
+    });
+  }
+
+  // Export to CSV
+  var exportBtn = document.getElementById('export-csv-btn');
+  if (exportBtn) {
+    exportBtn.addEventListener('click', function() {
+      var rows = [];
+      var filename = 'ATRS-' + activeTab + '-leads.csv';
+
+      if (activeTab === 'proposals') {
+        rows.push(['Name', 'Organisation', 'Email', 'Brief / Message', 'Date Received']);
+        liveData.proposals.forEach(function(r) {
+          rows.push([r.name || '', r.organisation || '', r.email || '', (r.message || '').replace(/\n/g, ' '), r.created_at || '']);
+        });
+      } else if (activeTab === 'capability') {
+        rows.push(['Work Email', 'Downloaded Timestamp']);
+        liveData.capability.forEach(function(r) {
+          rows.push([r.email || '', r.created_at || '']);
+        });
+      } else {
+        rows.push(['Subscriber Email', 'Topics', 'Date Subscribed']);
+        liveData.subscribers.forEach(function(r) {
+          rows.push([r.email || '', Array.isArray(r.topics) ? r.topics.join('; ') : '', r.created_at || '']);
+        });
+      }
+
+      var csvContent = 'data:text/csv;charset=utf-8,' + rows.map(function(e) {
+        return e.map(function(v) { return '"' + String(v).replace(/"/g, '""') + '"'; }).join(',');
+      }).join('\n');
+
+      var encodedUri = encodeURI(csvContent);
+      var link = document.createElement('a');
+      link.setAttribute('href', encodedUri);
+      link.setAttribute('download', filename);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    });
+  }
+
+})();
+</script>
+
+</body>
+</html>
