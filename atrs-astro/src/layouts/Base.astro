@@ -12,11 +12,22 @@ segs.forEach((s, i) => { acc += '/' + s; crumbs.push({ name: i === segs.length -
 const breadcrumbLd = segs.length ? JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: c.item })) }) : '';
 const allLd = breadcrumbLd ? [breadcrumbLd, ...ld] : ld;
 const url = 'https://atrseng.co.ke' + path;
+
+// Google Tag (GA4 / GTM / Google Ads)
+const googleTagId = import.meta.env.PUBLIC_GOOGLE_TAG_ID || import.meta.env.PUBLIC_GA_ID || 'G-XXXXXXXXXX';
 ---
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<!-- Google tag (gtag.js) -->
+<script async src={`https://www.googletagmanager.com/gtag/js?id=${googleTagId}`}></script>
+<script is:inline define:vars={{ googleTagId }}>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', googleTagId);
+</script>
 <title>{title}</title>
 <meta name="description" content={description} />
 <link rel="canonical" href={url} />
