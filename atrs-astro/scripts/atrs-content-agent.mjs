@@ -1,0 +1,333 @@
+// scripts/atrs-content-agent.mjs — ATRS Technical AI Drafting Agent for Sanity Studio
+import { createClient } from '@sanity/client';
+import crypto from 'node:crypto';
+
+const SANITY_PROJECT_ID = 'j1m62ej1';
+const SANITY_DATASET = 'production';
+const SANITY_TOKEN = process.env.SANITY_AUTH_TOKEN || 'skPdh7ifA3EIckmlv02rOhmvqdOBqoRxKIOSz5BHzLGt5jDWst7UiluM5bhGWprmUgpX9PQdX0Vj3CfmoQxwlKJnqjN08jb6N20XTH07xesUOculnANWfPy4N9cSn07okvFghDqjTqwhswqHu6f3VbHDQxVmahLidx4PlxQMDV0ctVlAXyJQ';
+
+const client = createClient({
+  projectId: SANITY_PROJECT_ID,
+  dataset: SANITY_DATASET,
+  token: SANITY_TOKEN,
+  apiVersion: '2023-05-03',
+  useCdn: false,
+});
+
+// Helper for unique PortableText keys
+const key = () => crypto.randomBytes(6).toString('hex');
+
+// PortableText builder helpers
+function span(text, marks = []) {
+  return { _key: key(), _type: 'span', marks, text };
+}
+
+function p(spans, markDefs = []) {
+  return {
+    _key: key(),
+    _type: 'block',
+    style: 'normal',
+    children: Array.isArray(spans) ? spans : [span(spans)],
+    markDefs,
+  };
+}
+
+function h2(text) {
+  return {
+    _key: key(),
+    _type: 'block',
+    style: 'h2',
+    children: [span(text)],
+    markDefs: [],
+  };
+}
+
+function h3(text) {
+  return {
+    _key: key(),
+    _type: 'block',
+    style: 'h3',
+    children: [span(text)],
+    markDefs: [],
+  };
+}
+
+function bullet(spans, markDefs = []) {
+  return {
+    _key: key(),
+    _type: 'block',
+    style: 'normal',
+    listItem: 'bullet',
+    level: 1,
+    children: Array.isArray(spans) ? spans : [span(spans)],
+    markDefs,
+  };
+}
+
+// =========================================================================
+// ATRS TECHNICAL KNOWLEDGE BLUEPRINTS
+// Grounded in Kenyan statutory regulations, ATRS case studies & technical tools
+// =========================================================================
+
+const BLUEPRINTS = {
+  'petrol-station-tia': {
+    title: 'Petrol Station Traffic Impact Assessments in Kenya: KeNHA, EPRA & County Access Compliance',
+    slug: 'petrol-station-traffic-impact-assessment-kenya-kenha-epra-access',
+    topic: 'Traffic Impact Assessment',
+    authorName: 'ATRS Engineering',
+    excerpt: 'Detailed developer guide on KeNHA and EPRA requirements for petrol station access in Kenya: deceleration lanes, sight distance triangles, and TIA approval.',
+    keywords: {
+      primaryShortTail: ['petrol station TIA Kenya', 'fuel station access design'],
+      longTail: [
+        'KeNHA deceleration lane standards for petrol stations',
+        'EPRA minimum distance requirements petrol station Kenya',
+        'traffic impact assessment for fuel station along highway',
+        'Nairobi county petrol station development permission'
+      ]
+    },
+    buildBody: () => {
+      const link1 = key();
+      const link2 = key();
+      const link3 = key();
+      const link4 = key();
+      const link5 = key();
+
+      return [
+        p([
+          span('Developing a commercial petrol or fuel service station along a Kenyan road corridor requires dual regulatory clearance that routinely catches developers off guard: operational licensing from the Energy and Petroleum Regulatory Authority (EPRA) and physical access approval from the governing highway authority. '),
+          span('Under Kenya National Highways Authority (KeNHA) regulations and County Physical Planning bylaws, every new or modified fuel station entrance connecting to a classified public road mandates a comprehensive '),
+          span('Traffic Impact Assessment (TIA)', [link1]),
+          span(' with geometric junction drawings before any groundbreaking or construction permit can be sanctioned.'),
+        ], [
+          { _key: link1, _type: 'link', href: '/services/traffic-impact-assessment/' }
+        ]),
+
+        h2('What Triggers a Mandatory TIA for a Petrol Station in Kenya?'),
+        p([
+          span('Petrol stations generate intense, short-duration vehicle turnover that directly interferes with highway travel speeds and pedestrian safety. '),
+          span('Unlike standard commercial buildings where traffic enters and stays for hours, a typical 6-pump service station generates between 70 and 110 vehicle turning movements during peak commuter hours. When highway through-traffic is moving at 80 km/h to 100 km/h, deceleration conflicts cause catastrophic rear-end and side-swipe collisions unless access geometry is engineered according to national standards.')
+        ]),
+        p([
+          span('In Kenya, three statutory triggers make a TIA non-negotiable for service stations:')
+        ]),
+        bullet([
+          span('Direct connection to a National Trunk Road: ', ['strong']),
+          span('Any access joining a KeNHA Class A, B, or C corridor must submit a TIA with 10-year Average Daily Traffic (ADT) projections.')
+        ]),
+        bullet([
+          span('EPRA Station Siting Guidelines: ', ['strong']),
+          span('EPRA mandates that site ingress and egress points do not compromise line-of-sight visibility, pedestrian walkways, or public road reserve boundaries.')
+        ]),
+        bullet([
+          span('County Development Control Clearance: ', ['strong']),
+          span('City and municipal planning offices (including Nairobi City County and Kiambu County) condition building approvals on road authority concurrence letters.')
+        ]),
+
+        h2('KeNHA Access Geometry: Deceleration Tapers & Sight Triangles'),
+        p([
+          span('The primary reason petrol station applications stall at highway regional directorates is non-compliant entrance and exit geometry. '),
+          span('Submitting a site plan with a single wide, unchannelised curb-cut will be rejected immediately by KeNHA and KURA review engineers.')
+        ]),
+        p([
+          span('A submission-ready fuel station access design must incorporate:')
+        ]),
+        bullet([
+          span('Dedicated Acceleration and Deceleration Lanes: ', ['strong']),
+          span('Highway access tapers must provide sufficient length (typically 60m to 90m depending on design speed) allowing entering vehicles to peel off the main carriageway safely without braking in the live traffic lane.')
+        ]),
+        bullet([
+          span('Physical Median Separation & Islands: ', ['strong']),
+          span('Raised concrete splitter islands separating entry and exit driveways to strictly prevent illegal right-hand turn cuts across oncoming traffic.')
+        ]),
+        bullet([
+          span('Sight-Distance Clearance Triangles: ', ['strong']),
+          span('Unobstructed sightlines measured 4.5m back from the edge of the running lane, ensuring drivers exiting the forecourt have clear visibility of oncoming vehicles and non-motorized traffic.')
+        ]),
+
+        h2('Calculating Petrol Station Trip Generation: The Pass-By Discount'),
+        p([
+          span('A critical technical calculation in petrol station TIAs is the distinction between primary generated trips and "pass-by" traffic. '),
+          span('According to Institute of Transportation Engineers (ITE) standards and Kenyan traffic baseline observations, between 35% and 55% of vehicles entering a highway petrol station are already travelling on that road and simply pulling in for fuel or convenience retail before resuming their journey.')
+        ]),
+        p([
+          span('Accurately applying this pass-by discount in intersection capacity models (such as SIDRA or VISSIM) prevents the surrounding road network from appearing falsely over-saturated, saving developers from being burdened with unnecessary and expensive off-site road widening demands. You can estimate your project’s expected vehicle movements instantly using our free '),
+          span('Kenya TIA Threshold and Trip Calculator', [link2]),
+          span('.'),
+        ], [
+          { _key: link2, _type: 'link', href: '/tools/traffic-impact-assessment-calculator/' }
+        ]),
+
+        h2('Evidence in Practice: Mai Mahiu Highway Service Station'),
+        p([
+          span('ATRS Engineering conducted the full Traffic Impact Assessment and access safety design for a proposed fuel service station situated off the busy Mai Mahiu–Limuru Highway in Kiambu County. '),
+          span('The study evaluated heavy commercial freight turning movements, gradient sight distances on the highland approach, and designed a channelised dual-taper access configuration that satisfied both County development control and highway safety parameters. Read the complete project scope in our '),
+          span('Mai Mahiu Highway Service Station Case Study', [link3]),
+          span('.'),
+        ], [
+          { _key: link3, _type: 'link', href: '/projects/mai-mahiu-service-station-tia/' }
+        ]),
+
+        h2('The Approval Pathway: How to Avoid Months of Regulatory Delays'),
+        p([
+          span('To keep your construction timeline on schedule, execute your regulatory approvals in the correct sequence:')
+        ]),
+        bullet([
+          span('Step 1 — Commission the TIA Early: ', ['strong']),
+          span('Engage your traffic engineering consultant while architectural forecourt and canopy layouts are still flexible.')
+        ]),
+        bullet([
+          span('Step 2 — Video Turning Movement Surveys: ', ['strong']),
+          span('Capture video-classified traffic counts at the proposed frontage during Friday and weekend peak hours.')
+        ]),
+        bullet([
+          span('Step 3 — Geometric Drawing Preparation: ', ['strong']),
+          span('Produce scaled civil drawings showing access cross-sections, pavement drainage, deceleration taper dimensions, and road reserve boundaries.')
+        ]),
+        bullet([
+          span('Step 4 — Coordinated Lodgment: ', ['strong']),
+          span('Submit the completed TIA package to KeNHA or KURA alongside your NEMA Environmental Project Report for concurrent processing.')
+        ]),
+
+        h2('Discuss Your Petrol Station Development with ATRS'),
+        p([
+          span('ATRS Engineering Consultants Limited provides end-to-end traffic engineering, access geometry design, and authority approval follow-through for fuel stations, retail malls, and commercial developments across Kenya. '),
+          span('Send your site location and preliminary site plan to our team, and our lead engineer will respond with an itemised, scoped proposal within 24 hours. '),
+          span('Explore our dedicated ', []),
+          span('Traffic Impact Assessment service', [link4]),
+          span(' or '),
+          span('request a formal project proposal directly', [link5]),
+          span('.'),
+        ], [
+          { _key: link4, _type: 'link', href: '/services/traffic-impact-assessment/' },
+          { _key: link5, _type: 'link', href: '/contact/' }
+        ])
+      ];
+    }
+  },
+
+  'video-traffic-surveys': {
+    title: 'Why Video-Based Traffic Surveys Outperform Manual Tally Tubes for Corridors and PPP Bids',
+    slug: 'why-video-based-traffic-surveys-outperform-manual-counts-kenya-ppp',
+    topic: 'Data, Analytics and Advisory',
+    authorName: 'ATRS Engineering',
+    excerpt: 'How high-definition video traffic data collection eliminates observer bias, provides auditable vehicle classification, and satisfies development bank appraisal standards.',
+    keywords: {
+      primaryShortTail: ['video traffic surveys Kenya', 'classified traffic counts'],
+      longTail: [
+        'auditable traffic data collection for PPP bids',
+        'highway corridor traffic assessment methodology',
+        'video camera traffic counting Kenya Northern Corridor',
+        'traffic demand forecasting for infrastructure financing'
+      ]
+    },
+    buildBody: () => {
+      const link1 = key();
+      const link2 = key();
+      const link3 = key();
+
+      return [
+        p([
+          span('On major highway corridors and public-private partnership (PPP) infrastructure transactions, the entire financial model hinges on a single parameter: traffic volume and vehicle classification. '),
+          span('Yet, across East Africa, feasibility studies still suffer from disputed manual tally counts where enumerator fatigue, nighttime darkness, and high-speed multi-lane traffic lead to 20% to 40% counting errors. '),
+          span('Modern transportation engineering has shifted decisively to high-definition video-based traffic data collection, a methodology deployed by '),
+          span('ATRS Engineering on 233 km of the Northern Corridor', [link1]),
+          span(' under the Rironi–Nakuru–Mau Summit Road PPP.'),
+        ], [
+          { _key: link1, _type: 'link', href: '/projects/rironi-mau-summit-ppp/' }
+        ]),
+
+        h2('The Failure Modes of Manual Traffic Counts'),
+        p([
+          span('Manual enumerators using hand clickers or paper tally sheets fail in three predictable scenarios: commercial heavy-goods multi-axle classification, night-time traffic periods, and high-volume multi-lane congestion. ')
+        ]),
+        p([
+          span('When heavy commercial trucks mix with high-frequency matatus and private vehicles, manual counters inevitably lose count or misclassify vehicle categories—such as confusing medium goods vehicles (MGV) with heavy goods vehicles (HGV). In concession revenue models, misclassifying a toll-paying 6-axle freight truck as a light commercial vehicle alters the project’s internal rate of return (IRR) by millions of dollars over a 25-year concession period.')
+        ]),
+
+        h2('Auditable Proof: Why Development Banks Demand Video Evidence'),
+        p([
+          span('International development financiers—including the African Development Bank (AfDB), World Bank, and European financing institutions—require investment appraisals to be backed by verifiable data. ')
+        ]),
+        p([
+          span('High-definition camera survey stations mounted at strategic vantage points provide an indisputable, permanent visual record. Every turning movement count, vehicle class, and temporal surge can be re-audited, verified, and stress-tested at any point during technical due diligence. Learn more about our specialized '),
+          span('Data, Analytics and Advisory services', [link2]),
+          span('.'),
+        ], [
+          { _key: link2, _type: 'link', href: '/services/data-analytics/' }
+        ]),
+
+        h2('Commission Your Corridor Traffic Survey with ATRS'),
+        p([
+          span('ATRS Engineering conducts corridor-scale video surveys, automatic traffic counts (ATC), axle-load investigations, and travel-time modeling for road authorities and lead consortium partners. '),
+          span('Discuss your survey requirements or tender bid with our lead engineering team via our '),
+          span('Contact page', [link3]),
+          span('.'),
+        ], [
+          { _key: link3, _type: 'link', href: '/contact/' }
+        ])
+      ];
+    }
+  }
+};
+
+// =========================================================================
+// AGENT EXECUTION ENGINE
+// Pushes generated drafts directly into Sanity Studio
+// =========================================================================
+
+async function runAgent(blueprintKey = 'petrol-station-tia') {
+  const bp = BLUEPRINTS[blueprintKey];
+  if (!bp) {
+    console.error(`Unknown blueprint "${blueprintKey}". Available:`, Object.keys(BLUEPRINTS));
+    process.exit(1);
+  }
+
+  console.log(`\n======================================================`);
+  console.log(`🤖 ATRS TECHNICAL AI CONTENT AGENT`);
+  console.log(`======================================================`);
+  console.log(`Target Topic:     ${bp.title}`);
+  console.log(`Service Offering: ${bp.topic}`);
+  console.log(`Primary Keyword:  ${bp.keywords.primaryShortTail.join(', ')}`);
+  console.log(`Long-tail Queries:`);
+  bp.keywords.longTail.forEach(k => console.log(`   - ${k}`));
+  console.log(`------------------------------------------------------`);
+  console.log(`Writing structured technical draft with internal links & statutory citations...`);
+
+  const bodyBlocks = bp.buildBody();
+  const documentId = `drafts.${bp.slug}`;
+
+  const doc = {
+    _id: documentId,
+    _type: 'article',
+    title: bp.title,
+    slug: { _type: 'slug', current: bp.slug },
+    date: new Date().toISOString().slice(0, 10),
+    topic: bp.topic,
+    serviceOffering: bp.topic,
+    authorName: bp.authorName,
+    excerpt: bp.excerpt,
+    featured: false,
+    body: bodyBlocks,
+  };
+
+  console.log(`Connecting to Sanity Content Lake (project: ${SANITY_PROJECT_ID}, dataset: ${SANITY_DATASET})...`);
+
+  try {
+    const res = await client.createOrReplace(doc);
+    console.log(`\n✅ SUCCESS: Draft created in Sanity Content Lake!`);
+    console.log(`Document ID:   ${res._id}`);
+    console.log(`Publication:   ${res.title}`);
+    console.log(`Status:        DRAFT (Saved for editorial review — not published live)`);
+    console.log(`\n------------------------------------------------------`);
+    console.log(`👉 Open your Sanity Studio to review & publish:`);
+    console.log(`   https://atrs.sanity.studio/structure/article;${encodeURIComponent(res._id)}`);
+    console.log(`   (or visit: https://atrs.sanity.studio)`);
+    console.log(`======================================================\n`);
+  } catch (err) {
+    console.error(`❌ Failed to push draft to Sanity:`, err.message);
+  }
+}
+
+// Check CLI arguments
+const chosen = process.argv[2] || 'petrol-station-tia';
+runAgent(chosen);
