@@ -4,7 +4,7 @@ export const prerender = true;
 export async function GET() {
   const base = 'https://atrseng.co.ke';
   const today = new Date().toISOString().slice(0, 10);
-  const fixed = ['/', '/services/', '/services/awareness/', '/services/traffic-engineering/', '/services/traffic-impact-assessment/',
+  const fixed = ['/', '/services/', '/services/transport-planning-and-engineering/', '/services/awareness/', '/services/traffic-engineering/', '/services/traffic-impact-assessment/',
     '/services/mobility-planning/', '/services/low-emission-transport/',
     '/services/road-safety-engineering/', '/services/data-analytics/',
     '/projects/', '/insights/', '/about/', '/partner/', '/contact/',

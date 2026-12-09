@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import main from '../../html/svc-transport-planning-and-engineering.html?raw';
+
+const title = "Transport Planning and Engineering | ATRS";
+const desc = "Strategic multi-modal transport planning, highway corridor engineering, travel demand modeling, and mobility masterplanning across East Africa.";
+const faqs = [...main.matchAll(/<details>\s*<summary>(.*?)<\/summary>\s*<p>(.*?)<\/p>\s*<\/details>/gs)].map((m) => [m[1].trim(), m[2].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()]);
+
+const ld = [
+  JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: "Transport Planning and Engineering",
+    serviceType: "Transport Planning and Engineering",
+    description: desc,
+    areaServed: 'Kenya',
+    provider: {
+      '@type': 'Organization',
+      '@id': 'https://atrseng.co.ke/#org',
+      name: 'ATRS Engineering Consultants Limited'
+    }
+  }),
+  JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map(([q, a]) => ({
+      '@type': 'Question',
+      name: q,
+      acceptedAnswer: { '@type': 'Answer', text: a }
+    }))
+  }),
+];
+---
+<Base title={title} description={desc} path="/services/transport-planning-and-engineering/" ld={ld}>
+  <Fragment set:html={main} />
+</Base>
