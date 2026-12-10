@@ -74,6 +74,24 @@ thing"), meta description under 160 characters, real named author.
 Failed checks show in red in the Studio result panel. Do not publish a
 draft with red items unresolved.
 
+## Internet research in Sanity Studio
+
+The Studio agent uses the same scrub through the website's server-side
+research endpoint, `atrseng.co.ke/api/research` (a Cloudflare Pages
+Function in `functions/api/research.js`), because browsers cannot fetch
+search engines or authority sites directly. In the agent form, keep
+**"Scrub the web for verified references"** ticked: the draft's Sources
+register then cites live, verified external references instead of the
+standing list, and the quality gate reports how many were cited. A
+**Backlink Prospects Finder** card under the form runs the mention and
+directory scrub on demand.
+
+Coverage is region-limited without a search API key. To fix that once, for
+both Studio and CLI-quality results: add `BRAVE_SEARCH_API_KEY` (free at
+brave.com/search/api) under Cloudflare Pages → the atrseng project →
+Settings → Environment variables (Production), then redeploy the Pages
+project. The endpoint picks the key up automatically.
+
 ## Internet research: references and backlink prospects (CLI)
 
 The CLI agent (`node scripts/atrs-content-agent.mjs <blueprint>`) also
