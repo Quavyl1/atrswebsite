@@ -617,7 +617,7 @@ async function analyzeTopic({ title = '', service = '', env }) {
 
   // Drop region-skewed homonym results (dictionaries for "does", traffic
   // cams for "traffic") before analysing the SERP or mining keywords.
-  const relTokens = [...new Set(`${service} ${cleanTitle} ${(SERVICE_SEEDS[service] || []).join(' ')}`.toLowerCase().split(/[^a-z0-9]+/).filter((t) => t.length >= 4 && !STOPQ.has(t) && !['transport', 'traffic', 'road', 'roads', 'county', 'project', 'services', 'service'].includes(t)))];
+  const relTokens = [...new Set(`${service} ${(SERVICE_SEEDS[service] || []).join(' ')}`.toLowerCase().split(/[^a-z0-9]+/).filter((t) => t.length >= 4 && !STOPQ.has(t) && !['transport', 'traffic', 'road', 'roads', 'county', 'project', 'services', 'service', 'development'].includes(t)))];
   const serpResults = topResults.filter((r) => relTokens.some((t) => `${r.title} ${r.url}`.toLowerCase().includes(t)));
   const droppedCount = topResults.length - serpResults.length;
 
