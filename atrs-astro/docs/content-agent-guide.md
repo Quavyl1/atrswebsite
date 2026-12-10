@@ -16,7 +16,7 @@ publishes. It never invents facts, prices, authors or results.
 | Search intent | Informational vs commercial vs transactional framing |
 | Real author byline | Required. The method needs a named human; the agent refuses to run without one |
 | Top Google results (SERP notes) | The agent cannot browse. Paste what the top 10 looks like and what the top 3 lack |
-| Verified facts (one per line) | The only proof the draft may state. Anything missing is flagged `[VERIFY]`, never filled in by guessing |
+| Verified facts (one per line, optional) | Supplementary proof. The draft's main proof is automatic: the agent cites matched projects from the website portfolio (see below). Anything still missing is flagged `[VERIFY]`, never filled in by guessing |
 | Special context | Corridors, counties, client instructions, pasted into the draft for the editor |
 
 ## What every draft contains
@@ -28,14 +28,32 @@ publishes. It never invents facts, prices, authors or results.
 3. **Standards at a Glance**: checkable rows (trigger, baseline data,
    method, approving authority, deliverable).
 4. **Engineering Analysis** with the calculator or guides link.
-5. **Verified Facts and Field Evidence**: your facts, or an explicit
-   `[VERIFY]` placeholder.
+5. **Verified Facts and Field Evidence**: facts auto-cited from the website
+   project portfolio, each linked to its project page, plus any facts you
+   supplied (labelled "Author supplied"). If nothing matches and you supply
+   nothing, an explicit `[VERIFY]` placeholder appears instead.
 6. **Delivered Project Evidence** linking to a real ATRS project page.
 7. **Practical Recommendations** and a contact CTA.
 8. **Frequently Asked Questions**: four questions, 2–3 sentence answers.
 9. **Sources and Reference Register** (KeNHA, PLUPA, NTSA, HCM, World Bank/AfDB).
 
 Internal links: four distinct anchors, never the same anchor to two URLs.
+
+## Where the verified facts come from
+
+`scripts/build-project-evidence.mjs` converts the website portfolio
+(`src/content/projects/*.mdoc`) into `src/sanity/tools/projectEvidence.json`:
+client, location, period, scope outcomes and the delivery basis for all 13
+projects. On every run the agent scores that evidence against the draft's
+service discipline, topic and keyword, and cites the best three matches in
+the Verified Facts section, each with a link to its project page. The form
+shows a live preview of what will be cited before you generate.
+
+Honesty rule: projects flagged `keyPersonnel` are experience of ATRS key
+personnel in previous roles, and the agent phrases them that way ("ATRS key
+personnel contributed… within a team led by…"). Only direct contracts are
+written as "ATRS delivered…". If you add or edit a project page, re-run
+`npm run evidence` and redeploy the Studio so future drafts cite it.
 
 ## The quality gate (computed, not fixed)
 

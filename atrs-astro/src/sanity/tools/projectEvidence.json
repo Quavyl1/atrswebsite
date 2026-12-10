@@ -1,0 +1,548 @@
+[
+  {
+    "slug": "rironi-mau-summit-ppp",
+    "url": "/projects/rironi-mau-summit-ppp/",
+    "title": "Rironi–Nakuru–Mau Summit Road PPP: Traffic Assessment and Forecasting",
+    "shortTitle": "Rironi–Nakuru–Mau Summit Road PPP",
+    "client": "Kenya National Highways Authority (KeNHA)",
+    "leadConsultant": null,
+    "role": "Subcontractor Traffic and Road Safety",
+    "period": "July 2025",
+    "location": "Kiambu, Nyandarua, Nakuru and Baringo Counties, Kenya",
+    "country": "Kenya",
+    "keyPersonnel": false,
+    "featured": true,
+    "order": 1,
+    "filters": [
+      "traffic"
+    ],
+    "tags": [
+      "Traffic",
+      "PPP"
+    ],
+    "summary": "Video-based traffic assessment and demand forecasting for about 233 km of the Northern Corridor, supporting the dual carriageway upgrade and DBFOMT PPP development.",
+    "scope": [
+      {
+        "title": "Video-based traffic data collection",
+        "outcome": "Camera deployment at strategic survey stations across the corridor, with vehicle classification and counting emphasising commercial and heavy goods movements."
+      },
+      {
+        "title": "Traffic data processing and quality assurance",
+        "outcome": "Extraction, classification and validation of video-recorded data into reliable baseline traffic parameters."
+      },
+      {
+        "title": "Demand assessment and forecasting",
+        "outcome": "Normal, generated and diverted traffic assessed, with 5- and 10-year forecasts under low, medium and high growth scenarios."
+      },
+      {
+        "title": "PPP traffic and revenue modelling support",
+        "outcome": "Vehicle-class projections and demand inputs for financial and economic appraisal of the DBFOMT transaction."
+      }
+    ]
+  },
+  {
+    "slug": "nairobi-brt-line-4-kifaru",
+    "url": "/projects/nairobi-brt-line-4-kifaru/",
+    "title": "Nairobi BRT Line 4 (Kifaru): Detailed Service Planning and Design",
+    "shortTitle": "Nairobi BRT Line 4 (Kifaru)",
+    "client": "Nairobi Metropolitan Area Transport Authority (NaMATA)",
+    "leadConsultant": "LOGIT Engineering Limited in association with ITDP",
+    "role": "Traffic and Road Safety Consultant",
+    "period": "July to August 2024",
+    "location": "Nairobi, Kenya",
+    "country": "Kenya",
+    "keyPersonnel": false,
+    "featured": true,
+    "order": 2,
+    "filters": [
+      "brt",
+      "safety"
+    ],
+    "tags": [
+      "BRT",
+      "Road safety",
+      "Traffic"
+    ],
+    "summary": "Integrated BRT planning and design for the Jogoo Road corridor, covering demand assessments, video-based surveys, service operations and road safety.",
+    "scope": [
+      {
+        "title": "Traffic surveys and demand",
+        "outcome": "Video-based traffic and passenger demand surveys across the Jogoo Road corridor, establishing the evidence base for service planning."
+      },
+      {
+        "title": "Road safety and accessibility",
+        "outcome": "Safety and accessibility review of stations, crossings and mixed-traffic sections along the corridor."
+      },
+      {
+        "title": "Infrastructure design review",
+        "outcome": "Review of corridor infrastructure design against operational and safety requirements."
+      },
+      {
+        "title": "Service and operational planning",
+        "outcome": "Input to BRT service and operations planning for the corridor."
+      }
+    ]
+  },
+  {
+    "slug": "kismayo-baar-sanguuni-road",
+    "url": "/projects/kismayo-baar-sanguuni-road/",
+    "title": "Kismayo–Baar Sanguuni Road: Traffic and Road Safety Studies for a 60 km Corridor",
+    "shortTitle": "Kismayo–Baar Sanguuni Road, 60 km",
+    "client": "United Nations Office for Project Services (UNOPS)",
+    "leadConsultant": "Sustainable Developers Limited",
+    "role": "Traffic and Road Safety Consultant",
+    "period": "2026",
+    "location": "Kismayo–Baar Sanguuni, Jubaland, Somalia",
+    "country": "Somalia",
+    "keyPersonnel": false,
+    "featured": true,
+    "order": 3,
+    "filters": [
+      "traffic",
+      "safety"
+    ],
+    "tags": [
+      "Traffic",
+      "Road safety"
+    ],
+    "summary": "Traffic and road safety studies for the feasibility and detailed engineering design of a 60 km strategic corridor in Jubaland.",
+    "scope": [
+      {
+        "title": "Traffic surveys and data collection",
+        "outcome": "Classified counts, origin–destination, axle-load, travel-time and non-motorized surveys establishing existing corridor conditions and base-year AADT."
+      },
+      {
+        "title": "Traffic forecasting and transport modelling",
+        "outcome": "Vehicle-class growth projections of normal, generated and diverted traffic informing corridor capacity and infrastructure planning."
+      },
+      {
+        "title": "Road safety assessment",
+        "outcome": "Hazard identification covering pedestrian movements, junction safety, speed management and vulnerable road users for the proposed improvements."
+      },
+      {
+        "title": "Pavement loading and axle-load analysis",
+        "outcome": "Overloading patterns and cumulative equivalent standard axle loads evaluated to inform pavement design and rehabilitation."
+      }
+    ]
+  },
+  {
+    "slug": "community-business-centre-tia",
+    "url": "/projects/community-business-centre-tia/",
+    "title": "Community Business Centre, Magadi Road (B19): Traffic Impact Assessment",
+    "shortTitle": "Community Business Centre TIA",
+    "client": "Dawat-E-Hadiyah",
+    "leadConsultant": "ATRS Engineering",
+    "role": "Traffic and Road Safety Consultant",
+    "period": "May 2023",
+    "location": "Magadi Road (B19), Kenya",
+    "country": "Kenya",
+    "keyPersonnel": false,
+    "featured": false,
+    "order": 4,
+    "filters": [
+      "tia",
+      "traffic"
+    ],
+    "tags": [
+      "TIA",
+      "Traffic"
+    ],
+    "summary": "Traffic impact assessment for a proposed commercial centre, covering surveys, capacity analysis, access safety and mitigation measures. ATRS was lead consultant.",
+    "scope": [
+      {
+        "title": "Traffic surveys and data collection",
+        "outcome": "Existing volumes, vehicle composition and prevailing conditions along Magadi Road and the study area."
+      },
+      {
+        "title": "Road infrastructure inventory",
+        "outcome": "Geometry, carriageway characteristics, access points and intersections establishing baseline network conditions."
+      },
+      {
+        "title": "Impact and capacity analysis",
+        "outcome": "Development-generated traffic, its effects on capacity and circulation, and future-condition forecasting."
+      },
+      {
+        "title": "Access safety and mitigation",
+        "outcome": "Site access arrangements, conflict points and practical traffic management recommendations."
+      }
+    ]
+  },
+  {
+    "slug": "lifestyle-bustani-tia",
+    "url": "/projects/lifestyle-bustani-tia/",
+    "title": "Lifestyle Bustani, Ruiru–Tatu City–Kiambu (B115) Road: Traffic Impact Assessment",
+    "shortTitle": "Lifestyle Bustani TIA",
+    "client": "Home Bridge Limited",
+    "leadConsultant": "Abba and Wandu Engineers",
+    "role": "Traffic and Road Safety Consultant",
+    "period": "September 2024",
+    "location": "Ruiru–Tatu City–Kiambu Road (B115), Kiambu County, Kenya",
+    "country": "Kenya",
+    "keyPersonnel": false,
+    "featured": false,
+    "order": 5,
+    "filters": [
+      "tia",
+      "traffic"
+    ],
+    "tags": [
+      "TIA",
+      "Traffic"
+    ],
+    "summary": "Traffic impact assessment for a proposed development on the B115 corridor: trip generation, intersection capacity and access improvement measures.",
+    "scope": [
+      {
+        "title": "Traffic surveys and data collection",
+        "outcome": "Volumes, composition and directional movements along the B115 and intersections in the influence area."
+      },
+      {
+        "title": "Trip generation and distribution",
+        "outcome": "Estimated development trips and their assignment onto the surrounding network."
+      },
+      {
+        "title": "Impact and capacity assessment",
+        "outcome": "Existing and future network performance, intersection capacity and congestion effects."
+      },
+      {
+        "title": "Access and mitigation measures",
+        "outcome": "Access configuration and improvement measures to maintain safe, efficient operations."
+      }
+    ]
+  },
+  {
+    "slug": "mai-mahiu-service-station-tia",
+    "url": "/projects/mai-mahiu-service-station-tia/",
+    "title": "Service Station off the Mai Mahiu–Limuru Highway: Traffic Impact Assessment",
+    "shortTitle": "Mai Mahiu Service Station TIA",
+    "client": "Belo Horizonte Limited",
+    "leadConsultant": "Designsuite Engineering & Construction Limited",
+    "role": "Traffic and Road Safety Consultant",
+    "period": "September 2022",
+    "location": "Kamirithu, Limuru, Kiambu County, Kenya",
+    "country": "Kenya",
+    "keyPersonnel": false,
+    "featured": false,
+    "order": 6,
+    "filters": [
+      "tia",
+      "safety"
+    ],
+    "tags": [
+      "TIA",
+      "Road safety"
+    ],
+    "summary": "Traffic impact assessment for a highway service station: access design, turning movements, sight distances and conflict-point management.",
+    "scope": [
+      {
+        "title": "Traffic surveys and data collection",
+        "outcome": "Prevailing conditions, classified movements and traffic characteristics on the highway near the site."
+      },
+      {
+        "title": "Traffic generation and capacity",
+        "outcome": "Anticipated service station demand, entering and exiting movements and their operational implications."
+      },
+      {
+        "title": "Access design and circulation",
+        "outcome": "Site access configuration, turning requirements and internal circulation."
+      },
+      {
+        "title": "Road safety engineering",
+        "outcome": "Conflict points, access visibility, sight distances and highway interaction risks."
+      }
+    ]
+  },
+  {
+    "slug": "kumasi-brt-feasibility",
+    "url": "/projects/kumasi-brt-feasibility/",
+    "title": "Kumasi BRT: Feasibility, Business Model and Detailed Design",
+    "shortTitle": "Kumasi BRT feasibility and design",
+    "client": "Department of Urban Roads",
+    "leadConsultant": null,
+    "role": "Traffic and road safety expertise through ATRS key personnel",
+    "period": "September 2024 to September 2025",
+    "location": "Kumasi, Ghana",
+    "country": "Ghana",
+    "keyPersonnel": true,
+    "featured": false,
+    "order": 7,
+    "filters": [
+      "brt"
+    ],
+    "tags": [
+      "BRT",
+      "Key personnel"
+    ],
+    "summary": "BRT feasibility, demand forecasting and corridor design for Greater Kumasi. Delivered through ATRS key personnel in previous roles.",
+    "scope": [
+      {
+        "title": "Traffic and passenger demand studies",
+        "outcome": "Route mapping, travel patterns and demand information supporting ridership forecasts and corridor feasibility."
+      },
+      {
+        "title": "Traffic operations and corridor integration",
+        "outcome": "Interface between BRT services, general traffic, feeder routes and existing networks."
+      },
+      {
+        "title": "Road safety and non-motorized transport",
+        "outcome": "Safe station and terminal approaches, pedestrian and cyclist connections, first- and last-mile access."
+      },
+      {
+        "title": "Station, depot and terminal access",
+        "outcome": "Circulation concepts and management of vehicle–pedestrian conflicts."
+      }
+    ]
+  },
+  {
+    "slug": "addis-ababa-brt-b4-b6",
+    "url": "/projects/addis-ababa-brt-b4-b6/",
+    "title": "Addis Ababa BRT Lines B4 and B6: Corridor Design Review",
+    "shortTitle": "Addis Ababa BRT B4 and B6",
+    "client": "Addis Ababa City Roads Authority",
+    "leadConsultant": "ITDP",
+    "role": "Traffic and road safety expertise through ATRS key personnel",
+    "period": "April 2024 to December 2025",
+    "location": "Addis Ababa, Ethiopia",
+    "country": "Ethiopia",
+    "keyPersonnel": true,
+    "featured": false,
+    "order": 8,
+    "filters": [
+      "brt",
+      "safety"
+    ],
+    "tags": [
+      "BRT",
+      "Road safety",
+      "Key personnel"
+    ],
+    "summary": "Corridor design review covering alignments, safety audits and accessibility. Delivered through ATRS key personnel in previous roles.",
+    "scope": [
+      {
+        "title": "Traffic surveys and corridor performance",
+        "outcome": "Survey information and intersection conditions assessed for BRT operations and corridor capacity."
+      },
+      {
+        "title": "Road safety design audits",
+        "outcome": "Alignments, station approaches and conflict locations examined for risks to pedestrians, cyclists and passengers."
+      },
+      {
+        "title": "Intersection and BRT operations",
+        "outcome": "Lane segregation, boarding areas and intersection treatments to reduce conflict and improve efficiency."
+      },
+      {
+        "title": "Universal accessibility and speed management",
+        "outcome": "Pedestrian facilities, crossings and speed provisions reviewed on safe-system principles."
+      }
+    ]
+  },
+  {
+    "slug": "cairo-brt-transition-strategy",
+    "url": "/projects/cairo-brt-transition-strategy/",
+    "title": "Cairo BRT: Public Transport Sector Transition Strategy",
+    "shortTitle": "Cairo BRT Transition Strategy",
+    "client": "New Urban Communities Authority (NUCA) / Swedfund",
+    "leadConsultant": null,
+    "role": "Traffic and road safety expertise through ATRS key personnel",
+    "period": "February to December 2024",
+    "location": "Greater Cairo, Egypt",
+    "country": "Egypt",
+    "keyPersonnel": true,
+    "featured": false,
+    "order": 9,
+    "filters": [
+      "brt"
+    ],
+    "tags": [
+      "BRT",
+      "Planning",
+      "Key personnel"
+    ],
+    "summary": "Strategy for integrating existing transport operators into the new BRT system linking 6th of October City and central Giza. Delivered through ATRS key personnel in previous roles.",
+    "scope": [
+      {
+        "title": "Public transport route and demand assessment",
+        "outcome": "Existing services mapped and corridor movement and passenger-demand patterns analysed to shape the BRT service framework."
+      },
+      {
+        "title": "Traffic and transfer interface assessment",
+        "outcome": "BRT interfaces with existing road transport, passenger transfer activity and local circulation examined."
+      },
+      {
+        "title": "Pedestrian and cycling safety",
+        "outcome": "Access streets and routes to BRT stops assessed for risks to pedestrians and cyclists, informing safer first- and last-mile connections."
+      },
+      {
+        "title": "Transition and stakeholder coordination",
+        "outcome": "Operator engagement and transition planning supported, incorporating road-user safety and operational requirements."
+      }
+    ]
+  },
+  {
+    "slug": "dar-es-salaam-brt-phases-3-4",
+    "url": "/projects/dar-es-salaam-brt-phases-3-4/",
+    "title": "Dar es Salaam BRT Phases 3 and 4: Design Review",
+    "shortTitle": "Dar es Salaam BRT Phases 3 and 4",
+    "client": "IFC / World Bank",
+    "leadConsultant": "ITDP",
+    "role": "Traffic and road safety expertise through ATRS key personnel",
+    "period": "March 2023 to December 2024",
+    "location": "Dar es Salaam, Tanzania",
+    "country": "Tanzania",
+    "keyPersonnel": true,
+    "featured": false,
+    "order": 10,
+    "filters": [
+      "brt",
+      "safety"
+    ],
+    "tags": [
+      "BRT",
+      "Road safety",
+      "Key personnel"
+    ],
+    "summary": "Design and feasibility review of proposed BRT corridors, focusing on practical, accessible and safer operations. Delivered through ATRS key personnel in previous roles.",
+    "scope": [
+      {
+        "title": "Corridor geometry and traffic operations",
+        "outcome": "Proposed alignments and intersections reviewed for operational conflicts between segregated BRT movements and general traffic."
+      },
+      {
+        "title": "Road safety and vulnerable road users",
+        "outcome": "Crossing arrangements, pedestrian access, cycling movements and boarding activity examined for safety risks."
+      },
+      {
+        "title": "Intersection and speed management",
+        "outcome": "Treatments, lane segregation and vehicle speeds assessed to minimise vehicle-pedestrian conflict."
+      },
+      {
+        "title": "Infrastructure and service plan review",
+        "outcome": "Feasibility and design reports reviewed for corridor layouts, stations and safe passenger movement."
+      }
+    ]
+  },
+  {
+    "slug": "kitale-morpus-road",
+    "url": "/projects/kitale-morpus-road/",
+    "title": "Kitale–Morpus Road (A1, ~75 km): Design and Supervision",
+    "shortTitle": "Kitale–Morpus Road (A1)",
+    "client": "KeNHA",
+    "leadConsultant": "LASA",
+    "role": "Traffic and road safety expertise through ATRS key personnel",
+    "period": "January 2021 to June 2024",
+    "location": "Trans Nzoia and West Pokot Counties, Kenya",
+    "country": "Kenya",
+    "keyPersonnel": true,
+    "featured": false,
+    "order": 11,
+    "filters": [
+      "traffic",
+      "safety"
+    ],
+    "tags": [
+      "Traffic",
+      "Road safety",
+      "Key personnel"
+    ],
+    "summary": "Design support and construction supervision for rehabilitating the Kitale–Morpus international trunk road, including work-zone traffic management. Delivered through ATRS key personnel in previous roles.",
+    "scope": [
+      {
+        "title": "Traffic surveys and crash assessment",
+        "outcome": "Traffic and crash-data collection supervised; volumes, speeds and collision patterns evaluated to locate risk concentrations."
+      },
+      {
+        "title": "Road safety audits and hazard identification",
+        "outcome": "Intersections, trading centres, bridge approaches, curves and the Kamatira Hills section assessed for hazards requiring remedial action."
+      },
+      {
+        "title": "Alignment and access safety review",
+        "outcome": "Realignments, sight distances, roadside access and service-road arrangements reviewed for circulation and safety effects."
+      },
+      {
+        "title": "Work-zone traffic management",
+        "outcome": "Temporary traffic control measures contributed to protect road users and workers through construction."
+      }
+    ]
+  },
+  {
+    "slug": "sirari-corridor-monitoring",
+    "url": "/projects/sirari-corridor-monitoring/",
+    "title": "Sirari Corridor (Isebania–Kisii–Ahero): Traffic and Road Safety Monitoring",
+    "shortTitle": "Sirari Corridor Monitoring",
+    "client": "KeNHA",
+    "leadConsultant": "TIMCON Associates",
+    "role": "Traffic and road safety expertise through ATRS key personnel",
+    "period": "2023",
+    "location": "Kisii and Migori Counties, Kenya",
+    "country": "Kenya",
+    "keyPersonnel": true,
+    "featured": false,
+    "order": 12,
+    "filters": [
+      "safety"
+    ],
+    "tags": [
+      "Road safety",
+      "Key personnel"
+    ],
+    "summary": "Independent corridor monitoring and benchmarking of traffic and road safety performance, with community stakeholder engagement. Delivered through ATRS key personnel in previous roles.",
+    "scope": [
+      {
+        "title": "Road safety monitoring and baseline review",
+        "outcome": "Corridor-level traffic and safety performance reviewed against the improvement programme’s monitoring objectives."
+      },
+      {
+        "title": "Crash and high-risk location analysis",
+        "outcome": "Speed conditions, pedestrian risks and collision patterns investigated to identify locations needing focused action."
+      },
+      {
+        "title": "Audit support and stakeholder engagement",
+        "outcome": "Document review, field inspections and engagement with affected communities and road users."
+      },
+      {
+        "title": "Corrective safety recommendations",
+        "outcome": "Evidence-based findings and mitigation measures to inform corridor safety improvements."
+      }
+    ]
+  },
+  {
+    "slug": "eldoret-bypass-road-safety-study",
+    "url": "/projects/eldoret-bypass-road-safety-study/",
+    "title": "Eldoret Bypass and Kitale–Endebess–Suam: Road Safety Study",
+    "shortTitle": "Eldoret Bypass Road Safety Study",
+    "client": "KeNHA",
+    "leadConsultant": null,
+    "role": "Traffic and road safety expertise through ATRS key personnel",
+    "period": "January 2021 to January 2023",
+    "location": "Uasin Gishu and Trans Nzoia Counties, Kenya",
+    "country": "Kenya",
+    "keyPersonnel": true,
+    "featured": false,
+    "order": 13,
+    "filters": [
+      "safety"
+    ],
+    "tags": [
+      "Road safety",
+      "Key personnel"
+    ],
+    "summary": "Road safety study for two major corridors: hazardous-location identification, remedial works, crash-cost analysis and temporary traffic guidance. Delivered through ATRS key personnel in previous roles.",
+    "scope": [
+      {
+        "title": "Road safety audits and network risk assessment",
+        "outcome": "Project corridors assessed to identify hazardous sections, high-collision locations and risks to vulnerable road users."
+      },
+      {
+        "title": "Crash data and blackspot analysis",
+        "outcome": "Field crash and traffic data collected and analysed to map high-risk locations and prioritise interventions."
+      },
+      {
+        "title": "Engineering safety countermeasures",
+        "outcome": "Treatments for speed management, intersections and pedestrian protection developed, with implementation packages."
+      },
+      {
+        "title": "Temporary traffic management guidelines",
+        "outcome": "Guidance prepared for safe work zones, road-user protection and construction traffic management."
+      }
+    ]
+  }
+]

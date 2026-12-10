@@ -1,6 +1,7 @@
 // scripts/atrs-content-agent.mjs — ATRS Technical AI Drafting Agent for Sanity Studio
 import { createClient } from '@sanity/client';
 import crypto from 'node:crypto';
+import fs from 'node:fs';
 
 const SANITY_PROJECT_ID = 'j1m62ej1';
 const SANITY_DATASET = 'production';
@@ -309,11 +310,52 @@ async function runAgent(blueprintKey = 'petrol-station-tia') {
     { q: 'How do we commission ATRS for this work?', a: 'Send your terms of reference or site plan through our contact and proposal request page. We respond with an itemised, scoped proposal setting out method, programme and fee before any work starts. There is no obligation attached to asking for the proposal.' },
   ];
 
+  // Verified facts cited from the website project portfolio
+  // (src/sanity/tools/projectEvidence.json, built from src/content/projects).
+  // Direct ATRS contracts and key-personnel experience are phrased
+  // differently on purpose: the agent never upgrades the claim.
+  const SERVICE_TOKENS = {
+    'Traffic Impact Assessment': ['tia', 'traffic impact', 'access', 'development'],
+    'Road Safety Engineering': ['safety', 'blackspot', 'audit', 'crash'],
+    'Transport and Mobility Planning': ['brt', 'mobility', 'transit', 'sump', 'bus'],
+    'Transport Planning and Engineering': ['planning', 'corridor', 'brt', 'ppp', 'highway'],
+    'Traffic Engineering and Operations': ['traffic', 'survey', 'junction', 'corridor'],
+    'Sustainable and Low-Emission Transport': ['emission', 'electric', 'sustainable', 'brt'],
+    'Awareness and Behaviour Change': ['awareness', 'safety', 'campaign', 'school'],
+    'Data, Analytics and Advisory': ['data', 'survey', 'monitoring', 'analytics', 'corridor'],
+  };
+  const STOP = new Set(['and', 'the', 'for', 'with', 'how', 'what', 'when', 'why', 'who', 'into', 'from', 'that', 'this', 'are', 'our', 'your']);
+  let evidenceFacts = [];
+  try {
+    const pool = JSON.parse(fs.readFileSync(new URL('../src/sanity/tools/projectEvidence.json', import.meta.url), 'utf-8'));
+    const svcTokens = SERVICE_TOKENS[bp.topic] || [];
+    const otherTokens = `${bp.title} ${kwPhrase}`.toLowerCase().split(/[^a-z0-9]+/).filter((t, i, arr) => t.length > 2 && !STOP.has(t) && arr.indexOf(t) === i);
+    const matched = pool.map((e) => {
+      const hay = `${e.title} ${e.shortTitle} ${(e.filters || []).join(' ')} ${(e.tags || []).join(' ')} ${e.summary || ''} ${(e.scope || []).map((sc) => `${sc.title} ${sc.outcome}`).join(' ')} ${e.location || ''} ${e.country || ''} ${e.client || ''}`.toLowerCase();
+      const svcHits = svcTokens.filter((t) => hay.includes(t)).length;
+      const otherHits = otherTokens.filter((t) => hay.includes(t)).length;
+      return { e, svcHits, score: svcHits * 2 + otherHits + (!e.keyPersonnel ? 1 : 0) + (e.featured ? 0.5 : 0) };
+    }).filter((x) => x.svcHits >= 1 && x.score >= 4).sort((a, b) => b.score - a.score).slice(0, 3).map((x) => x.e);
+    evidenceFacts = matched.map((e) => {
+      const where = [e.location, e.period].filter(Boolean).join(', ');
+      const outcome = (e.scope && e.scope[0] && e.scope[0].outcome) || e.summary || '';
+      const lk = key();
+      const text = e.keyPersonnel
+        ? `On ${e.shortTitle} (${where}), ATRS key personnel contributed ${(e.role || 'technical expertise').replace(/\s+through ATRS key personnel/i, '').trim().toLowerCase()} for ${e.client || 'the client'}${e.leadConsultant ? `, within a team led by ${e.leadConsultant}` : ''}. ${outcome} See: `
+        : `ATRS delivered ${e.shortTitle} for ${e.client || 'the client'} in ${where}. ${outcome} See: `;
+      return bullet([span(text), span(e.shortTitle, [lk]), span('.')], [{ _key: lk, _type: 'link', href: e.url }]);
+    });
+    console.log(`Website project evidence matched: ${matched.map((m) => m.shortTitle).join(' | ') || 'none'}`);
+  } catch (evErr) {
+    console.log(`Website project evidence unavailable: ${evErr.message}`);
+  }
+
   const bodyBlocks = [
     h2('In Short'),
     p([span(inShortP1)]),
     p([span(inShortP2)]),
     ...bp.buildBody(),
+    ...(evidenceFacts.length ? [h2('Verified Facts and Field Evidence'), ...evidenceFacts] : []),
     h2('Frequently Asked Questions'),
     ...faqSet.flatMap((f) => [h3(f.q), p([span(f.a)])]),
   ];

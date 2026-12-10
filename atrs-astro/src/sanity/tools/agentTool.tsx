@@ -77,6 +77,59 @@ const TOPIC_SUGGESTIONS: Record<string, string[]> = {
   ],
 };
 
+// Verified project evidence generated from the website portfolio
+// (src/content/projects) by scripts/build-project-evidence.mjs.
+// The agent cites these facts; it never invents project claims.
+import projectEvidenceData from './projectEvidence.json';
+const PROJECT_EVIDENCE: any[] = (projectEvidenceData as any[]) || [];
+
+const SERVICE_TOKENS: Record<string, string[]> = {
+  'Traffic Impact Assessment': ['tia', 'traffic impact', 'access', 'development'],
+  'Road Safety Engineering': ['safety', 'blackspot', 'audit', 'crash'],
+  'Transport and Mobility Planning': ['brt', 'mobility', 'transit', 'sump', 'bus'],
+  'Transport Planning and Engineering': ['planning', 'corridor', 'brt', 'ppp', 'highway'],
+  'Traffic Engineering and Operations': ['traffic', 'survey', 'junction', 'corridor'],
+  'Sustainable and Low-Emission Transport': ['emission', 'electric', 'sustainable', 'brt'],
+  'Awareness and Behaviour Change': ['awareness', 'safety', 'campaign', 'school'],
+  'Data, Analytics and Advisory': ['data', 'survey', 'monitoring', 'analytics', 'corridor'],
+};
+
+const MATCH_STOPWORDS = new Set(['and', 'the', 'for', 'with', 'how', 'what', 'when', 'why', 'who', 'into', 'from', 'that', 'this', 'are', 'our', 'your']);
+
+function matchProjects(service: string, topic: string, keyword: string, pool: any[], limit = 3): any[] {
+  // Discipline tokens weigh double and at least one must hit, so a safety
+  // draft cites safety projects rather than any project mentioning a road.
+  // Direct ATRS contracts get a small tiebreak over key-personnel work.
+  const svcTokens = SERVICE_TOKENS[service] || [];
+  const otherTokens = `${topic} ${keyword}`.toLowerCase().split(/[^a-z0-9]+/)
+    .filter((t, i, arr) => t.length > 2 && !MATCH_STOPWORDS.has(t) && arr.indexOf(t) === i);
+  const scored = pool.map((e: any) => {
+    const hay = `${e.title} ${e.shortTitle} ${(e.filters || []).join(' ')} ${(e.tags || []).join(' ')} ${e.summary || ''} ${(e.scope || []).map((sc: any) => `${sc.title} ${sc.outcome}`).join(' ')} ${e.location || ''} ${e.country || ''} ${e.client || ''}`.toLowerCase();
+    const svcHits = svcTokens.filter((t) => hay.includes(t)).length;
+    const otherHits = otherTokens.filter((t) => hay.includes(t)).length;
+    const score = svcHits * 2 + otherHits + (!e.keyPersonnel ? 1 : 0) + (e.featured ? 0.5 : 0);
+    return { e, score, svcHits };
+  }).filter((x: any) => x.svcHits >= 1 && x.score >= 4).sort((a: any, b: any) => b.score - a.score);
+  return scored.slice(0, limit).map((x: any) => x.e);
+}
+
+function factForProject(e: any): { text: string; title: string; url: string } {
+  const where = [e.location, e.period].filter(Boolean).join(', ');
+  const outcome = (e.scope && e.scope[0] && e.scope[0].outcome) || e.summary || '';
+  if (e.keyPersonnel) {
+    const role = (e.role || 'technical expertise').replace(/\s+through ATRS key personnel/i, '').trim();
+    const roleText = role ? role.charAt(0).toLowerCase() + role.slice(1) : 'technical expertise';
+    return {
+      text: `On ${e.shortTitle} (${where}), ATRS key personnel contributed ${roleText} for ${e.client || 'the client'}${e.leadConsultant ? `, within a team led by ${e.leadConsultant}` : ''}. ${outcome}`,
+      title: e.shortTitle, url: e.url,
+    };
+  }
+  return {
+    text: `ATRS delivered ${e.shortTitle} for ${e.client || 'the client'} in ${where}. ${outcome}`,
+    title: e.shortTitle, url: e.url,
+  };
+}
+
 function randKey() {
   return Math.random().toString(36).substring(2, 10);
 }
@@ -277,17 +330,47 @@ Nairobi, Kenya - info@atrseng.co.ke`;
         ? '/services/transport-planning-and-engineering/'
         : '/services/traffic-engineering/';
 
-      const prjPath = isTIA
+      let prjPath = isTIA
         ? '/projects/community-business-centre-tia/'
         : isSafety
         ? '/projects/eldoret-bypass-road-safety-study/'
         : '/projects/nairobi-brt-line-4-kifaru/';
 
-      const prjTitle = isTIA
+      let prjTitle = isTIA
         ? 'Community Business Centre TIA along Magadi Road (B19)'
         : isSafety
         ? 'Eldoret Bypass and Kitale-Endebess-Suam Road Safety Study'
         : 'Nairobi BRT Line 4 (Jogoo Road Corridor Service Planning)';
+
+      // Verified facts from the website's own project evidence: match the
+      // portfolio (plus any Sanity projects) to this draft and cite the best
+      // fits. The primary matched project also anchors the evidence section.
+      let liveProjects: any[] = [];
+      try {
+        liveProjects = await client.fetch(`
+          *[_type == "project" && defined(slug.current)] {
+            title, heading, "slug": slug.current, client, leadConsultant, role,
+            period, location, country, summary, keyPersonnel, featured, order,
+            filters, tags, scope[]{title, outcome}
+          }`);
+      } catch (projErr) {
+        liveProjects = [];
+      }
+      const liveMapped = (liveProjects || []).map((x: any) => ({
+        slug: x.slug, url: `/projects/${x.slug}/`, title: x.heading || x.title || x.slug,
+        shortTitle: x.title || x.heading || x.slug, client: x.client, leadConsultant: x.leadConsultant,
+        role: x.role, period: x.period, location: x.location, country: x.country,
+        keyPersonnel: Boolean(x.keyPersonnel), featured: Boolean(x.featured),
+        order: typeof x.order === 'number' ? x.order : 99, filters: x.filters || [],
+        tags: x.tags || [], summary: x.summary || '', scope: x.scope || [],
+      }));
+      const evidencePool = [...liveMapped, ...PROJECT_EVIDENCE.filter((e: any) => !liveMapped.some((l: any) => l.slug === e.slug))];
+      const matchedProjects = matchProjects(service, topic, computedKeyword, evidencePool, 3);
+      const projectFacts = matchedProjects.map(factForProject);
+      if (matchedProjects.length) {
+        prjPath = matchedProjects[0].url;
+        prjTitle = matchedProjects[0].title;
+      }
 
       // "In Short" opener: two paragraphs, 80 to 110 words in total. The
       // first paragraph must stand alone so an AI assistant can quote it.
@@ -396,11 +479,21 @@ Nairobi, Kenya - info@atrseng.co.ke`;
               span(' library explains the survey and modelling standards we apply on commissions like this one.'),
             ], [{ _key: linkTool, _type: 'link', href: '/insights/' }])]),
 
-        // Verified proof supplied by the author, or an explicit placeholder
+        // Verified proof cited from the website project portfolio, plus any
+        // author-supplied facts. If neither exists, an explicit placeholder.
         h2Block('Verified Facts and Field Evidence'),
-        ...(facts.length
-          ? facts.map((f: string) => bulletBlock([span(f)]))
-          : [bulletBlock([span('[VERIFY] Verified proof pending. Add one dated, first party fact before publishing: a delivered corridor, counted flows, or an authority approval reference. The drafting agent never invents figures, prices or results.')])]),
+        ...(projectFacts.length || facts.length
+          ? [
+              ...projectFacts.map((f: any) => {
+                const lk = randKey();
+                return bulletBlock(
+                  [span(`${f.text} See: `), span(f.title, [lk]), span('.')],
+                  [{ _key: lk, _type: 'link', href: f.url }]
+                );
+              }),
+              ...facts.map((f: string) => bulletBlock([span(`Author supplied: ${f}`)])),
+            ]
+          : [bulletBlock([span('[VERIFY] Verified proof pending. No matching project evidence was found in the website portfolio and the author supplied no facts. Add one dated, first party fact before publishing. The drafting agent never invents figures, prices or results.')])]),
         ...(specialContext.trim() ? [pBlock([span(`Author context for this piece: ${specialContext.trim()}`)])] : []),
 
         // Delivered Portfolio Evidence
@@ -461,7 +554,7 @@ Nairobi, Kenya - info@atrseng.co.ke`;
         { label: 'In Short opener: 80 to 110 words, first paragraph quotable alone', pass: inShortWords >= 75 && inShortWords <= 120, detail: `${inShortWords} words generated` },
         { label: 'FAQ block: 4 questions, answers of 2 to 3 sentences', pass: faqSet.length === 4, detail: `${faqSet.length} questions generated` },
         { label: 'Internal links: 4 distinct anchors, keyword anchor to the service page', pass: linkAnchors.length >= 4, detail: linkAnchors.join(' | ') },
-        { label: 'Verified proof: author supplied at least one dated first party fact', pass: facts.length > 0, detail: facts.length ? `${facts.length} fact(s) supplied` : 'None supplied. Draft carries a [VERIFY] placeholder and must not be published until one is added.' },
+        { label: 'Verified proof: facts cited from website project evidence or supplied by author', pass: projectFacts.length > 0 || facts.length > 0, detail: projectFacts.length ? `${projectFacts.length} portfolio fact(s): ${matchedProjects.map((m: any) => m.shortTitle).join('; ')}${facts.length ? ` plus ${facts.length} author-supplied` : ''}` : (facts.length ? `${facts.length} author-supplied fact(s)` : 'No portfolio match and no author facts. Draft carries a [VERIFY] placeholder and must not be published.') },
         { label: 'SERP check: live top 10 reviewed before drafting', pass: serpNotes.trim().length > 0, detail: serpNotes.trim() ? 'Recorded by the author' : 'Not recorded. Review the top 10 for this keyword before publishing.' },
         { label: 'Writing rules: no em dashes, no banned filler phrases', pass: bannedFound.length === 0, detail: bannedFound.length ? `Found: ${bannedFound.join(', ')}` : 'Clean scan of the generated body' },
         { label: 'Meta description: under 160 characters, factual', pass: metaDescription.length <= 160, detail: `${metaDescription.length} characters` },
@@ -476,7 +569,7 @@ Nairobi, Kenya - info@atrseng.co.ke`;
         checks,
         totalScore,
         passedCount,
-        status: totalScore >= 64 && facts.length > 0
+        status: totalScore >= 64 && (projectFacts.length > 0 || facts.length > 0)
           ? `PASSED (${totalScore}/80 - ready for editorial review)`
           : `NEEDS WORK (${totalScore}/80 - resolve failed checks before publishing)`,
         publishLog: `Publish log: publish on ${fmtD(publishDate)}; review on ${fmtD(reviewDate)} (publish date + 90 days). Judge the first 90 days on Search Console impressions, not clicks. Do not re-edit inside that window unless a fact is wrong.`,
@@ -522,6 +615,11 @@ Nairobi, Kenya - info@atrseng.co.ke`;
         topic: service,
         imageDescription,
         url: articleUrl,
+        evidence: matchedProjects.map((m: any) => ({
+          title: m.shortTitle,
+          url: `https://atrseng.co.ke${m.url}`,
+          basis: m.keyPersonnel ? 'Key personnel experience' : 'Direct ATRS delivery',
+        })),
       });
       setQualityReport(report);
       setSocialSnippets({
@@ -630,6 +728,26 @@ Nairobi, Kenya - info@atrseng.co.ke`;
             </select>
           </div>
         </div>
+
+        {(() => {
+          const preview = matchProjects(service, topic, primaryKeyword, PROJECT_EVIDENCE, 3);
+          return (
+            <div style={{ background: '#FFFBEB', border: '1px dashed #F59E0B', borderRadius: '8px', padding: '12px 16px' }}>
+              <span style={{ fontSize: '0.78rem', fontWeight: 700, textTransform: 'uppercase', color: '#92400E', display: 'block', marginBottom: '6px' }}>
+                Website project evidence the agent will cite for this draft:
+              </span>
+              {preview.length ? (
+                <ul style={{ margin: 0, paddingLeft: '18px', fontSize: '0.85rem', color: '#78350F', display: 'flex', flexDirection: 'column', gap: '3px' }}>
+                  {preview.map((e: any) => (
+                    <li key={e.slug}><strong>{e.shortTitle}</strong> ({e.keyPersonnel ? 'key personnel experience' : 'direct ATRS delivery'}{e.client ? `, ${e.client}` : ''})</li>
+                  ))}
+                </ul>
+              ) : (
+                <p style={{ margin: 0, fontSize: '0.85rem', color: '#78350F' }}>No close portfolio match yet. Add verified facts in field K, or publish a project page first so future drafts can cite it.</p>
+              )}
+            </div>
+          );
+        })()}
 
         {/* Grid 2: Geo & Pub Type */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '16px' }}>
@@ -832,6 +950,20 @@ Nairobi, Kenya - info@atrseng.co.ke`;
               </p>
             </div>
           </div>
+
+          {createdDraft.evidence && createdDraft.evidence.length > 0 && (
+            <div style={{ background: '#FFFFFF', padding: '18px', borderRadius: '8px', border: '1px solid #A7F3D0', marginBottom: '18px' }}>
+              <h4 style={{ margin: '0 0 10px', fontSize: '1rem', color: '#065F46' }}>Verified Facts Cited From the Website Portfolio</h4>
+              <ul style={{ margin: 0, paddingLeft: '20px', display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                {createdDraft.evidence.map((ev: any, i: number) => (
+                  <li key={i} style={{ fontSize: '0.88rem' }}>
+                    <a href={ev.url} target="_blank" rel="noreferrer" style={{ fontWeight: 700, color: '#047857' }}>{ev.title}</a>
+                    <span style={{ color: '#475569' }}> — {ev.basis}. Cited and linked in the draft; open the project page to double-check the claim.</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
 
           {/* Social Media & Newsletter Pre-formatted Copy Snippets */}
           {socialSnippets && (

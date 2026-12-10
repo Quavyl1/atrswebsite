@@ -8,7 +8,8 @@
     "postbuild": "node scripts/ping-indexnow.mjs",
     "agent:draft": "node scripts/atrs-content-agent.mjs",
     "preview": "astro preview",
-    "studio": "sanity dev -p 3333"
+    "studio": "sanity dev -p 3333",
+    "evidence": "node scripts/build-project-evidence.mjs"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^11.2.0",
