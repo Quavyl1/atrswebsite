@@ -71,13 +71,24 @@ Until this is configured, a repository commit or manual Cloudflare redeploy is r
 
 ## 5. Cloudflare crawler policy
 
-Decide the AI-crawler policy explicitly in the Cloudflare dashboard. The repository's `robots.txt` allows search crawling, but Cloudflare managed rules can override crawler behaviour at the edge.
+The chosen policy is:
 
-For AI-search visibility, the policy should distinguish:
+- **Search: Allow**
+- **Agent: Allow**
+- **Training: Disallow**
+- **Bot Preference Sync: On**
 
-- Search indexing crawlers: allow.
-- AI search/retrieval user agents the business wants citations from: allow deliberately.
-- Model-training crawlers: block if that remains the company's copyright policy.
+The repository's `robots.txt` expresses the same policy. Cloudflare managed rules are prepended at the edge, so the dashboard policy must also be changed; a repository-only edit cannot remove an edge block.
+
+In the Cloudflare dashboard:
+
+1. Go to **Security Settings** and filter by **Bot traffic**.
+2. Open **AI Crawler and Agent access policies**.
+3. Set **Search** to **Allow**.
+4. Set **Agent** to **Allow**.
+5. Set **Training** to **Disallow**.
+6. Turn on **Bot Preference Sync** and save.
+7. In **AI Crawl Control → Crawlers**, confirm the search/retrieval crawlers—especially **PerplexityBot**, **OAI-SearchBot** and **Claude-SearchBot**—are set to **Allow**, while training crawlers such as GPTBot and ClaudeBot remain blocked.
 
 Do not change Googlebot or Bingbot access while editing these rules. Recheck the live `robots.txt` and test representative pages after any dashboard change.
 
