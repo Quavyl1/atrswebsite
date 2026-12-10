@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import InsightCard from '../../components/InsightCard.astro';
 import { getCollection } from 'astro:content';
 import { sanityClient } from '../../sanity/client';
 
@@ -77,21 +78,68 @@ const allArticles = [
   return +b.date - +a.date;
 });
 
-// Category helper counts
-function matchesCat(art: any, cat: string): boolean {
-  if (cat === 'all') return true;
-  const str = `${art.topic || ''} ${art.serviceOffering || ''} ${art.title || ''}`.toLowerCase();
-  if (cat === 'tia') return str.includes('traffic impact') || str.includes('tia');
-  if (cat === 'traffic') return str.includes('traffic engineering') || str.includes('modelling') || str.includes('surveys');
-  if (cat === 'safety') return str.includes('safety') || str.includes('audit') || str.includes('blackspot');
-  if (cat === 'brt') return str.includes('brt') || str.includes('mobility') || str.includes('transport planning');
-  if (cat === 'sustainable') return str.includes('emission') || str.includes('electric') || str.includes('sustainable');
-  return false;
+// 4. Group articles by topic. Topics are derived from the articles themselves,
+// so a new topic published in Sanity automatically gets its own section and
+// browse tile — nothing on this page needs editing as the catalogue grows.
+// Near-duplicate labels (e.g. "Road Safety" vs "Road Safety Engineering")
+// are merged into one canonical topic.
+const TOPIC_DEFS: { key: string; label: string; match: RegExp; service?: string; blurb: string }[] = [
+  { key: 'tia', label: 'Traffic Impact Assessment', match: /traffic impact/, service: '/services/traffic-impact-assessment/', blurb: 'Approvals, thresholds and trip generation for new developments.' },
+  { key: 'safety', label: 'Road Safety', match: /safety|blackspot/, service: '/services/road-safety-engineering/', blurb: 'Audits, blackspot studies and safer road design.' },
+  { key: 'awareness', label: 'Awareness & Behaviour Change', match: /awareness|behaviour|behavior/, service: '/services/awareness/', blurb: 'Campaigns and behaviour change that reduce risk on the road.' },
+  { key: 'mobility', label: 'Transport & Mobility Planning', match: /mobility|\bbrt\b/, service: '/services/mobility-planning/', blurb: 'BRT, public transport and city mobility planning.' },
+  { key: 'sustainable', label: 'Sustainable Transport', match: /sustainable|emission|electric/, service: '/services/low-emission-transport/', blurb: 'Low-emission and electric mobility guidance.' },
+  { key: 'data', label: 'Data & Analytics', match: /\bdata\b|analytics/, service: '/services/data-analytics/', blurb: 'Surveys, analytics and evidence for better decisions.' },
+  { key: 'transport-planning', label: 'Transport Planning & Engineering', match: /transport planning/, service: '/services/transport-planning-and-engineering/', blurb: 'Corridor, network and strategic transport planning.' },
+  { key: 'traffic', label: 'Traffic Engineering', match: /traffic/, service: '/services/traffic-engineering/', blurb: 'Counts, modelling, junction design and operations know-how.' },
+];
+const GENERAL_TOPIC = { key: 'general', label: 'General Insights', blurb: 'Guides and publications from the ATRS team.' };
+
+function topicFor(a: any) {
+  const primary = `${a.topic || ''} ${a.serviceOffering || ''}`.toLowerCase();
+  const title = `${a.title || ''}`.toLowerCase();
+  // Specific topics first (from the topic field, then the title) so, for
+  // example, a TIA guide filed under the generic "Traffic" topic still lands
+  // in Traffic Impact Assessment. The broad "traffic" match runs last.
+  for (const pass of [primary, title]) {
+    for (const def of TOPIC_DEFS) {
+      if (def.key !== 'traffic' && def.match.test(pass)) return def;
+    }
+  }
+  for (const def of TOPIC_DEFS) {
+    if (def.match.test(primary)) return def;
+  }
+  const label = (a.topic || '').trim();
+  if (!label) return GENERAL_TOPIC;
+  return { key: label.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), label, blurb: GENERAL_TOPIC.blurb };
 }
 
-const countFor = (cat: string) => allArticles.filter((a) => matchesCat(a, cat)).length;
+const enriched = allArticles.map((a: any) => {
+  const t = topicFor(a);
+  return { ...a, topicKey: t.key, topicLabel: t.label };
+});
 
-const fmt = (d: Date) => (d instanceof Date ? d : new Date(d)).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const groupMap = new Map<string, any>();
+for (const a of enriched) {
+  if (!groupMap.has(a.topicKey)) {
+    const def = TOPIC_DEFS.find((d) => d.key === a.topicKey);
+    groupMap.set(a.topicKey, {
+      key: a.topicKey,
+      label: a.topicLabel,
+      service: def?.service,
+      blurb: def?.blurb || GENERAL_TOPIC.blurb,
+      order: def ? TOPIC_DEFS.indexOf(def) : a.topicKey === 'general' ? 99 : 50,
+      articles: [],
+    });
+  }
+  groupMap.get(a.topicKey).articles.push(a);
+}
+const topicGroups = [...groupMap.values()].sort((x: any, y: any) => x.order - y.order || x.label.localeCompare(y.label));
+
+// Each topic grid initially shows this many cards; the rest sit behind a
+// "Show all" button so sections stay compact as articles pile up.
+const PER_TOPIC_INITIAL = 8;
+
 const desc = 'Practical plain-language guides to traffic impact assessments, road safety audits and blackspot studies, written for the people who commission them.';
 ---
 <Base title="Insights & Technical Knowledge Platform | ATRS Engineering" description={desc} path="/insights/">
@@ -105,70 +153,56 @@ const desc = 'Practical plain-language guides to traffic impact assessments, roa
   </div>
 </section>
 
-<section class="sec" style="padding-bottom:16px">
+<section class="sec" style="padding-bottom:8px">
   <div class="w stack" style="gap:20px">
-    <div class="insights-toolbar">
+    <div class="insights-toolbar" style="margin-bottom:0">
       <div class="insights-search-row">
         <input id="insight-search" type="search" placeholder="Search technical guides, topics, questions..." aria-label="Search articles" autocomplete="off" />
-      </div>
-      <div class="insights-filter-row" role="group" aria-label="Filter publications by discipline">
-        <button class="chip" type="button" data-cat="all" aria-pressed="true">All Publications <span class="cnt" style="opacity:0.7;font-size:0.8rem">({allArticles.length})</span></button>
-        <button class="chip" type="button" data-cat="tia" aria-pressed="false">Traffic Impact Assessment <span class="cnt" style="opacity:0.7;font-size:0.8rem">({countFor('tia')})</span></button>
-        <button class="chip" type="button" data-cat="traffic" aria-pressed="false">Traffic Engineering <span class="cnt" style="opacity:0.7;font-size:0.8rem">({countFor('traffic')})</span></button>
-        <button class="chip" type="button" data-cat="safety" aria-pressed="false">Road Safety <span class="cnt" style="opacity:0.7;font-size:0.8rem">({countFor('safety')})</span></button>
-        <button class="chip" type="button" data-cat="brt" aria-pressed="false">BRT &amp; Mobility <span class="cnt" style="opacity:0.7;font-size:0.8rem">({countFor('brt')})</span></button>
-        <button class="chip" type="button" data-cat="sustainable" aria-pressed="false">Sustainable Transport <span class="cnt" style="opacity:0.7;font-size:0.8rem">({countFor('sustainable')})</span></button>
+        <p class="small" id="insight-count" role="status" style="white-space:nowrap">{allArticles.length} article{allArticles.length === 1 ? '' : 's'} &bull; {topicGroups.length} topic{topicGroups.length === 1 ? '' : 's'}</p>
       </div>
     </div>
-    <p class="small" id="insight-none" hidden style="padding:24px;text-align:center;background:var(--grey);border-radius:var(--radius)">No publications found matching your search. Clear the search box or select another discipline above.</p>
+
+    <div>
+      <h2 style="font-size:1.05rem;margin:0 0 10px">Browse by topic</h2>
+      <div class="topic-tiles" role="group" aria-label="Filter publications by topic">
+        <button class="topic-tile" type="button" data-cat="all" aria-pressed="true">
+          <strong>All topics</strong>
+          <span>{allArticles.length} article{allArticles.length === 1 ? '' : 's'}</span>
+        </button>
+        {topicGroups.map((g) => (
+          <button class="topic-tile" type="button" data-cat={g.key} aria-pressed="false">
+            <strong>{g.label}</strong>
+            <span>{g.articles.length} article{g.articles.length === 1 ? '' : 's'}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <p class="small" id="insight-none" hidden style="padding:24px;text-align:center;background:var(--grey);border-radius:var(--radius)">No publications found matching your search. Clear the search box or choose &ldquo;All topics&rdquo; above.</p>
   </div>
 </section>
 
-<section class="sec" style="padding-top:0"><div class="w g" data-stagger>
-  {allArticles.map((a) => {
-    const cats = [
-      matchesCat(a, 'tia') ? 'tia' : '',
-      matchesCat(a, 'traffic') ? 'traffic' : '',
-      matchesCat(a, 'safety') ? 'safety' : '',
-      matchesCat(a, 'brt') ? 'brt' : '',
-      matchesCat(a, 'sustainable') ? 'sustainable' : '',
-    ].filter(Boolean).join(' ');
-    const searchHaystack = `${a.title} ${a.excerpt} ${a.topic} ${a.serviceOffering || ''} ${a.author}`.toLowerCase();
-
-    return (
-      <article
-        class={`card insight article-card ${a.featured ? 'is-featured-article' : ''}`}
-        data-cats={cats}
-        data-search={searchHaystack}
-        style={a.featured ? 'border: 2px solid var(--gold); position: relative;' : ''}
-      >
-        {a.featured && (
-          <span class="chip" style="position:absolute;top:12px;right:12px;z-index:2;background:var(--gold);color:var(--ink);font-weight:700;border:none;box-shadow:0 2px 6px rgba(0,0,0,0.15)">
-            📌 Pinned
-          </span>
-        )}
-        {a.image
-          ? <div class="card-media"><img src={a.image} alt={a.imageAlt || a.title} width="800" height="450" loading="lazy" /></div>
-          : <div class="card-media" aria-hidden="true"><span>Article image to be added</span></div>}
-        <div class="row" style="justify-content:space-between;margin-top:4px">
-          <span class="chip">{a.topic}</span>
-          <span class="small">{fmt(a.date)} &bull; {a.readingTime} min read</span>
+<section class="sec" style="padding-top:8px">
+  <div class="w">
+    {topicGroups.map((g) => (
+      <div class="topic-sec" data-topic-section={g.key} id={`topic-${g.key}`}>
+        <div class="topic-sec-head">
+          <div>
+            <h2>{g.label} <span class="topic-count">({g.articles.length})</span></h2>
+            <p class="small" style="margin-top:2px">{g.blurb}</p>
+          </div>
+          {g.service && <a class="more" href={g.service}>Explore the service <span aria-hidden="true">&rarr;</span></a>}
         </div>
-        {a.serviceOffering && (
-          <p class="small" style="color:var(--gold-dark, #8A6500);font-weight:600;margin-top:2px">
-            {a.serviceOffering}
-          </p>
-        )}
-        <h3><a href={`/insights/${a.slug}/`} style="text-decoration:none">{a.title}</a></h3>
-        <p>{a.excerpt}</p>
-        <div class="row" style="justify-content:space-between;align-items:center;margin-top:auto;padding-top:12px">
-          <span class="small" style="color:var(--field);font-weight:600">{a.author}</span>
-          <a class="btn-case" href={`/insights/${a.slug}/`}>Read article <span aria-hidden="true">&rarr;</span></a>
+        <div class="insights-grid">
+          {g.articles.map((a: any) => <InsightCard a={a} />)}
         </div>
-      </article>
-    );
-  })}
-</div></section>
+        {g.articles.length > PER_TOPIC_INITIAL && (
+          <button class="topic-more" type="button" data-more-btn={g.key}>Show all {g.articles.length} articles in {g.label}</button>
+        )}
+      </div>
+    ))}
+  </div>
+</section>
 
 <!-- Related Services Strip -->
 <section class="sec alt" style="border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
@@ -207,47 +241,77 @@ const desc = 'Practical plain-language guides to traffic impact assessments, roa
 
 <script is:inline>
 (function () {
-  var cards = [].slice.call(document.querySelectorAll('.article-card'));
+  var LIMIT = 8;
+  var sections = [].slice.call(document.querySelectorAll('[data-topic-section]'));
+  var tiles = [].slice.call(document.querySelectorAll('[data-cat]'));
   var searchInput = document.getElementById('insight-search');
-  var filterButtons = [].slice.call(document.querySelectorAll('[data-cat]'));
   var emptyMsg = document.getElementById('insight-none');
+  var countEl = document.getElementById('insight-count');
+  var totalCards = document.querySelectorAll('.article-card').length;
   var activeCat = 'all';
   var query = '';
+  var expanded = {};
 
-  function filterArticles() {
-    var matchCount = 0;
-    cards.forEach(function (card) {
-      var catString = card.getAttribute('data-cats') || '';
-      var searchString = card.getAttribute('data-search') || '';
-
-      var matchesCategory = (activeCat === 'all') || (catString.indexOf(activeCat) !== -1);
-      var matchesSearch = (!query) || (searchString.indexOf(query) !== -1);
-
-      var visible = matchesCategory && matchesSearch;
-      card.style.display = visible ? '' : 'none';
-      if (visible) matchCount++;
+  function applyFilters() {
+    var filtering = activeCat !== 'all' || query !== '';
+    var shown = 0;
+    sections.forEach(function (sec) {
+      var key = sec.getAttribute('data-topic-section');
+      var secCards = [].slice.call(sec.querySelectorAll('.article-card'));
+      var visibleInSection = 0;
+      secCards.forEach(function (card, i) {
+        var matchesCategory = activeCat === 'all' || card.getAttribute('data-topic') === activeCat;
+        var matchesSearch = !query || (card.getAttribute('data-search') || '').indexOf(query) !== -1;
+        var withinLimit = filtering || expanded[key] || i < LIMIT;
+        var visible = matchesCategory && matchesSearch && withinLimit;
+        card.style.display = visible ? '' : 'none';
+        if (visible) { visibleInSection++; shown++; }
+      });
+      sec.style.display = visibleInSection > 0 ? '' : 'none';
+      var moreBtn = sec.querySelector('[data-more-btn]');
+      if (moreBtn) {
+        moreBtn.style.display = (!filtering && !expanded[key] && secCards.length > LIMIT) ? '' : 'none';
+      }
     });
-
-    if (emptyMsg) {
-      emptyMsg.hidden = (matchCount > 0);
+    if (emptyMsg) emptyMsg.hidden = shown > 0;
+    if (countEl) {
+      countEl.textContent = filtering
+        ? 'Showing ' + shown + ' of ' + totalCards + ' articles'
+        : totalCards + (totalCards === 1 ? ' article' : ' articles') + ' • ' + sections.length + (sections.length === 1 ? ' topic' : ' topics');
     }
   }
 
-  filterButtons.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      filterButtons.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
-      btn.setAttribute('aria-pressed', 'true');
-      activeCat = btn.getAttribute('data-cat') || 'all';
-      filterArticles();
+  tiles.forEach(function (tile) {
+    tile.addEventListener('click', function () {
+      tiles.forEach(function (t) { t.setAttribute('aria-pressed', 'false'); });
+      tile.setAttribute('aria-pressed', 'true');
+      activeCat = tile.getAttribute('data-cat') || 'all';
+      applyFilters();
+      if (activeCat !== 'all') {
+        var target = document.getElementById('topic-' + activeCat);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     });
+  });
+
+  sections.forEach(function (sec) {
+    var moreBtn = sec.querySelector('[data-more-btn]');
+    if (moreBtn) {
+      moreBtn.addEventListener('click', function () {
+        expanded[sec.getAttribute('data-topic-section')] = true;
+        applyFilters();
+      });
+    }
   });
 
   if (searchInput) {
     searchInput.addEventListener('input', function () {
       query = searchInput.value.trim().toLowerCase();
-      filterArticles();
+      applyFilters();
     });
   }
+
+  applyFilters();
 })();
 </script>
 </Base>

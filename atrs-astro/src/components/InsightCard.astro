@@ -1,0 +1,30 @@
+---
+// Compact article card used in the topic-grouped Insights grids.
+// Small by design so the listing scales as the article catalogue grows.
+const { a } = Astro.props;
+const href = `/insights/${a.slug}/`;
+const dateLabel = (a.date instanceof Date ? a.date : new Date(a.date)).toLocaleDateString('en-GB', {
+  day: 'numeric', month: 'short', year: 'numeric',
+});
+const searchText = `${a.title} ${a.excerpt || ''} ${a.topicLabel || ''} ${a.serviceOffering || ''} ${a.author || ''}`.toLowerCase();
+---
+<article
+  class={`card mini-card article-card${a.featured ? ' is-featured-article' : ''}`}
+  data-topic={a.topicKey}
+  data-search={searchText}
+>
+  {a.image
+    ? <a class="card-media mini-media" href={href} tabindex="-1" aria-hidden="true"><img src={a.image} alt="" width="640" height="400" loading="lazy" /></a>
+    : <div class="card-media mini-media" aria-hidden="true"><span>ATRS Insights</span></div>}
+  <div class="mini-top">
+    <span class="chip mini-chip">{a.topicLabel}</span>
+    {a.featured && <span class="chip mini-chip pin">📌 Featured</span>}
+  </div>
+  <h3><a href={href}>{a.title}</a></h3>
+  <p class="mini-excerpt">{a.excerpt}</p>
+  <div class="mini-meta">
+    <span class="small">{dateLabel} &bull; {a.readingTime} min read</span>
+    <a class="mini-read" href={href}>Read <span aria-hidden="true">&rarr;</span></a>
+  </div>
+  <span class="small mini-author">{a.author}</span>
+</article>
