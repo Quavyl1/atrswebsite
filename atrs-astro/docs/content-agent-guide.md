@@ -94,8 +94,10 @@ project. The endpoint picks the key up automatically.
 
 ## Automatic keyword, publication type and SERP brief
 
-Type a title, then click **Auto-fill Keyword, Publication Type & Top
-Google Results** in the Studio form. The agent:
+The Studio form is deliberately minimal: **topic, service, author,
+Generate**. Everything in this section runs in the background when you
+click Generate (overrides live under the collapsed **Optional extras**).
+The agent:
 
 1. **Selects the publication type from the title's language** (rules and
    requirements → Policy and regulatory analysis; how-to and stages →
@@ -105,13 +107,17 @@ Google Results** in the Studio form. The agent:
 2. **Researches the primary keyword** from phrases in the titles that are
    actually ranking (discipline phrases only; generic words cannot win),
    falling back to the discipline's proven seed keywords.
-3. **Writes field J for you**: what the top Google results look like —
-   page types winning, how many titles use the exact keyword (zero is an
-   opening for an exact keyword-first title), PDF/video features to match,
-   and the top five results with domains.
+3. **Writes the SERP brief for you**: what the top Google results look
+   like — page types winning, how many titles use the exact keyword (zero
+   is an opening for an exact keyword-first title), PDF/video features to
+   match, and the top five results with domains. It appears under Optional
+   extras after generation if you want to review or edit it.
 
-Everything stays editable; check the keyword makes sense before
-generating. CLI equivalent: `node scripts/atrs-content-agent.mjs --analyze "Your title" "Service Discipline"`.
+Audience, geographic focus, search intent, the scrub toggle and the
+evidence preview were also removed from the main form: intent and type
+are detected, geography defaults to Kenya and East Africa, research
+always runs, and cited evidence is listed in the result panel instead.
+CLI equivalent: `node scripts/atrs-content-agent.mjs --analyze "Your title" "Service Discipline"`.
 
 ## Topic suggestions and rewiring relatable articles
 

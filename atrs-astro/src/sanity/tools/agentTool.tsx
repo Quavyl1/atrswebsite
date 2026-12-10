@@ -148,10 +148,6 @@ function factForProject(e: any): { text: string; title: string; url: string } {
 
 // Publication type auto-detection from the article title. Ordered rules:
 // regulatory language first, then how-to, case study, explainers, and so on.
-function computedKeywordFallback(title: string): string {
-  return (title || '').split(' ').slice(0, 4).join(' ').toLowerCase();
-}
-
 function autoPubType(title: string): { type: string; reason: string } {
   const t = (title || '').toLowerCase();
   if (/case study|lessons from|how we delivered|what we learned|delivered:/.test(t)) return { type: 'Case study', reason: 'title signals a delivered-project story' };
@@ -211,19 +207,16 @@ export function AgentToolComponent() {
   const [service, setService] = useState(SERVICE_DISCIPLINES[0]);
   const [targetAudience, setTargetAudience] = useState(TARGET_AUDIENCES[2]); // Property developers & investors
   const [geoFocus, setGeoFocus] = useState(GEOGRAPHIC_FOCUSES[0]); // Kenya & East Africa
-  const [pubType, setPubType] = useState(PUBLICATION_TYPES[0]); // Technical insight
+  const [pubType, setPubType] = useState(''); // '' = auto-detect from title
   const [primaryKeyword, setPrimaryKeyword] = useState('');
   const [authorName, setAuthorName] = useState('ATRS Engineering');
   const [specialContext, setSpecialContext] = useState('');
-  const [searchIntent, setSearchIntent] = useState('Commercial investigation (comparing / commissioning)');
+  const [searchIntent, setSearchIntent] = useState(''); // '' = auto-detect
   const [serpNotes, setSerpNotes] = useState('');
   const [verifiedFacts, setVerifiedFacts] = useState('');
-  const [researchWeb, setResearchWeb] = useState(true);
   const [prospects, setProspects] = useState<any[] | null>(null);
   const [prospectsLoading, setProspectsLoading] = useState(false);
 
-  const [analyzing, setAnalyzing] = useState(false);
-  const [analyzeStatus, setAnalyzeStatus] = useState('');
   const [topicSuggestions, setTopicSuggestions] = useState<any[] | null>(null);
   const [topicsLoading, setTopicsLoading] = useState(false);
   const [relatableUrl, setRelatableUrl] = useState('');
@@ -253,86 +246,6 @@ export function AgentToolComponent() {
     setSerpNotes(`Web research: relatable source "${sugg.sourceTitle}" on ${sugg.domain} (${sugg.sourceUrl}). Angle: ${sugg.angle}`);
   };
 
-  // One-click research auto-fill: publication type from the title, primary
-  // keyword mined from what actually ranks, and the "Top Google Results"
-  // brief written by the research endpoint. Everything stays editable.
-  const handleAnalyze = async () => {
-    if (!topic.trim()) {
-      setErrorMsg('Enter an article topic first, then run the research auto-fill.');
-      return;
-    }
-    setErrorMsg('');
-    const local = autoPubType(topic);
-    let usedType = local.type;
-    setPubType(local.type);
-    setAnalyzing(true);
-    setAnalyzeStatus('Researching keyword, publication type and top Google results...');
-    try {
-      const ctrl = new AbortController();
-      const timer = setTimeout(() => ctrl.abort(), 50000);
-      const res = await fetch(
-        `https://atrseng.co.ke/api/research?mode=analyze&title=${encodeURIComponent(topic)}&service=${encodeURIComponent(service)}`,
-        { signal: ctrl.signal }
-      );
-      clearTimeout(timer);
-      if (!res.ok) throw new Error('endpoint');
-      const data = await res.json();
-      if (data.primaryKeyword) setPrimaryKeyword(data.primaryKeyword);
-      if (data.serpNote) setSerpNotes(data.serpNote);
-      if (data.suggestedPubType && local.type === 'Technical insight') {
-        usedType = data.suggestedPubType;
-        setPubType(data.suggestedPubType);
-      }
-      const serp = data.serp || {};
-      setAnalyzeStatus(
-        `Auto-filled: keyword "${data.primaryKeyword || computedKeywordFallback(topic)}" · publication type "${usedType}" (${local.reason}) · SERP: ${(serp.results || []).length} relevant results, ${serp.exactKeywordTitles || 0} exact-keyword titles. Review and edit freely below.`
-      );
-    } catch (err) {
-      setAnalyzeStatus(`Publication type auto-detected: "${usedType}" (${local.reason}). Web research was unavailable, so keyword and SERP fields were not auto-filled.`);
-    } finally {
-      setAnalyzing(false);
-    }
-  };
-
-  // Backlink prospects come from the website's research endpoint
-  // (server-side scrub; browsers cannot fetch search engines directly).
-  const handleProspects = async () => {
-    setProspectsLoading(true);
-    try {
-      const res = await fetch('https://atrseng.co.ke/api/research?mode=prospects');
-      const data = await res.json();
-      setProspects(Array.isArray(data.prospects) ? data.prospects : []);
-    } catch (err) {
-      setProspects([]);
-    } finally {
-      setProspectsLoading(false);
-    }
-  };
-
-  // Live portfolio evidence for the form preview (refreshes itself from the
-  // website feed; bundled snapshot until the fetch returns).
-  const [evidencePoolState, setEvidencePoolState] = useState<any[]>(PROJECT_EVIDENCE);
-  useEffect(() => {
-    let active = true;
-    fetchSiteEvidence().then((ev) => { if (active && ev && ev.length) setEvidencePoolState(ev); });
-    return () => { active = false; };
-  }, []);
-
-  const [isGenerating, setIsGenerating] = useState(false);
-  const [createdDraft, setCreatedDraft] = useState<any>(null);
-  const [qualityReport, setQualityReport] = useState<any>(null);
-  const [socialSnippets, setSocialSnippets] = useState<any>(null);
-  const [copiedKey, setCopiedKey] = useState<string | null>(null);
-  const [errorMsg, setErrorMsg] = useState('');
-
-  const copyToClipboard = (text: string, keyName: string) => {
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText(text);
-      setCopiedKey(keyName);
-      setTimeout(() => setCopiedKey(null), 2000);
-    }
-  };
-
   const handleGenerate = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!topic.trim()) {
@@ -358,7 +271,34 @@ export function AgentToolComponent() {
         .replace(/(^-|-$)/g, '')
         .substring(0, 80);
 
-      const computedKeyword = primaryKeyword.trim() || topic.split(' ').slice(0, 4).join(' ').toLowerCase();
+      let computedKeyword = primaryKeyword.trim() || topic.split(' ').slice(0, 4).join(' ').toLowerCase();
+
+      // Background research (automatic): publication type from the title,
+      // primary keyword and SERP brief from live web research, unless the
+      // author overrode them under Optional extras.
+      const localType = autoPubType(topic);
+      let effectivePubType = pubType || localType.type;
+      let serpNoteUsed = serpNotes;
+      try {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 45000);
+        const res = await fetch(
+          `https://atrseng.co.ke/api/research?mode=analyze&title=${encodeURIComponent(topic)}&service=${encodeURIComponent(service)}`,
+          { signal: ctrl.signal }
+        );
+        clearTimeout(timer);
+        if (res.ok) {
+          const data = await res.json();
+          if (!primaryKeyword.trim() && data.primaryKeyword) computedKeyword = data.primaryKeyword;
+          if (!serpNotes.trim() && data.serpNote) { serpNoteUsed = data.serpNote; setSerpNotes(data.serpNote); }
+          if (!pubType && localType.type === 'Technical insight' && data.suggestedPubType) effectivePubType = data.suggestedPubType;
+        }
+      } catch (analyzeErr) {
+        // Local title-based detection still applies; research is best effort.
+      }
+      const effectiveIntent = searchIntent || (effectivePubType === 'Explainer' || effectivePubType === 'Case study'
+        ? 'Informational (reader wants to learn)'
+        : 'Commercial investigation (comparing / commissioning)');
       const articleUrl = `https://atrseng.co.ke/insights/${cleanSlug}/`;
 
       // Stage 1 (intent & fit): never duplicate a page that already exists.
@@ -409,7 +349,7 @@ export function AgentToolComponent() {
       // leaves the static reference register in place.
       let webReferences: any[] = [];
       let webProviders: string[] = [];
-      if (researchWeb) {
+      if (true) {
         try {
           const ctrl = new AbortController();
           const timer = setTimeout(() => ctrl.abort(), 60000);
@@ -596,7 +536,7 @@ Nairobi, Kenya - info@atrseng.co.ke`;
       let contentResearch: any = null;
       let extraFaqs: { q: string; a: string }[] = [];
       const rewireUrl = relatableUrl.trim();
-      if (rewireUrl || researchWeb) {
+      if (true) {
         try {
           const ctrl = new AbortController();
           const timer = setTimeout(() => ctrl.abort(), 45000);
@@ -763,7 +703,7 @@ Nairobi, Kenya - info@atrseng.co.ke`;
         { label: 'FAQ block: 4 questions, answers of 2 to 3 sentences', pass: faqSet.length === 4, detail: `${faqSet.length} questions generated` },
         { label: 'Internal links: 4 distinct anchors, keyword anchor to the service page', pass: linkAnchors.length >= 4, detail: linkAnchors.join(' | ') },
         { label: 'Verified proof: facts cited from website project evidence or supplied by author', pass: projectFacts.length > 0 || facts.length > 0, detail: projectFacts.length ? `${projectFacts.length} portfolio fact(s): ${matchedProjects.map((m: any) => m.shortTitle).join('; ')}${facts.length ? ` plus ${facts.length} author-supplied` : ''}` : (facts.length ? `${facts.length} author-supplied fact(s)` : 'No portfolio match and no author facts. Draft carries a [VERIFY] placeholder and must not be published.') },
-        { label: 'SERP check: live top 10 reviewed before drafting', pass: serpNotes.trim().length > 0, detail: serpNotes.trim() ? 'Recorded by the author' : 'Not recorded. Review the top 10 for this keyword before publishing.' },
+        { label: 'SERP check: live top 10 reviewed before drafting', pass: serpNoteUsed.trim().length > 0, detail: serpNoteUsed.trim() ? (serpNotes.trim() ? 'Author-supplied or edited in Optional extras' : 'Auto-researched at generate time') : 'Not recorded. Review the top 10 for this keyword before publishing.' },
         { label: 'Writing rules: no em dashes, no banned filler phrases', pass: bannedFound.length === 0, detail: bannedFound.length ? `Found: ${bannedFound.join(', ')}` : 'Clean scan of the generated body' },
         { label: 'Meta description: under 160 characters, factual', pass: metaDescription.length <= 160, detail: `${metaDescription.length} characters` },
         { label: 'Real named author byline (never invented)', pass: authorName.trim().length > 2, detail: authorName.trim() },
@@ -815,14 +755,14 @@ Nairobi, Kenya - info@atrseng.co.ke`;
         topic: service,
         serviceOffering: service,
         authorName: authorName.trim() || 'ATRS Engineering',
-        excerpt: `Authoritative ${pubType.toLowerCase()} on ${topic.toLowerCase()} for ${targetAudience.toLowerCase()} in ${geoFocus}: statutory standards, technical analysis, and project evidence.`.substring(0, 155),
+        excerpt: `Authoritative ${effectivePubType.toLowerCase()} on ${topic.toLowerCase()} for ${targetAudience.toLowerCase()} in ${geoFocus}: statutory standards, technical analysis, and project evidence.`.substring(0, 155),
         imageDescription,
         targetAudience,
         geographicFocus: geoFocus,
-        pubType,
+        pubType: effectivePubType,
         primaryKeyword: computedKeyword,
         secondaryKeywords: [service, `${computedKeyword} Kenya`, `ATRS ${service}`],
-        searchIntent,
+        searchIntent: effectiveIntent,
         seoTitle,
         metaDescription,
         socialLinkedIn,
@@ -881,7 +821,7 @@ Nairobi, Kenya - info@atrseng.co.ke`;
           <div>
             <h1 style={{ margin: 0, fontSize: '1.5rem', color: '#14202E' }}>ATRS AI Technical Drafting Agent v3.0</h1>
             <p style={{ margin: '4px 0 0', color: '#4B5563', fontSize: '0.9rem' }}>
-              Intent-first drafting method: keyword-first titles, an 80 to 110 word In Short opener, verified facts only (never invented), FAQ and standards blocks, a computed quality gate, and a 90-day publish log.
+              Pick a topic and a service, add the author, generate. Everything else is researched in the background.
             </p>
           </div>
         </div>
@@ -903,52 +843,11 @@ Nairobi, Kenya - info@atrseng.co.ke`;
             required
             style={{ width: '100%', minHeight: '44px', padding: '0 14px', borderRadius: '8px', border: '1.5px solid #CBD5E1', fontSize: '0.95rem', boxSizing: 'border-box' }}
           />
-          {/* Clickable Suggestions */}
-          <div style={{ marginTop: '10px', background: '#F8FAFC', padding: '12px', borderRadius: '8px', border: '1px solid #E2E8F0' }}>
-            <span style={{ fontSize: '0.78rem', fontWeight: 700, textTransform: 'uppercase', color: '#64748B', display: 'block', marginBottom: '8px' }}>
-              Suggested Topics for {service}:
-            </span>
-            <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
-              {(TOPIC_SUGGESTIONS[service] || []).map((sugg, i) => (
-                <button
-                  key={i}
-                  type="button"
-                  onClick={() => setTopic(sugg)}
-                  style={{
-                    padding: '5px 11px',
-                    borderRadius: '999px',
-                    border: '1px solid #CBD5E1',
-                    background: '#FFFFFF',
-                    fontSize: '0.8rem',
-                    fontWeight: 600,
-                    color: '#1E293B',
-                    cursor: 'pointer',
-                    textAlign: 'left',
-                  }}
-                >
-                  + {sugg}
-                </button>
-              ))}
-            </div>
-          </div>
         </div>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-          <button
-            type="button"
-            onClick={handleAnalyze}
-            disabled={analyzing}
-            style={{ alignSelf: 'flex-start', padding: '8px 18px', background: analyzing ? '#94A3B8' : '#14202E', color: '#FFF', border: 'none', borderRadius: '999px', fontWeight: 700, fontSize: '0.85rem', cursor: analyzing ? 'not-allowed' : 'pointer' }}
-          >
-            {analyzing ? 'Researching...' : '🔍 Auto-fill Keyword, Publication Type & Top Google Results'}
-          </button>
-          {analyzeStatus && <p style={{ margin: 0, fontSize: '0.8rem', color: '#475569' }}>{analyzeStatus}</p>}
-          {!analyzeStatus && (
-            <p style={{ margin: 0, fontSize: '0.78rem', color: '#64748B' }}>
-              The agent reads the title, picks the publication type automatically, mines the primary keyword from pages actually ranking, and writes the "What the Top Google Results Look Like" brief (field J) for you.
-            </p>
-          )}
-        </div>
+        <p style={{ margin: 0, fontSize: '0.8rem', color: '#64748B' }}>
+          Everything else runs in the background: publication type, primary keyword, the Google results brief, verified references, project evidence and FAQs are all researched automatically when you generate.
+        </p>
 
         {/* Web-researched topic suggestions, driven by the service below */}
         <div style={{ background: '#FFFBEB', border: '1px dashed #F59E0B', borderRadius: '8px', padding: '12px 16px' }}>
@@ -990,211 +889,93 @@ Nairobi, Kenya - info@atrseng.co.ke`;
           )}
         </div>
 
-        {/* Grid 1: Service & Audience */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '16px' }}>
-          <div>
-            <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 700, marginBottom: '6px' }}>
-              B. Related ATRS Service Discipline <span style={{ color: '#DC2626' }}>*</span>
-            </label>
-            <select
-              value={service}
-              onChange={(e) => setService(e.target.value)}
-              style={{ width: '100%', minHeight: '44px', padding: '0 12px', borderRadius: '8px', border: '1.5px solid #CBD5E1', fontSize: '0.9rem', background: '#FFF', boxSizing: 'border-box' }}
-            >
-              {SERVICE_DISCIPLINES.map((s) => (
-                <option key={s} value={s}>{s}</option>
-              ))}
-            </select>
-          </div>
-
-          <div>
-            <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 700, marginBottom: '6px' }}>
-              C. Target Audience
-            </label>
-            <select
-              value={targetAudience}
-              onChange={(e) => setTargetAudience(e.target.value)}
-              style={{ width: '100%', minHeight: '44px', padding: '0 12px', borderRadius: '8px', border: '1.5px solid #CBD5E1', fontSize: '0.9rem', background: '#FFF', boxSizing: 'border-box' }}
-            >
-              {TARGET_AUDIENCES.map((a) => (
-                <option key={a} value={a}>{a}</option>
-              ))}
-            </select>
-          </div>
-        </div>
-
-        {(() => {
-          const preview = matchProjects(service, topic, primaryKeyword, evidencePoolState, 3);
-          return (
-            <div style={{ background: '#FFFBEB', border: '1px dashed #F59E0B', borderRadius: '8px', padding: '12px 16px' }}>
-              <span style={{ fontSize: '0.78rem', fontWeight: 700, textTransform: 'uppercase', color: '#92400E', display: 'block', marginBottom: '6px' }}>
-                Website project evidence the agent will cite for this draft:
-              </span>
-              {preview.length ? (
-                <ul style={{ margin: 0, paddingLeft: '18px', fontSize: '0.85rem', color: '#78350F', display: 'flex', flexDirection: 'column', gap: '3px' }}>
-                  {preview.map((e: any) => (
-                    <li key={e.slug}><strong>{e.shortTitle}</strong> ({e.keyPersonnel ? 'key personnel experience' : 'direct ATRS delivery'}{e.client ? `, ${e.client}` : ''})</li>
-                  ))}
-                </ul>
-              ) : (
-                <p style={{ margin: 0, fontSize: '0.85rem', color: '#78350F' }}>No close portfolio match yet. Add verified facts in field K, or publish a project page first so future drafts can cite it.</p>
-              )}
-            </div>
-          );
-        })()}
-
-        {/* Grid 2: Geo & Pub Type */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '16px' }}>
-          <div>
-            <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 700, marginBottom: '6px' }}>
-              D. Geographic Focus
-            </label>
-            <select
-              value={geoFocus}
-              onChange={(e) => setGeoFocus(e.target.value)}
-              style={{ width: '100%', minHeight: '44px', padding: '0 12px', borderRadius: '8px', border: '1.5px solid #CBD5E1', fontSize: '0.9rem', background: '#FFF', boxSizing: 'border-box' }}
-            >
-              {GEOGRAPHIC_FOCUSES.map((g) => (
-                <option key={g} value={g}>{g}</option>
-              ))}
-            </select>
-          </div>
-
-          <div>
-            <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 700, marginBottom: '6px' }}>
-              F. Publication Type
-            </label>
-            <select
-              value={pubType}
-              onChange={(e) => setPubType(e.target.value)}
-              style={{ width: '100%', minHeight: '44px', padding: '0 12px', borderRadius: '8px', border: '1.5px solid #CBD5E1', fontSize: '0.9rem', background: '#FFF', boxSizing: 'border-box' }}
-            >
-              {PUBLICATION_TYPES.map((p) => (
-                <option key={p} value={p}>{p}</option>
-              ))}
-            </select>
-          </div>
-        </div>
-
-        {/* Grid 3: Keyword & Author */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '16px' }}>
-          <div>
-            <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 700, marginBottom: '6px' }}>
-              E. Primary Target Keyword (optional)
-            </label>
-            <input
-              type="text"
-              value={primaryKeyword}
-              onChange={(e) => setPrimaryKeyword(e.target.value)}
-              placeholder="e.g. petrol station TIA Kenya"
-              style={{ width: '100%', minHeight: '44px', padding: '0 14px', borderRadius: '8px', border: '1.5px solid #CBD5E1', fontSize: '0.9rem', boxSizing: 'border-box' }}
-            />
-          </div>
-
-          <div>
-            <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 700, marginBottom: '6px' }}>
-              G. Author Byline
-            </label>
-            <input
-              type="text"
-              value={authorName}
-              onChange={(e) => setAuthorName(e.target.value)}
-              placeholder="e.g. ATRS Engineering, Eng. Jane Mwangi"
-              style={{ width: '100%', minHeight: '44px', padding: '0 14px', borderRadius: '8px', border: '1.5px solid #CBD5E1', fontSize: '0.9rem', boxSizing: 'border-box' }}
-            />
-          </div>
-        </div>
-
-        {/* H. Special Context */}
+        {/* Service drives topic research, evidence matching and links */}
         <div>
           <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 700, marginBottom: '6px' }}>
-            H. Special Context, Specific Corridors, or Engineering Instructions (optional)
-          </label>
-          <textarea
-            value={specialContext}
-            onChange={(e) => setSpecialContext(e.target.value)}
-            rows={3}
-            placeholder="e.g. Focus on Kiambu County physical planning approvals, acceleration lane tapers on Class A highways, and cite KeNHA Road Access Guidelines."
-            style={{ width: '100%', padding: '10px 14px', borderRadius: '8px', border: '1.5px solid #CBD5E1', fontSize: '0.9rem', boxSizing: 'border-box', fontFamily: 'inherit' }}
-          />
-        </div>
-
-        {/* I. Search Intent */}
-        <div>
-          <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 700, marginBottom: '6px' }}>
-            I. Search Intent
+            Service Discipline <span style={{ color: '#DC2626' }}>*</span>
           </label>
           <select
-            value={searchIntent}
-            onChange={(e) => setSearchIntent(e.target.value)}
+            value={service}
+            onChange={(e) => setService(e.target.value)}
             style={{ width: '100%', minHeight: '44px', padding: '0 12px', borderRadius: '8px', border: '1.5px solid #CBD5E1', fontSize: '0.9rem', background: '#FFF', boxSizing: 'border-box' }}
           >
-            <option>Informational (reader wants to learn)</option>
-            <option>Commercial investigation (comparing / commissioning)</option>
-            <option>Transactional (ready to brief a consultant)</option>
+            {SERVICE_DISCIPLINES.map((s) => (
+              <option key={s} value={s}>{s}</option>
+            ))}
           </select>
         </div>
 
-        {/* J. SERP check */}
         <div>
           <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 700, marginBottom: '6px' }}>
-            J. What the Top Google Results Look Like (recommended)
-          </label>
-          <textarea
-            value={serpNotes}
-            onChange={(e) => setSerpNotes(e.target.value)}
-            rows={3}
-            placeholder="e.g. Top 10 for this keyword: mostly county PDF guides and two competitor blogs. None shows a costed checklist. Checked 10 Dec 2026."
-            style={{ width: '100%', padding: '10px 14px', borderRadius: '8px', border: '1.5px solid #CBD5E1', fontSize: '0.9rem', boxSizing: 'border-box', fontFamily: 'inherit' }}
-          />
-          <p style={{ margin: '6px 0 0', fontSize: '0.78rem', color: '#64748B' }}>The agent cannot browse Google. Paste what you see so the draft is written against the real results, and note anything the top 3 are missing.</p>
-        </div>
-
-        {/* K. Verified facts */}
-        <div>
-          <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 700, marginBottom: '6px' }}>
-            K. Verified Facts &amp; Proof Points (one per line)
-          </label>
-          <textarea
-            value={verifiedFacts}
-            onChange={(e) => setVerifiedFacts(e.target.value)}
-            rows={3}
-            placeholder={'e.g. ATRS delivered the Eldoret Bypass road safety study for KeNHA in 2024.\nVideo counts on the corridor covered 14 junctions over 7 days.'}
-            style={{ width: '100%', padding: '10px 14px', borderRadius: '8px', border: '1.5px solid #CBD5E1', fontSize: '0.9rem', boxSizing: 'border-box', fontFamily: 'inherit' }}
-          />
-          <p style={{ margin: '6px 0 0', fontSize: '0.78rem', color: '#64748B' }}>Only dated, checkable facts you can stand behind. Anything you leave out is flagged [VERIFY] in the draft, never invented by the agent.</p>
-        </div>
-
-        {/* L. Relatable article to rewire */}
-        <div>
-          <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 700, marginBottom: '6px' }}>
-            L. Relatable Article URL to Rewire (optional)
+            Author Byline <span style={{ color: '#DC2626' }}>*</span>
           </label>
           <input
-            type="url"
-            value={relatableUrl}
-            onChange={(e) => setRelatableUrl(e.target.value)}
-            placeholder="e.g. https://example.com/traffic-impact-assessment-guide (auto-filled when you pick a researched topic)"
+            type="text"
+            value={authorName}
+            onChange={(e) => setAuthorName(e.target.value)}
+            placeholder="e.g. ATRS Engineering, Eng. Jane Mwangi"
             style={{ width: '100%', minHeight: '44px', padding: '0 14px', borderRadius: '8px', border: '1.5px solid #CBD5E1', fontSize: '0.9rem', boxSizing: 'border-box' }}
           />
-          <p style={{ margin: '6px 0 0', fontSize: '0.78rem', color: '#64748B' }}>
-            The agent studies this article's structure, the questions it answers and its claims, then writes a fresh ATRS article covering the same reader needs. Structure and questions only: no text is copied, and numeric claims are flagged [VERIFY], never reused.
-          </p>
         </div>
 
-        <label style={{ display: 'flex', gap: '10px', alignItems: 'flex-start', background: '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: '8px', padding: '12px 16px', cursor: 'pointer' }}>
-          <input
-            type="checkbox"
-            checked={researchWeb}
-            onChange={(e) => setResearchWeb(e.target.checked)}
-            style={{ marginTop: '3px', width: '18px', height: '18px' }}
-          />
-          <span style={{ fontSize: '0.88rem' }}>
-            <strong>Scrub the web for verified references</strong> (recommended, adds ~20 seconds).
-            Finds authoritative sources (KeNHA, KURA, NTSA, World Bank...), checks every link is live,
-            and cites the best in the draft's Sources register. If none pass the quality gates, the standing statutory register is used.
-          </span>
-        </label>
+        {/* Optional extras: everything here has an automatic default */}
+        <details style={{ background: '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: '8px', padding: '14px 18px' }}>
+          <summary style={{ cursor: 'pointer', fontWeight: 700, fontSize: '0.9rem', color: '#14202E' }}>
+            Optional extras (audience, keyword override, SERP notes, verified facts, relatable article)
+          </summary>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', marginTop: '16px' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '16px' }}>
+              <div>
+                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, marginBottom: '6px' }}>Target Audience</label>
+                <select value={targetAudience} onChange={(e) => setTargetAudience(e.target.value)} style={{ width: '100%', minHeight: '44px', padding: '0 12px', borderRadius: '8px', border: '1.5px solid #CBD5E1', fontSize: '0.9rem', background: '#FFF', boxSizing: 'border-box' }}>
+                  {TARGET_AUDIENCES.map((a) => (<option key={a} value={a}>{a}</option>))}
+                </select>
+              </div>
+              <div>
+                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, marginBottom: '6px' }}>Geographic Focus</label>
+                <select value={geoFocus} onChange={(e) => setGeoFocus(e.target.value)} style={{ width: '100%', minHeight: '44px', padding: '0 12px', borderRadius: '8px', border: '1.5px solid #CBD5E1', fontSize: '0.9rem', background: '#FFF', boxSizing: 'border-box' }}>
+                  {GEOGRAPHIC_FOCUSES.map((g) => (<option key={g} value={g}>{g}</option>))}
+                </select>
+              </div>
+              <div>
+                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, marginBottom: '6px' }}>Publication Type</label>
+                <select value={pubType} onChange={(e) => setPubType(e.target.value)} style={{ width: '100%', minHeight: '44px', padding: '0 12px', borderRadius: '8px', border: '1.5px solid #CBD5E1', fontSize: '0.9rem', background: '#FFF', boxSizing: 'border-box' }}>
+                  <option value="">Auto (detect from title)</option>
+                  {PUBLICATION_TYPES.map((pt) => (<option key={pt} value={pt}>{pt}</option>))}
+                </select>
+              </div>
+              <div>
+                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, marginBottom: '6px' }}>Search Intent</label>
+                <select value={searchIntent} onChange={(e) => setSearchIntent(e.target.value)} style={{ width: '100%', minHeight: '44px', padding: '0 12px', borderRadius: '8px', border: '1.5px solid #CBD5E1', fontSize: '0.9rem', background: '#FFF', boxSizing: 'border-box' }}>
+                  <option value="">Auto (detect from title)</option>
+                  <option>Informational (reader wants to learn)</option>
+                  <option>Commercial investigation (comparing / commissioning)</option>
+                  <option>Transactional (ready to brief a consultant)</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, marginBottom: '6px' }}>Primary Keyword Override (auto-researched if blank)</label>
+              <input type="text" value={primaryKeyword} onChange={(e) => setPrimaryKeyword(e.target.value)} placeholder="e.g. petrol station TIA Kenya" style={{ width: '100%', minHeight: '44px', padding: '0 14px', borderRadius: '8px', border: '1.5px solid #CBD5E1', fontSize: '0.9rem', boxSizing: 'border-box' }} />
+            </div>
+            <div>
+              <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, marginBottom: '6px' }}>What the Top Google Results Look Like (auto-filled by research, editable)</label>
+              <textarea value={serpNotes} onChange={(e) => setSerpNotes(e.target.value)} rows={4} placeholder="Filled automatically at generate time. Paste your own SERP observations here only if you want to override the research." style={{ width: '100%', padding: '10px 14px', borderRadius: '8px', border: '1.5px solid #CBD5E1', fontSize: '0.9rem', boxSizing: 'border-box', fontFamily: 'inherit' }} />
+            </div>
+            <div>
+              <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, marginBottom: '6px' }}>Verified Facts &amp; Proof Points (optional, one per line; project evidence is cited automatically)</label>
+              <textarea value={verifiedFacts} onChange={(e) => setVerifiedFacts(e.target.value)} rows={3} placeholder="Only extra dated facts you can stand behind. Anything unverified is flagged, never invented." style={{ width: '100%', padding: '10px 14px', borderRadius: '8px', border: '1.5px solid #CBD5E1', fontSize: '0.9rem', boxSizing: 'border-box', fontFamily: 'inherit' }} />
+            </div>
+            <div>
+              <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, marginBottom: '6px' }}>Relatable Article URL to Rewire (auto-filled by researched topics)</label>
+              <input type="url" value={relatableUrl} onChange={(e) => setRelatableUrl(e.target.value)} placeholder="https://example.com/relatable-article" style={{ width: '100%', minHeight: '44px', padding: '0 14px', borderRadius: '8px', border: '1.5px solid #CBD5E1', fontSize: '0.9rem', boxSizing: 'border-box' }} />
+            </div>
+            <div>
+              <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, marginBottom: '6px' }}>Special Context or Instructions</label>
+              <textarea value={specialContext} onChange={(e) => setSpecialContext(e.target.value)} rows={3} placeholder="e.g. Focus on Kiambu County approvals and Class A highway access." style={{ width: '100%', padding: '10px 14px', borderRadius: '8px', border: '1.5px solid #CBD5E1', fontSize: '0.9rem', boxSizing: 'border-box', fontFamily: 'inherit' }} />
+            </div>
+          </div>
+        </details>
 
         {errorMsg && (
           <div style={{ padding: '12px 16px', background: '#FEE2E2', border: '1px solid #F87171', borderRadius: '8px', color: '#991B1B', fontSize: '0.88rem' }}>
@@ -1221,13 +1002,13 @@ Nairobi, Kenya - info@atrseng.co.ke`;
             marginTop: '6px',
           }}
         >
-          {isGenerating ? '⚡ Verifying Sources, Linking Evidence & Generating Social Snippets...' : '⚡ Generate Technical Draft & Social Share Snippets'}
+          {isGenerating ? '⚡ Researching & Generating...' : '⚡ Generate Draft'}
         </button>
       </form>
 
       {/* Backlink prospects finder (independent of draft generation) */}
-      <div style={{ marginTop: '24px', background: '#FFFFFF', padding: '24px', borderRadius: '12px', border: '1.5px solid #CBD5E1', boxShadow: '0 4px 14px rgba(0,0,0,0.04)' }}>
-        <h3 style={{ margin: '0 0 6px', fontSize: '1.1rem' }}>🔗 Backlink Prospects Finder</h3>
+      <details style={{ marginTop: '24px', background: '#FFFFFF', padding: '24px', borderRadius: '12px', border: '1.5px solid #CBD5E1', boxShadow: '0 4px 14px rgba(0,0,0,0.04)' }}>
+        <summary style={{ cursor: 'pointer', fontWeight: 800, fontSize: '1.05rem', color: '#14202E' }}>🔗 Backlink Prospects Finder</summary>
         <p style={{ margin: '0 0 14px', fontSize: '0.88rem', color: '#4B5563' }}>
           Scrubs the web for pages that mention <strong>ATRS Engineering</strong> without linking to atrseng.co.ke
           (unlinked mentions are the easiest legitimate backlink ask), plus Kenyan directory listings worth submitting to.
@@ -1258,7 +1039,7 @@ Nairobi, Kenya - info@atrseng.co.ke`;
             </p>
           )
         )}
-      </div>
+      </details>
 
       {/* Output & Quality Report Modal */}
       {createdDraft && (
