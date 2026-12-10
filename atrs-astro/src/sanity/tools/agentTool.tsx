@@ -201,6 +201,24 @@ export function AgentToolComponent() {
   const [searchIntent, setSearchIntent] = useState('Commercial investigation (comparing / commissioning)');
   const [serpNotes, setSerpNotes] = useState('');
   const [verifiedFacts, setVerifiedFacts] = useState('');
+  const [researchWeb, setResearchWeb] = useState(true);
+  const [prospects, setProspects] = useState<any[] | null>(null);
+  const [prospectsLoading, setProspectsLoading] = useState(false);
+
+  // Backlink prospects come from the website's research endpoint
+  // (server-side scrub; browsers cannot fetch search engines directly).
+  const handleProspects = async () => {
+    setProspectsLoading(true);
+    try {
+      const res = await fetch('https://atrseng.co.ke/api/research?mode=prospects');
+      const data = await res.json();
+      setProspects(Array.isArray(data.prospects) ? data.prospects : []);
+    } catch (err) {
+      setProspects([]);
+    } finally {
+      setProspectsLoading(false);
+    }
+  };
 
   // Live portfolio evidence for the form preview (refreshes itself from the
   // website feed; bundled snapshot until the fetch returns).
@@ -296,6 +314,31 @@ export function AgentToolComponent() {
           ? 'an active multi-modal BRT urban transport corridor with dedicated busways and pedestrian overpasses in East Africa'
           : 'a senior civil engineering team reviewing technical highway drawings beside a project corridor'
       }. Flat natural daylight, unedited authentic feel.`;
+
+      // Web research: scrub for verified external references via the
+      // website's server-side research endpoint. Best effort: any failure
+      // leaves the static reference register in place.
+      let webReferences: any[] = [];
+      let webProviders: string[] = [];
+      if (researchWeb) {
+        try {
+          const ctrl = new AbortController();
+          const timer = setTimeout(() => ctrl.abort(), 60000);
+          const phrases = [computedKeyword, `${service} Kenya`].join(',');
+          const res = await fetch(
+            `https://atrseng.co.ke/api/research?mode=references&topic=${encodeURIComponent(service)}&phrases=${encodeURIComponent(phrases)}`,
+            { signal: ctrl.signal }
+          );
+          clearTimeout(timer);
+          if (res.ok) {
+            const data = await res.json();
+            webReferences = Array.isArray(data.references) ? data.references : [];
+            webProviders = Array.isArray(data.providers) ? data.providers : [];
+          }
+        } catch (researchErr) {
+          webReferences = [];
+        }
+      }
 
       // 3. Auto-Generate Social Media & Newsletter Snippets with Live URL
       // Distribution rule: no link inside the LinkedIn post body. The link
@@ -550,13 +593,24 @@ Nairobi, Kenya - info@atrseng.co.ke`;
           pBlock([span(f.a)]),
         ]),
 
-        // Source & Reference Register
+        // Source & Reference Register: live web research when it passes the
+        // gates, otherwise the standing statutory register.
         h2Block('Sources and Reference Register'),
-        bulletBlock([span('Kenya National Highways Authority (KeNHA): Road Reserve and Access Guidelines')]),
-        bulletBlock([span('Physical and Land Use Planning Act (PLUPA, Cap 286, Laws of Kenya)')]),
-        bulletBlock([span('National Transport and Safety Authority (NTSA): Road Safety Statistics and Guidelines')]),
-        bulletBlock([span('Highway Capacity Manual (HCM): Transportation Research Board (TRB)')]),
-        bulletBlock([span('World Bank and African Development Bank (AfDB): Sustainable Transport Infrastructure Guidelines')]),
+        ...(webReferences.length
+          ? webReferences.map((r: any) => {
+              const lk = randKey();
+              return bulletBlock(
+                [span(r.title, [lk]), span(` (${r.domain}, accessed ${r.verifiedAt})`)],
+                [{ _key: lk, _type: 'link', href: r.url }]
+              );
+            })
+          : [
+              bulletBlock([span('Kenya National Highways Authority (KeNHA): Road Reserve and Access Guidelines')]),
+              bulletBlock([span('Physical and Land Use Planning Act (PLUPA, Cap 286, Laws of Kenya)')]),
+              bulletBlock([span('National Transport and Safety Authority (NTSA): Road Safety Statistics and Guidelines')]),
+              bulletBlock([span('Highway Capacity Manual (HCM): Transportation Research Board (TRB)')]),
+              bulletBlock([span('World Bank and African Development Bank (AfDB): Sustainable Transport Infrastructure Guidelines')]),
+            ]),
       ];
 
       // 5. Quality Gate: computed from the actual draft, never a fixed score.
@@ -585,6 +639,7 @@ Nairobi, Kenya - info@atrseng.co.ke`;
         { label: 'Writing rules: no em dashes, no banned filler phrases', pass: bannedFound.length === 0, detail: bannedFound.length ? `Found: ${bannedFound.join(', ')}` : 'Clean scan of the generated body' },
         { label: 'Meta description: under 160 characters, factual', pass: metaDescription.length <= 160, detail: `${metaDescription.length} characters` },
         { label: 'Real named author byline (never invented)', pass: authorName.trim().length > 2, detail: authorName.trim() },
+        { label: 'Web references: verified external sources cited from live scrub', pass: webReferences.length >= 2, detail: webReferences.length ? `${webReferences.length} cited via ${webProviders.join(', ') || 'research endpoint'}` : 'None passed the research gates; static register used. Coverage improves with a search API key on the research endpoint.' },
       ];
       const passedCount = checks.filter((c) => c.pass).length;
       const totalScore = Math.round((passedCount / checks.length) * 80);
@@ -641,6 +696,7 @@ Nairobi, Kenya - info@atrseng.co.ke`;
         topic: service,
         imageDescription,
         url: articleUrl,
+        webReferences: webReferences.map((r: any) => ({ title: r.title, url: r.url, domain: r.domain })),
         evidence: matchedProjects.map((m: any) => ({
           title: m.shortTitle,
           url: `https://atrseng.co.ke${m.url}`,
@@ -897,6 +953,20 @@ Nairobi, Kenya - info@atrseng.co.ke`;
           <p style={{ margin: '6px 0 0', fontSize: '0.78rem', color: '#64748B' }}>Only dated, checkable facts you can stand behind. Anything you leave out is flagged [VERIFY] in the draft, never invented by the agent.</p>
         </div>
 
+        <label style={{ display: 'flex', gap: '10px', alignItems: 'flex-start', background: '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: '8px', padding: '12px 16px', cursor: 'pointer' }}>
+          <input
+            type="checkbox"
+            checked={researchWeb}
+            onChange={(e) => setResearchWeb(e.target.checked)}
+            style={{ marginTop: '3px', width: '18px', height: '18px' }}
+          />
+          <span style={{ fontSize: '0.88rem' }}>
+            <strong>Scrub the web for verified references</strong> (recommended, adds ~20 seconds).
+            Finds authoritative sources (KeNHA, KURA, NTSA, World Bank...), checks every link is live,
+            and cites the best in the draft's Sources register. If none pass the quality gates, the standing statutory register is used.
+          </span>
+        </label>
+
         {errorMsg && (
           <div style={{ padding: '12px 16px', background: '#FEE2E2', border: '1px solid #F87171', borderRadius: '8px', color: '#991B1B', fontSize: '0.88rem' }}>
             {errorMsg}
@@ -925,6 +995,41 @@ Nairobi, Kenya - info@atrseng.co.ke`;
           {isGenerating ? '⚡ Verifying Sources, Linking Evidence & Generating Social Snippets...' : '⚡ Generate Technical Draft & Social Share Snippets'}
         </button>
       </form>
+
+      {/* Backlink prospects finder (independent of draft generation) */}
+      <div style={{ marginTop: '24px', background: '#FFFFFF', padding: '24px', borderRadius: '12px', border: '1.5px solid #CBD5E1', boxShadow: '0 4px 14px rgba(0,0,0,0.04)' }}>
+        <h3 style={{ margin: '0 0 6px', fontSize: '1.1rem' }}>🔗 Backlink Prospects Finder</h3>
+        <p style={{ margin: '0 0 14px', fontSize: '0.88rem', color: '#4B5563' }}>
+          Scrubs the web for pages that mention <strong>ATRS Engineering</strong> without linking to atrseng.co.ke
+          (unlinked mentions are the easiest legitimate backlink ask), plus Kenyan directory listings worth submitting to.
+          The agent finds targets; a human sends the outreach emails.
+        </p>
+        <button
+          type="button"
+          onClick={handleProspects}
+          disabled={prospectsLoading}
+          style={{ minHeight: '44px', padding: '0 22px', background: prospectsLoading ? '#94A3B8' : '#14202E', color: '#FFF', border: 'none', borderRadius: '999px', fontWeight: 700, fontSize: '0.92rem', cursor: prospectsLoading ? 'not-allowed' : 'pointer' }}
+        >
+          {prospectsLoading ? 'Scrubbing the web...' : 'Find Backlink Prospects'}
+        </button>
+        {prospects !== null && (
+          prospects.length ? (
+            <ul style={{ margin: '16px 0 0', paddingLeft: '20px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+              {prospects.map((pr: any, i: number) => (
+                <li key={i} style={{ fontSize: '0.88rem' }}>
+                  <strong>{pr.type}:</strong>{' '}
+                  <a href={pr.url} target="_blank" rel="noreferrer" style={{ color: '#047857', fontWeight: 600 }}>{pr.title}</a>
+                  <span style={{ color: '#475569' }}> ({pr.domain}) — {pr.action}</span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p style={{ margin: '16px 0 0', fontSize: '0.88rem', color: '#92400E', background: '#FFFBEB', border: '1px dashed #F59E0B', borderRadius: '6px', padding: '10px 14px' }}>
+              No prospects found this run. Search coverage from the server can be region-limited; a Brave or Bing search API key on the website's research endpoint improves this considerably.
+            </p>
+          )
+        )}
+      </div>
 
       {/* Output & Quality Report Modal */}
       {createdDraft && (
@@ -976,6 +1081,20 @@ Nairobi, Kenya - info@atrseng.co.ke`;
               </p>
             </div>
           </div>
+
+          {createdDraft.webReferences && createdDraft.webReferences.length > 0 && (
+            <div style={{ background: '#FFFFFF', padding: '18px', borderRadius: '8px', border: '1px solid #A7F3D0', marginBottom: '18px' }}>
+              <h4 style={{ margin: '0 0 10px', fontSize: '1rem', color: '#065F46' }}>Web References Cited (scrubbed &amp; verified live)</h4>
+              <ul style={{ margin: 0, paddingLeft: '20px', display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                {createdDraft.webReferences.map((r: any, i: number) => (
+                  <li key={i} style={{ fontSize: '0.88rem' }}>
+                    <a href={r.url} target="_blank" rel="noreferrer" style={{ fontWeight: 700, color: '#047857' }}>{r.title}</a>
+                    <span style={{ color: '#475569' }}> — {r.domain}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
 
           {createdDraft.evidence && createdDraft.evidence.length > 0 && (
             <div style={{ background: '#FFFFFF', padding: '18px', borderRadius: '8px', border: '1px solid #A7F3D0', marginBottom: '18px' }}>
