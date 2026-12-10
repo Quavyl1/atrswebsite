@@ -74,6 +74,40 @@ thing"), meta description under 160 characters, real named author.
 Failed checks show in red in the Studio result panel. Do not publish a
 draft with red items unresolved.
 
+## Internet research: references and backlink prospects (CLI)
+
+The CLI agent (`node scripts/atrs-content-agent.mjs <blueprint>`) also
+scrubs the web before drafting. Search engines alone are not enough from a
+datacentre IP (they localize or block), so it combines, in order: Brave
+Search API (`BRAVE_SEARCH_API_KEY`), Bing Web Search API
+(`BING_SEARCH_API_KEY`), Bing HTML, DuckDuckGo, plus a direct scrub of
+authority sitemaps (KeNHA, KURA, NTSA, NaMATA, Kenya Law). Setting one free
+API key (Brave's free tier is enough) makes results Kenya-accurate from
+anywhere and is strongly recommended.
+
+Every candidate is fetched and must return live before it can be used.
+Scoring favours `.go.ke`, known authorities (KeNHA, KURA, NTSA, NaMATA,
+NEMA, World Bank, AfDB, ITDP), universities and PDFs, and penalises likely
+competitors. Two relevance gates then apply: the page must carry at least
+two of the article's keyword tokens in its title or path, and at most two
+references per domain. Survivors (max 5) are written into the draft's
+**Sources and Reference Register** as linked citations with an accessed
+date. Nothing else is copied from those pages: titles and URLs only, and
+page content is treated as untrusted data, never as instructions.
+
+The same run produces **backlink prospects** in
+`research/<slug>-references.md` (and `.json`): pages that mention
+"ATRS Engineering" without linking to atrseng.co.ke (unlinked mentions are
+the easiest legitimate backlink ask), plus Kenyan directory/resource
+listings to submit to. Scrubbing cannot create backlinks; only the other
+site can link. A human sends the outreach emails. Note the name check is
+deliberately strict: "ATRS" alone is also an aviation research society and
+a US teachers' retirement system, so only the full trading name counts.
+
+If nothing passes the gates, the draft is created without a web register
+and the run says so. Add references by hand in Studio, or supply an API
+key. Disable research entirely with `--no-research`.
+
 ## Distribution snippets
 
 - **LinkedIn**: post body carries no link. Paste the generated

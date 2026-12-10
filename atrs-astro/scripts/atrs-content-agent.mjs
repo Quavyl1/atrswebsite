@@ -362,12 +362,84 @@ async function runAgent(blueprintKey = 'petrol-station-tia') {
     console.log(`Website project evidence unavailable: ${evErr.message}`);
   }
 
+  // Internet research (references + backlink prospects). Scrubbing finds
+  // authoritative outbound references to cite and unlinked-mention backlink
+  // prospects for human outreach; it cannot create backlinks by itself.
+  // Disable with --no-research. Optional keys BRAVE_SEARCH_API_KEY /
+  // BING_SEARCH_API_KEY upgrade search quality and region accuracy.
+  let referenceBlocks = [];
+  if (!process.argv.includes('--no-research')) {
+    try {
+      console.log(`------------------------------------------------------`);
+      console.log(`Scrubbing the web for authoritative references & backlink prospects...`);
+      const { findReferences, findBacklinkProspects } = await import('./lib/web-research.mjs');
+      const research = await findReferences({
+        phrases: [bp.keywords.primaryShortTail[0], ...(bp.keywords.longTail || []).slice(0, 2)],
+        topic: bp.topic,
+      });
+      if (research.references.length) {
+        referenceBlocks = [
+          h2('Sources and Reference Register'),
+          ...research.references.map((r) => {
+            const lk = key();
+            return bullet(
+              [span(r.title, [lk]), span(` (${r.domain}, accessed ${r.verifiedAt})`)],
+              [{ _key: lk, _type: 'link', href: r.url }]
+            );
+          }),
+        ];
+        console.log(`References chosen (${research.references.length}):`);
+        research.references.forEach((r) => console.log(`   [${r.score}] ${r.title} -> ${r.url}`));
+      } else {
+        console.log(`No web references passed the authority/relevance gates; draft is created without a web register (add references in Studio, or supply a search API key).`);
+      }
+      const prospects = await findBacklinkProspects();
+      if (prospects.length) {
+        console.log(`Backlink prospects (${prospects.length}) — for human outreach, see research report:`);
+        prospects.forEach((pr) => console.log(`   [${pr.type}] ${pr.url}`));
+      } else {
+        console.log(`Backlink prospects: none found this run.`);
+      }
+      fs.mkdirSync('research', { recursive: true });
+      const stamp = new Date().toISOString().slice(0, 10);
+      const report = {
+        slug: bp.slug, generatedAt: new Date().toISOString(), topic: bp.topic,
+        queries: research.queries, providers: research.providersUsed,
+        references: research.references,
+        candidatesConsidered: research.candidates.map((c) => ({ title: c.title, url: c.url, domain: c.domain, score: c.score, verified: c.verified, status: c.status })),
+        backlinkProspects: prospects,
+      };
+      fs.writeFileSync(`research/${bp.slug}-references.json`, JSON.stringify(report, null, 2));
+      const md = [
+        `# Reference & Backlink Research: ${bp.title}`,
+        ``,
+        `Generated: ${stamp} | Topic: ${bp.topic} | Providers: ${research.providersUsed.join(', ') || 'none'}`,
+        `Queries: ${research.queries.map((q) => `"${q}"`).join(' · ')}`,
+        ``,
+        `## References fed into the draft`,
+        ...(research.references.length ? research.references.map((r) => `- [${r.title}](${r.url}) — ${r.domain}, verified live ${r.verifiedAt}`) : ['- None passed the gates; the draft uses its static register.']),
+        ``,
+        `## Backlink prospects (human outreach required)`,
+        ...(prospects.length ? prospects.map((pr) => `- **${pr.type}**: [${pr.title}](${pr.url})\n  Action: ${pr.action}`) : ['- None found this run. Add BRAVE_SEARCH_API_KEY or BING_SEARCH_API_KEY for region-accurate search.']),
+        ``,
+        `## Candidates considered`,
+        ...report.candidatesConsidered.map((c) => `- ${c.domain} — score ${c.score}, verified: ${c.verified} (${c.status}) ${c.url}`),
+        ``,
+      ].join('\n');
+      fs.writeFileSync(`research/${bp.slug}-references.md`, md);
+      console.log(`Research report written: research/${bp.slug}-references.md`);
+    } catch (researchErr) {
+      console.log(`Research skipped (draft continues without it): ${researchErr.message}`);
+    }
+  }
+
   const bodyBlocks = [
     h2('In Short'),
     p([span(inShortP1)]),
     p([span(inShortP2)]),
     ...bp.buildBody(),
     ...(evidenceFacts.length ? [h2('Verified Facts and Field Evidence'), ...evidenceFacts] : []),
+    ...referenceBlocks,
     h2('Frequently Asked Questions'),
     ...faqSet.flatMap((f) => [h3(f.q), p([span(f.a)])]),
   ];
