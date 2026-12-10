@@ -343,6 +343,176 @@ export async function findReferences({ phrases = [], topic = '', maxReferences =
   return { queries, providersUsed: [...providersUsed], references, candidates: verified };
 }
 
+// ---------- Job 3: topic ideation & content research ----------
+// Same logic as the website research endpoint (functions/api/research.js).
+// Topics come from what actually ranks for a discipline; relatable-article
+// research extracts structure only (headings, questions, claims to verify)
+// so a draft can be rewired fresh. No prose is ever copied.
+
+const SERVICE_SEEDS = {
+  'Traffic Impact Assessment': ['traffic impact assessment Kenya requirements', 'when is a TIA required in Kenya', 'traffic impact assessment process Kenya'],
+  'Road Safety Engineering': ['road safety audit stages', 'blackspot study Kenya roads', 'road safety audit requirements Kenya'],
+  'Transport and Mobility Planning': ['BRT planning African cities', 'sustainable urban mobility plan guide', 'public transport planning Kenya'],
+  'Transport Planning and Engineering': ['transport planning Kenya corridors', 'highway planning study Kenya', 'transport master plan guide'],
+  'Traffic Engineering and Operations': ['traffic surveys turning movement counts', 'junction capacity analysis SIDRA', 'traffic data collection methods'],
+  'Sustainable and Low-Emission Transport': ['electric bus transition Africa', 'low emission transport Kenya', 'transport greenhouse gas emissions inventory'],
+  'Awareness and Behaviour Change': ['road safety awareness campaign effectiveness', 'school road safety programme', 'behaviour change road safety'],
+  'Data, Analytics and Advisory': ['traffic data analytics transport planning', 'axle load survey ESAL analysis', 'transport cost benefit analysis HDM-4'],
+};
+
+function cleanSuggestionTitle(title = '') {
+  let t = stripTags(title).replace(/\s+/g, ' ').trim();
+  const parts = t.split(/\s+[|\-–—]\s+/);
+  if (parts.length > 1 && parts[0].length >= 25) t = parts[0];
+  return t.slice(0, 120);
+}
+
+export async function findTopicSuggestions({ service = '' } = {}) {
+  const seeds = [...new Set([`${service} Kenya`, ...(SERVICE_SEEDS[service] || [`${service} guide`, `${service} how to`])])];
+  const pool = [];
+  for (const q of seeds) {
+    const { results } = await searchWeb(q, 8);
+    for (const r of results) pool.push({ ...r, foundBy: q });
+    await sleep(250);
+  }
+  const GENERIC_T = new Set(['transport', 'road', 'roads', 'study', 'report', 'kenya', 'county', 'project', 'services', 'service', 'traffic', 'guide', 'guides']);
+  const svcTokens = [...new Set(`${service} ${seeds.join(' ')}`.toLowerCase().split(/[^a-z0-9]+/).filter((t) => t.length >= 4 && !GENERIC_T.has(t)))];
+  const seenNorm = new Set();
+  const suggestions = [];
+  for (const r of pool) {
+    const host = hostOf(r.url);
+    if (!host || host === OWN_HOST || EXCLUDED_HOSTS.some((h) => host === h || host.endsWith(`.${h}`))) continue;
+    const title = cleanSuggestionTitle(r.title);
+    if (title.length < 25 || title.length > 115) continue;
+    if (/^(home|welcome|index)\b/i.test(title)) continue;
+    const titleTokens = title.toLowerCase().split(/[^a-z0-9]+/);
+    if (svcTokens.filter((t) => titleTokens.includes(t)).length < 2) continue;
+    const norm = title.toLowerCase().replace(/[^a-z0-9 ]/g, '').split(/\s+/).slice(0, 4).join(' ');
+    if (seenNorm.has(norm)) continue;
+    seenNorm.add(norm);
+    let score = Math.max(0, scoreCandidate(r.url, r.title));
+    if (/\?|^(how|when|what|why|which)\b/i.test(title)) score += 1;
+    suggestions.push({
+      topic: title,
+      keyword: title.toLowerCase().replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, ' ').trim().split(' ').slice(0, 6).join(' '),
+      intent: /cost|price|requirements|process|approval|consultant|company|firm/i.test(title)
+        ? 'Commercial investigation (comparing / commissioning)'
+        : 'Informational (reader wants to learn)',
+      score,
+      sourceTitle: title,
+      sourceUrl: r.url,
+      domain: host,
+      angle: score >= 4
+        ? 'State the official rules, then add the worked steps, worked example and ATRS project evidence the official page lacks.'
+        : 'Rewire it: keep the questions readers are searching for, but answer them with Kenyan authority steps, your own structure and ATRS project evidence. Fresh writing, no copied text.',
+    });
+  }
+  try {
+    const scrubbed = await scrubAuthoritySites(svcTokens);
+    for (const c of scrubbed.slice(0, 10)) {
+      let segment = '';
+      try { segment = new URL(c.url).pathname.split('/').filter(Boolean).pop() || ''; } catch { /* ignore */ }
+      const words = segment.replace(/\.[a-z]+$/i, '').split(/[^a-z0-9]+/i).filter((w) => w.length > 2 && !/^\d+$/.test(w));
+      if (words.length < 3 || words.length > 10) continue;
+      const topic = words.map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+      const norm = topic.toLowerCase().split(/\s+/).slice(0, 4).join(' ');
+      if (seenNorm.has(norm)) continue;
+      seenNorm.add(norm);
+      suggestions.push({
+        topic,
+        keyword: words.join(' ').toLowerCase(),
+        intent: 'Informational (reader wants to learn)',
+        score: 5,
+        sourceTitle: topic,
+        sourceUrl: c.url,
+        domain: hostOf(c.url),
+        angle: 'Official-source topic: explain it in plain language, add the worked steps and ATRS project evidence.',
+      });
+    }
+  } catch { /* search suggestions still stand */ }
+  return suggestions.sort((a, b) => b.score - a.score).slice(0, 8);
+}
+
+export function extractOutline(html = '', sourceUrl = '') {
+  const titleM = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+  const headings = [];
+  const hRe = /<h([1-3])[^>]*>([\s\S]*?)<\/h\1>/gi;
+  let m;
+  while ((m = hRe.exec(html)) && headings.length < 24) {
+    const text = stripTags(m[2]).slice(0, 130);
+    if (text.length >= 4 && !headings.some((h) => h.text === text)) headings.push({ level: Number(m[1]), text });
+  }
+  const questions = [];
+  for (const h of headings) {
+    if (/\?\s*$/.test(h.text) || /^(how|what|when|why|who|which|can|do|does|is|are)\b/i.test(h.text)) {
+      if (!questions.includes(h.text)) questions.push(h.text);
+    }
+  }
+  const ldRe = /<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi;
+  while ((m = ldRe.exec(html))) {
+    try {
+      const data = JSON.parse(m[1]);
+      const items = Array.isArray(data) ? data : [data];
+      for (const item of items) {
+        if (item && item['@type'] === 'FAQPage' && Array.isArray(item.mainEntity)) {
+          for (const q of item.mainEntity) {
+            if (q && q.name && !questions.includes(q.name)) questions.push(String(q.name).slice(0, 160));
+          }
+        }
+      }
+    } catch { /* malformed JSON-LD is common; ignore */ }
+  }
+  const points = [];
+  const pRe = /<p[^>]*>([\s\S]*?)<\/p>/gi;
+  while ((m = pRe.exec(html)) && points.length < 10) {
+    const text = stripTags(m[1]);
+    if (text.length < 60) continue;
+    const sentence = text.split(/(?<=\.)\s+/)[0].slice(0, 180);
+    if (sentence.length >= 50 && !points.includes(sentence)) points.push(sentence);
+  }
+  const claims = [];
+  const plain = stripTags(html.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<style[\s\S]*?<\/style>/gi, ' '));
+  const claimRe = /[^.!?]*\b(KES|KSh|USD|\$)\s?[\d,]+[^.!?]*[.!?]|[^.!?]*\b\d+(\.\d+)?\s?(%|km|vehicles|days|weeks|months|junctions|trips)[^.!?]*[.!?]/gi;
+  while ((m = claimRe.exec(plain)) && claims.length < 8) {
+    const c = m[0].replace(/\s+/g, ' ').trim().slice(0, 180);
+    if (c.length >= 30 && /[{};]/.test(c)) continue;
+    if (!claims.includes(c)) claims.push(c);
+  }
+  return {
+    sourceUrl,
+    domain: hostOf(sourceUrl),
+    title: stripTags(titleM ? titleM[1] : '').slice(0, 140),
+    headings,
+    questions: questions.slice(0, 10),
+    points,
+    claimsToVerify: claims,
+    wordCount: plain.split(/\s+/).filter(Boolean).length,
+  };
+}
+
+export async function researchContent({ url = '', query = '' } = {}) {
+  if (url) {
+    const host = hostOf(url);
+    if (!host || host === OWN_HOST) throw new Error('Provide an external article URL (not atrseng.co.ke).');
+    const res = await fetchText(url, 12000);
+    if (!res.ok || !res.text) throw new Error(`Could not fetch that article (HTTP ${res.status}).`);
+    return { mode: 'content', articles: [extractOutline(res.text, res.finalUrl || url)] };
+  }
+  const { results } = await searchWeb(query, 6);
+  const articles = [];
+  for (const r of results) {
+    const host = hostOf(r.url);
+    if (!host || host === OWN_HOST || EXCLUDED_HOSTS.some((h) => host === h || host.endsWith(`.${h}`))) continue;
+    try {
+      const res = await fetchText(r.url, 10000);
+      if (res.ok && res.text) articles.push(extractOutline(res.text, res.finalUrl || r.url));
+    } catch { /* skip unreachable */ }
+    if (articles.length >= 2) break;
+    await sleep(200);
+  }
+  return { mode: 'content', articles };
+}
+
 // ---------- Job 2: backlink prospects ----------
 
 export async function findBacklinkProspects() {

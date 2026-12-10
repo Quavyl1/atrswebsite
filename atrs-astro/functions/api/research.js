@@ -495,7 +495,8 @@ function extractOutline(html = '', sourceUrl = '') {
   const claimRe = /[^.!?]*\b(KES|KSh|USD|\$)\s?[\d,]+[^.!?]*[.!?]|[^.!?]*\b\d+(\.\d+)?\s?(%|km|vehicles|days|weeks|months|junctions|trips)[^.!?]*[.!?]/gi;
   while ((m = claimRe.exec(plain)) && claims.length < 8) {
     const c = m[0].replace(/\s+/g, ' ').trim().slice(0, 180);
-    if (c.length >= 30 && !claims.includes(c)) claims.push(c);
+    if (c.length >= 30 && /[{};]/.test(c)) continue; // CSS/JS residue, not prose
+    if (!claims.includes(c)) claims.push(c);
   }
   const wordCount = plain.split(/\s+/).filter(Boolean).length;
   return {

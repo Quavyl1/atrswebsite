@@ -92,6 +92,31 @@ brave.com/search/api) under Cloudflare Pages → the atrseng project →
 Settings → Environment variables (Production), then redeploy the Pages
 project. The endpoint picks the key up automatically.
 
+## Topic suggestions and rewiring relatable articles
+
+The agent no longer waits for a human to invent the topic. In the Studio
+form, **Suggest Topics From Web Research** researches what is ranking for
+the service discipline you selected (search results plus topics mined from
+authority page slugs) and offers clickable topics. Each carries a target
+keyword, a search intent, the source it came from and a rewrite angle.
+Clicking one fills the topic, keyword, intent and SERP-note fields, and
+sets the **Relatable Article URL (field L)**.
+
+With a relatable URL set, generation also studies that article's
+structure: its headings, the questions it answers, and its numeric claims.
+The draft is then **rewired**, not copied: it keeps the reader questions
+and section themes, answers them in ATRS's own words (their cost and
+timeline questions, if ours did not already cover them, are answered with
+honest scope-based stock answers), and cites ATRS project evidence. Their
+numeric claims are never reused; the result panel lists them under
+"Claims flagged to verify". The quality gate scores **content coverage**:
+how many of their section themes our own structure covers. Anything under
+40% needs a human to strengthen the draft before publishing.
+
+CLI equivalents: `node scripts/atrs-content-agent.mjs --topics "Road Safety Engineering"`
+prints researched suggestions; `--rewire <url>` prints an article outline
+(structure, questions, claims to verify) before you rewrite it.
+
 ## Internet research: references and backlink prospects (CLI)
 
 The CLI agent (`node scripts/atrs-content-agent.mjs <blueprint>`) also

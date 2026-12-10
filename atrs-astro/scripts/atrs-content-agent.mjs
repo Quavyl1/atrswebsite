@@ -500,4 +500,33 @@ async function runAgent(blueprintKey = 'petrol-station-tia') {
 
 // Check CLI arguments
 const chosen = process.argv[2] || 'petrol-station-tia';
-runAgent(chosen);
+
+if (chosen === '--topics') {
+  // Topic ideation from web research for a service discipline.
+  const { findTopicSuggestions } = await import('./lib/web-research.mjs');
+  const service = process.argv[3] || 'Traffic Impact Assessment';
+  console.log(`\nResearching blog topics for: ${service} ...\n`);
+  const suggestions = await findTopicSuggestions({ service });
+  suggestions.forEach((sugg, i) => {
+    console.log(`${i + 1}. ${sugg.topic}`);
+    console.log(`   keyword: ${sugg.keyword} | intent: ${sugg.intent} | source: ${sugg.domain}`);
+    console.log(`   angle: ${sugg.angle}`);
+    console.log(`   ${sugg.sourceUrl}\n`);
+  });
+  if (!suggestions.length) console.log('No confident suggestions this run (region-limited search; a BRAVE_SEARCH_API_KEY helps).');
+} else if (chosen === '--rewire') {
+  // Outline a relatable article (structure only) before rewriting it fresh.
+  const { researchContent } = await import('./lib/web-research.mjs');
+  const out = await researchContent({ url: process.argv[3] || '' });
+  for (const a of out.articles) {
+    console.log(`\n${a.title} (${a.domain}, ~${a.wordCount} words)\n${a.sourceUrl}\n`);
+    console.log('Structure:');
+    a.headings.forEach((h) => console.log(`  ${'  '.repeat(h.level - 1)}H${h.level} ${h.text}`));
+    console.log('\nQuestions they answer:');
+    a.questions.forEach((q) => console.log(`  - ${q}`));
+    console.log('\nClaims to verify (never copy):');
+    a.claimsToVerify.forEach((c) => console.log(`  - ${c}`));
+  }
+} else {
+  runAgent(chosen);
+}

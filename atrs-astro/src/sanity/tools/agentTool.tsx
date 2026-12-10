@@ -205,6 +205,34 @@ export function AgentToolComponent() {
   const [prospects, setProspects] = useState<any[] | null>(null);
   const [prospectsLoading, setProspectsLoading] = useState(false);
 
+  const [topicSuggestions, setTopicSuggestions] = useState<any[] | null>(null);
+  const [topicsLoading, setTopicsLoading] = useState(false);
+  const [relatableUrl, setRelatableUrl] = useState('');
+
+  // Topic ideation: research what ranks for the selected service and offer
+  // topics from it. Clicking one fills the form (topic, keyword, intent,
+  // SERP note, relatable source) so the draft can be rewired from it.
+  const handleSuggestTopics = async () => {
+    setTopicsLoading(true);
+    try {
+      const res = await fetch(`https://atrseng.co.ke/api/research?mode=topics&service=${encodeURIComponent(service)}`);
+      const data = await res.json();
+      setTopicSuggestions(Array.isArray(data.suggestions) ? data.suggestions : []);
+    } catch (err) {
+      setTopicSuggestions([]);
+    } finally {
+      setTopicsLoading(false);
+    }
+  };
+
+  const applySuggestion = (sugg: any) => {
+    setTopic(sugg.topic);
+    setPrimaryKeyword(sugg.keyword || '');
+    if (sugg.intent) setSearchIntent(sugg.intent);
+    setRelatableUrl(sugg.sourceUrl || '');
+    setSerpNotes(`Web research: relatable source "${sugg.sourceTitle}" on ${sugg.domain} (${sugg.sourceUrl}). Angle: ${sugg.angle}`);
+  };
+
   // Backlink prospects come from the website's research endpoint
   // (server-side scrub; browsers cannot fetch search engines directly).
   const handleProspects = async () => {
@@ -500,6 +528,45 @@ Nairobi, Kenya - info@atrseng.co.ke`;
       // explicit [VERIFY] placeholder and the quality gate fails that item.
       const facts = verifiedFacts.split('\n').map((f: string) => f.trim()).filter(Boolean);
 
+      // Content research (rewire): study a relatable article's structure —
+      // its headings, the questions it answers, and claims to verify — then
+      // write a fresh ATRS article covering the same reader needs. Their
+      // prose is never copied; numeric claims are only ever flagged.
+      let contentResearch: any = null;
+      let extraFaqs: { q: string; a: string }[] = [];
+      const rewireUrl = relatableUrl.trim();
+      if (rewireUrl || researchWeb) {
+        try {
+          const ctrl = new AbortController();
+          const timer = setTimeout(() => ctrl.abort(), 45000);
+          const endpoint = rewireUrl
+            ? `https://atrseng.co.ke/api/research?mode=content&url=${encodeURIComponent(rewireUrl)}`
+            : `https://atrseng.co.ke/api/research?mode=content&q=${encodeURIComponent(computedKeyword)}`;
+          const res = await fetch(endpoint, { signal: ctrl.signal });
+          clearTimeout(timer);
+          if (res.ok) {
+            const data = await res.json();
+            if (data.articles && data.articles.length) contentResearch = data.articles[0];
+          }
+        } catch (contentErr) {
+          contentResearch = null;
+        }
+      }
+      if (contentResearch && Array.isArray(contentResearch.questions)) {
+        const norm = (t: string) => t.toLowerCase().replace(/[^a-z0-9 ]/g, '');
+        const covered = new Set(faqSet.map((f) => norm(f.q)));
+        for (const q of contentResearch.questions) {
+          if (extraFaqs.length >= 2) break;
+          const nq = norm(q);
+          if ([...covered].some((c) => c.includes(nq.slice(0, 18)) || nq.includes(c.slice(0, 18)))) continue;
+          if (/cost|how much|price|fee/i.test(q)) {
+            extraFaqs.push({ q, a: 'The honest answer is that cost follows scope: survey days, junction count, study area and authority review cycles. Anyone quoting a firm figure before seeing your site is guessing. Send us the site plan or terms of reference and we return an itemised, scoped proposal so you can compare like with like.' });
+          } else if (/how long|timeline|duration|when should/i.test(q)) {
+            extraFaqs.push({ q, a: 'Programme depends on data collection windows (counts need representative weekdays), the analysis itself, and authority review cycles. Starting before layouts are fixed is what protects the programme; most delay comes from late commissioning, not analysis time. We confirm a dated programme in the scoped proposal before work starts.' });
+          }
+        }
+      }
+
       const bodyBlocks = [
         // In Short opener (AI quotable, stands alone)
         h2Block('In Short'),
@@ -588,7 +655,7 @@ Nairobi, Kenya - info@atrseng.co.ke`;
 
         // FAQ block: 4 short answers for readers and AI assistants
         h2Block('Frequently Asked Questions'),
-        ...faqSet.flatMap((f) => [
+        ...[...faqSet, ...extraFaqs].flatMap((f) => [
           { _key: randKey(), _type: 'block', style: 'h3', children: [span(f.q)], markDefs: [] },
           pBlock([span(f.a)]),
         ]),
@@ -640,6 +707,23 @@ Nairobi, Kenya - info@atrseng.co.ke`;
         { label: 'Meta description: under 160 characters, factual', pass: metaDescription.length <= 160, detail: `${metaDescription.length} characters` },
         { label: 'Real named author byline (never invented)', pass: authorName.trim().length > 2, detail: authorName.trim() },
         { label: 'Web references: verified external sources cited from live scrub', pass: webReferences.length >= 2, detail: webReferences.length ? `${webReferences.length} cited via ${webProviders.join(', ') || 'research endpoint'}` : 'None passed the research gates; static register used. Coverage improves with a search API key on the research endpoint.' },
+        (() => {
+          if (!contentResearch) return { label: 'Content coverage vs relatable article (rewire, not copy)', pass: true, detail: 'No relatable article researched this run.' };
+          const stop = new Set(['and', 'the', 'for', 'with', 'how', 'what', 'when', 'your', 'from', 'that', 'this']);
+          const headings = (contentResearch.headings || []).filter((h: any) => h.level >= 2);
+          const coveredCount = headings.filter((h: any) => {
+            const words = h.text.toLowerCase().split(/[^a-z0-9]+/).filter((w: string) => w.length > 3 && !stop.has(w));
+            if (!words.length) return true;
+            const hits = words.filter((w: string) => bodyText.toLowerCase().includes(w)).length;
+            return hits >= Math.ceil(words.length / 2);
+          }).length;
+          const ratio = headings.length ? coveredCount / headings.length : 1;
+          return {
+            label: 'Content coverage vs relatable article (rewire, not copy)',
+            pass: ratio >= 0.4,
+            detail: `${coveredCount}/${headings.length} of their section themes covered in our own structure; ${extraFaqs.length} of their reader questions answered with ATRS answers; ${(contentResearch.claimsToVerify || []).length} numeric claims flagged to verify (none copied). Source: ${contentResearch.domain}`,
+          };
+        })(),
       ];
       const passedCount = checks.filter((c) => c.pass).length;
       const totalScore = Math.round((passedCount / checks.length) * 80);
@@ -697,6 +781,16 @@ Nairobi, Kenya - info@atrseng.co.ke`;
         imageDescription,
         url: articleUrl,
         webReferences: webReferences.map((r: any) => ({ title: r.title, url: r.url, domain: r.domain })),
+        relatable: contentResearch
+          ? {
+              title: contentResearch.title,
+              url: contentResearch.sourceUrl,
+              domain: contentResearch.domain,
+              headings: (contentResearch.headings || []).map((h: any) => h.text),
+              questions: contentResearch.questions || [],
+              claimsToVerify: contentResearch.claimsToVerify || [],
+            }
+          : null,
         evidence: matchedProjects.map((m: any) => ({
           title: m.shortTitle,
           url: `https://atrseng.co.ke${m.url}`,
@@ -776,6 +870,46 @@ Nairobi, Kenya - info@atrseng.co.ke`;
               ))}
             </div>
           </div>
+        </div>
+
+        {/* Web-researched topic suggestions, driven by the service below */}
+        <div style={{ background: '#FFFBEB', border: '1px dashed #F59E0B', borderRadius: '8px', padding: '12px 16px' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px', flexWrap: 'wrap', marginBottom: topicSuggestions ? '10px' : 0 }}>
+            <span style={{ fontSize: '0.85rem', fontWeight: 700, color: '#92400E' }}>
+              🌐 Or let research propose the topic for the selected service:
+            </span>
+            <button
+              type="button"
+              onClick={handleSuggestTopics}
+              disabled={topicsLoading}
+              style={{ padding: '6px 16px', background: topicsLoading ? '#94A3B8' : '#F2B705', color: '#14202E', border: 'none', borderRadius: '999px', fontWeight: 700, fontSize: '0.82rem', cursor: topicsLoading ? 'not-allowed' : 'pointer' }}
+            >
+              {topicsLoading ? 'Researching...' : topicSuggestions ? '↻ Suggest Different Topics' : 'Suggest Topics From Web Research'}
+            </button>
+          </div>
+          {topicSuggestions !== null && (
+            topicSuggestions.length ? (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                {topicSuggestions.map((sugg: any, i: number) => (
+                  <button
+                    key={i}
+                    type="button"
+                    onClick={() => applySuggestion(sugg)}
+                    style={{ textAlign: 'left', background: '#FFFFFF', border: '1px solid #F59E0B', borderRadius: '8px', padding: '10px 14px', cursor: 'pointer' }}
+                  >
+                    <span style={{ display: 'block', fontWeight: 700, fontSize: '0.9rem', color: '#14202E' }}>{sugg.topic}</span>
+                    <span style={{ display: 'block', fontSize: '0.78rem', color: '#64748B', marginTop: '2px' }}>
+                      Keyword: {sugg.keyword} · Intent: {sugg.intent} · Source: {sugg.domain} (click to use this topic)
+                    </span>
+                  </button>
+                ))}
+              </div>
+            ) : (
+              <p style={{ margin: 0, fontSize: '0.82rem', color: '#92400E' }}>
+                Research found no confident topics this run (search coverage is region-limited without an API key). Use the typed suggestions above, or try again.
+              </p>
+            )
+          )}
         </div>
 
         {/* Grid 1: Service & Audience */}
@@ -953,6 +1087,23 @@ Nairobi, Kenya - info@atrseng.co.ke`;
           <p style={{ margin: '6px 0 0', fontSize: '0.78rem', color: '#64748B' }}>Only dated, checkable facts you can stand behind. Anything you leave out is flagged [VERIFY] in the draft, never invented by the agent.</p>
         </div>
 
+        {/* L. Relatable article to rewire */}
+        <div>
+          <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 700, marginBottom: '6px' }}>
+            L. Relatable Article URL to Rewire (optional)
+          </label>
+          <input
+            type="url"
+            value={relatableUrl}
+            onChange={(e) => setRelatableUrl(e.target.value)}
+            placeholder="e.g. https://example.com/traffic-impact-assessment-guide (auto-filled when you pick a researched topic)"
+            style={{ width: '100%', minHeight: '44px', padding: '0 14px', borderRadius: '8px', border: '1.5px solid #CBD5E1', fontSize: '0.9rem', boxSizing: 'border-box' }}
+          />
+          <p style={{ margin: '6px 0 0', fontSize: '0.78rem', color: '#64748B' }}>
+            The agent studies this article's structure, the questions it answers and its claims, then writes a fresh ATRS article covering the same reader needs. Structure and questions only: no text is copied, and numeric claims are flagged [VERIFY], never reused.
+          </p>
+        </div>
+
         <label style={{ display: 'flex', gap: '10px', alignItems: 'flex-start', background: '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: '8px', padding: '12px 16px', cursor: 'pointer' }}>
           <input
             type="checkbox"
@@ -1081,6 +1232,27 @@ Nairobi, Kenya - info@atrseng.co.ke`;
               </p>
             </div>
           </div>
+
+          {createdDraft.relatable && (
+            <div style={{ background: '#FFFFFF', padding: '18px', borderRadius: '8px', border: '1px solid #A7F3D0', marginBottom: '18px' }}>
+              <h4 style={{ margin: '0 0 8px', fontSize: '1rem', color: '#065F46' }}>Relatable Article Researched (rewired, not copied)</h4>
+              <p style={{ margin: '0 0 8px', fontSize: '0.88rem' }}>
+                <a href={createdDraft.relatable.url} target="_blank" rel="noreferrer" style={{ fontWeight: 700, color: '#047857' }}>{createdDraft.relatable.title}</a>
+                <span style={{ color: '#475569' }}> — {createdDraft.relatable.domain}</span>
+              </p>
+              <p style={{ margin: '0 0 4px', fontSize: '0.82rem', color: '#334155' }}>
+                <strong>Their structure:</strong> {createdDraft.relatable.headings.slice(0, 8).join(' · ') || 'No headings extracted'}
+              </p>
+              <p style={{ margin: '0 0 4px', fontSize: '0.82rem', color: '#334155' }}>
+                <strong>Questions they answer:</strong> {createdDraft.relatable.questions.slice(0, 5).join(' · ') || 'None detected'}
+              </p>
+              {createdDraft.relatable.claimsToVerify.length > 0 && (
+                <p style={{ margin: 0, fontSize: '0.82rem', color: '#92400E' }}>
+                  <strong>Claims flagged to verify (never copied):</strong> {createdDraft.relatable.claimsToVerify.slice(0, 3).join(' · ')}
+                </p>
+              )}
+            </div>
+          )}
 
           {createdDraft.webReferences && createdDraft.webReferences.length > 0 && (
             <div style={{ background: '#FFFFFF', padding: '18px', borderRadius: '8px', border: '1px solid #A7F3D0', marginBottom: '18px' }}>
