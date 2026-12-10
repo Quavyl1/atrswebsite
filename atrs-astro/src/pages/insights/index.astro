@@ -138,10 +138,6 @@ for (const a of enriched) {
 }
 const topicGroups = [...groupMap.values()].sort((x: any, y: any) => x.order - y.order || x.label.localeCompare(y.label));
 
-// Each topic grid initially shows this many cards; the rest sit behind a
-// "Show all" button so sections stay compact as articles pile up.
-const PER_TOPIC_INITIAL = 8;
-
 const desc = 'Practical plain-language guides to traffic impact assessments, road safety audits and blackspot studies, written for the people who commission them.';
 ---
 <Base title="Insights & Technical Knowledge Platform | ATRS Engineering" description={desc} path="/insights/">
@@ -186,23 +182,12 @@ const desc = 'Practical plain-language guides to traffic impact assessments, roa
 
 <section class="sec" style="padding-top:8px">
   <div class="w">
-    {topicGroups.map((g) => (
-      <div class="topic-sec" data-topic-section={g.key} id={`topic-${g.key}`}>
-        <div class="topic-sec-head">
-          <div>
-            <h2>{g.label} <span class="topic-count">({g.articles.length})</span></h2>
-            <p class="small" style="margin-top:2px">{g.blurb}</p>
-          </div>
-          {g.service && <a class="more" href={g.service}>Explore the service <span aria-hidden="true">&rarr;</span></a>}
-        </div>
-        <div class="insights-grid">
-          {g.articles.map((a: any) => <InsightCard a={a} />)}
-        </div>
-        {g.articles.length > PER_TOPIC_INITIAL && (
-          <button class="topic-more" type="button" data-more-btn={g.key}>Show all {g.articles.length} articles in {g.label}</button>
-        )}
-      </div>
-    ))}
+    <div class="insights-grid" id="insights-grid">
+      {enriched.map((a: any) => <InsightCard a={a} />)}
+    </div>
+    <div style="text-align:center">
+      <button class="topic-more" type="button" id="insight-more" hidden>Load more articles</button>
+    </div>
   </div>
 </section>
 
@@ -243,43 +228,41 @@ const desc = 'Practical plain-language guides to traffic impact assessments, roa
 
 <script is:inline>
 (function () {
-  var LIMIT = 8;
-  var sections = [].slice.call(document.querySelectorAll('[data-topic-section]'));
+  // One flat grid, newest first. Unfiltered, it reveals PAGE cards at a time
+  // behind "Load more"; while searching or filtering by topic, all matches
+  // show at once. This keeps placement simple no matter how many articles
+  // are published.
+  var PAGE = 9;
+  var cards = [].slice.call(document.querySelectorAll('.article-card'));
   var tiles = [].slice.call(document.querySelectorAll('[data-cat]'));
   var searchInput = document.getElementById('insight-search');
   var emptyMsg = document.getElementById('insight-none');
   var countEl = document.getElementById('insight-count');
-  var totalCards = document.querySelectorAll('.article-card').length;
+  var moreBtn = document.getElementById('insight-more');
+  var totalCards = cards.length;
   var activeCat = 'all';
   var query = '';
-  var expanded = {};
+  var shownLimit = PAGE;
 
   function applyFilters() {
     var filtering = activeCat !== 'all' || query !== '';
+    var matchCount = 0;
     var shown = 0;
-    sections.forEach(function (sec) {
-      var key = sec.getAttribute('data-topic-section');
-      var secCards = [].slice.call(sec.querySelectorAll('.article-card'));
-      var visibleInSection = 0;
-      secCards.forEach(function (card, i) {
-        var matchesCategory = activeCat === 'all' || card.getAttribute('data-topic') === activeCat;
-        var matchesSearch = !query || (card.getAttribute('data-search') || '').indexOf(query) !== -1;
-        var withinLimit = filtering || expanded[key] || i < LIMIT;
-        var visible = matchesCategory && matchesSearch && withinLimit;
-        card.style.display = visible ? '' : 'none';
-        if (visible) { visibleInSection++; shown++; }
-      });
-      sec.style.display = visibleInSection > 0 ? '' : 'none';
-      var moreBtn = sec.querySelector('[data-more-btn]');
-      if (moreBtn) {
-        moreBtn.style.display = (!filtering && !expanded[key] && secCards.length > LIMIT) ? '' : 'none';
-      }
+    cards.forEach(function (card) {
+      var matchesCategory = activeCat === 'all' || card.getAttribute('data-topic') === activeCat;
+      var matchesSearch = !query || (card.getAttribute('data-search') || '').indexOf(query) !== -1;
+      var matches = matchesCategory && matchesSearch;
+      var visible = matches && (filtering || matchCount < shownLimit);
+      if (matches) matchCount++;
+      card.style.display = visible ? '' : 'none';
+      if (visible) shown++;
     });
-    if (emptyMsg) emptyMsg.hidden = shown > 0;
+    if (emptyMsg) emptyMsg.hidden = matchCount > 0;
+    if (moreBtn) moreBtn.hidden = filtering || matchCount <= shownLimit;
     if (countEl) {
       countEl.textContent = filtering
-        ? 'Showing ' + shown + ' of ' + totalCards + ' articles'
-        : totalCards + (totalCards === 1 ? ' article' : ' articles') + ' • ' + sections.length + (sections.length === 1 ? ' topic' : ' topics');
+        ? 'Showing ' + matchCount + ' of ' + totalCards + ' articles'
+        : 'Showing ' + shown + ' of ' + totalCards + ' articles';
     }
   }
 
@@ -288,27 +271,22 @@ const desc = 'Practical plain-language guides to traffic impact assessments, roa
       tiles.forEach(function (t) { t.setAttribute('aria-pressed', 'false'); });
       tile.setAttribute('aria-pressed', 'true');
       activeCat = tile.getAttribute('data-cat') || 'all';
+      shownLimit = PAGE;
       applyFilters();
-      if (activeCat !== 'all') {
-        var target = document.getElementById('topic-' + activeCat);
-        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
     });
   });
 
-  sections.forEach(function (sec) {
-    var moreBtn = sec.querySelector('[data-more-btn]');
-    if (moreBtn) {
-      moreBtn.addEventListener('click', function () {
-        expanded[sec.getAttribute('data-topic-section')] = true;
-        applyFilters();
-      });
-    }
-  });
+  if (moreBtn) {
+    moreBtn.addEventListener('click', function () {
+      shownLimit += PAGE;
+      applyFilters();
+    });
+  }
 
   if (searchInput) {
     searchInput.addEventListener('input', function () {
       query = searchInput.value.trim().toLowerCase();
+      shownLimit = PAGE;
       applyFilters();
     });
   }

@@ -351,11 +351,6 @@ a.pillar{text-decoration:none}
 .topic-tile[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); }
 .topic-tile[aria-pressed="true"] strong { color: #fff; }
 .topic-tile[aria-pressed="true"] span { color: #C9D2DE; }
-.topic-sec { margin-top: 40px; }
-.topic-sec:first-child { margin-top: 8px; }
-.topic-sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 2px solid var(--gold); }
-.topic-sec-head h2 { font-size: 1.35rem; margin: 0; }
-.topic-count { color: var(--text); font-weight: 400; font-size: 1rem; }
 .insights-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 44px 28px; }
 /* Flat editorial post card: image, byline, title, excerpt — no box */
 .post-card { display: flex; flex-direction: column; }
