@@ -377,13 +377,17 @@ function cleanSuggestionTitle(title = '') {
 }
 
 async function findTopicSuggestions({ service = '', env }) {
-  const seeds = SERVICE_SEEDS[service] || [`${service} Kenya`, `${service} guide`, `${service} how to`];
+  const seeds = [...new Set([`${service} Kenya`, ...(SERVICE_SEEDS[service] || [`${service} guide`, `${service} how to`])])];
   const pool = [];
   for (const q of seeds) {
     const { results } = await searchWeb(q, env, 8);
     for (const r of results) pool.push({ ...r, foundBy: q });
     await sleep(250);
   }
+  // Distinctive tokens of this discipline: a suggested title must share at
+  // least two, otherwise region-skewed search results pollute the list.
+  const GENERIC_T = new Set(['transport', 'road', 'roads', 'study', 'report', 'kenya', 'county', 'project', 'services', 'service', 'traffic', 'guide', 'guides']);
+  const svcTokens = [...new Set(`${service} ${seeds.join(' ')}`.toLowerCase().split(/[^a-z0-9]+/).filter((t) => t.length >= 4 && !GENERIC_T.has(t)))];
   const seenNorm = new Set();
   const suggestions = [];
   for (const r of pool) {
@@ -392,6 +396,8 @@ async function findTopicSuggestions({ service = '', env }) {
     const title = cleanSuggestionTitle(r.title);
     if (title.length < 25 || title.length > 115) continue;
     if (/^(home|welcome|index)\b/i.test(title)) continue;
+    const titleTokens = title.toLowerCase().split(/[^a-z0-9]+/);
+    if (svcTokens.filter((t) => titleTokens.includes(t)).length < 2) continue;
     const norm = title.toLowerCase().replace(/[^a-z0-9 ]/g, '').split(/\s+/).slice(0, 4).join(' ');
     if (seenNorm.has(norm)) continue;
     seenNorm.add(norm);
@@ -415,6 +421,32 @@ async function findTopicSuggestions({ service = '', env }) {
         : 'Rewire it: keep the questions readers are searching for, but answer them with Kenyan authority steps, your own structure and ATRS project evidence. Fresh writing, no copied text.',
     });
   }
+  // Mine topics from authority page slugs (KeNHA, KURA, NTSA, NaMATA...):
+  // deterministic and Kenya-relevant even when search is region-skewed.
+  try {
+    const scrubbed = await scrubAuthoritySites(svcTokens);
+    for (const c of scrubbed.slice(0, 10)) {
+      let segment = '';
+      try { segment = new URL(c.url).pathname.split('/').filter(Boolean).pop() || ''; } catch { /* ignore */ }
+      const words = segment.replace(/\.[a-z]+$/i, '').split(/[^a-z0-9]+/i).filter((w) => w.length > 2 && !/^\d+$/.test(w));
+      if (words.length < 3 || words.length > 10) continue;
+      const topic = words.map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+      const norm = topic.toLowerCase().split(/\s+/).slice(0, 4).join(' ');
+      if (seenNorm.has(norm)) continue;
+      seenNorm.add(norm);
+      suggestions.push({
+        topic,
+        keyword: words.join(' ').toLowerCase(),
+        intent: 'Informational (reader wants to learn)',
+        score: 5,
+        sourceTitle: topic,
+        sourceUrl: c.url,
+        domain: hostOf(c.url),
+        angle: 'Official-source topic: explain it in plain language, add the worked steps and ATRS project evidence.',
+      });
+    }
+  } catch { /* suggestions from search still stand */ }
+
   return suggestions.sort((a, b) => b.score - a.score).slice(0, 8);
 }
 
