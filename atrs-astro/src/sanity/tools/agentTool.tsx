@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useClient, definePlugin } from 'sanity';
 
 // All 8 official ATRS Service Disciplines
@@ -220,6 +220,36 @@ export function AgentToolComponent() {
   const [topicSuggestions, setTopicSuggestions] = useState<any[] | null>(null);
   const [topicsLoading, setTopicsLoading] = useState(false);
   const [relatableUrl, setRelatableUrl] = useState('');
+
+  const [isGenerating, setIsGenerating] = useState(false);
+  const [createdDraft, setCreatedDraft] = useState<any>(null);
+  const [qualityReport, setQualityReport] = useState<any>(null);
+  const [socialSnippets, setSocialSnippets] = useState<any>(null);
+  const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const [errorMsg, setErrorMsg] = useState('');
+
+  const copyToClipboard = (text: string, keyName: string) => {
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(text);
+      setCopiedKey(keyName);
+      setTimeout(() => setCopiedKey(null), 2000);
+    }
+  };
+
+  // Backlink prospects come from the website's research endpoint
+  // (server-side scrub; browsers cannot fetch search engines directly).
+  const handleProspects = async () => {
+    setProspectsLoading(true);
+    try {
+      const res = await fetch('https://atrseng.co.ke/api/research?mode=prospects');
+      const data = await res.json();
+      setProspects(Array.isArray(data.prospects) ? data.prospects : []);
+    } catch (err) {
+      setProspects([]);
+    } finally {
+      setProspectsLoading(false);
+    }
+  };
 
   // Topic ideation: research what ranks for the selected service and offer
   // topics from it. Clicking one fills the form (topic, keyword, intent,
