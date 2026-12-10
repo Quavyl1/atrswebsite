@@ -138,6 +138,16 @@ for (const a of enriched) {
 }
 const topicGroups = [...groupMap.values()].sort((x: any, y: any) => x.order - y.order || x.label.localeCompare(y.label));
 
+// Latest strip: three newest articles placed as text-only items above the
+// main grid (the "Trending" placement on blog.shukran.co).
+const latest = enriched.slice(0, 3);
+const initialsFor = (name: string) =>
+  (name || 'ATRS Engineering').split(/\s+/).map((w) => w[0]).filter(Boolean).slice(0, 2).join('').toUpperCase();
+const dateLabelFor = (date: any) => {
+  const d = date instanceof Date ? date : new Date(date);
+  return `${d.toLocaleDateString('en-GB', { weekday: 'short' })} ${String(d.getDate()).padStart(2, '0')} ${d.toLocaleDateString('en-GB', { month: 'short' })}, ${d.getFullYear()}`;
+};
+
 const desc = 'Practical plain-language guides to traffic impact assessments, road safety audits and blackspot studies, written for the people who commission them.';
 ---
 <Base title="Insights & Technical Knowledge Platform | ATRS Engineering" description={desc} path="/insights/">
@@ -151,7 +161,32 @@ const desc = 'Practical plain-language guides to traffic impact assessments, roa
   </div>
 </section>
 
-<section class="sec" style="padding-bottom:8px">
+{latest.length > 0 && (
+  <section class="sec" id="latest-sec" style="padding-bottom:8px">
+    <div class="w">
+      <h2 class="blog-sec-title">Latest Insights</h2>
+      <div class="latest-grid">
+        {latest.map((a: any) => (
+          <article class="latest-item">
+            <h3><a href={`/insights/${a.slug}/`}>{a.title}</a></h3>
+            <p class="latest-excerpt">{a.excerpt}</p>
+            <div class="post-byline" style="margin-top:12px">
+              {a.authorAvatar
+                ? <img class="post-avatar" src={a.authorAvatar} alt="" width="44" height="44" loading="lazy" />
+                : <span class="post-avatar post-initials" aria-hidden="true">{initialsFor(a.author)}</span>}
+              <div>
+                <p class="post-author">{a.author}</p>
+                <p class="post-date">{dateLabelFor(a.date)} &middot; {a.readingTime} min read</p>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+
+<section class="sec" style="padding-bottom:8px;padding-top:32px">
   <div class="w stack" style="gap:20px">
     <div class="insights-toolbar" style="margin-bottom:0">
       <div class="insights-search-row">
@@ -182,6 +217,7 @@ const desc = 'Practical plain-language guides to traffic impact assessments, roa
 
 <section class="sec" style="padding-top:8px">
   <div class="w">
+    <h2 class="blog-sec-title">All Insights</h2>
     <div class="insights-grid" id="insights-grid">
       {enriched.map((a: any) => <InsightCard a={a} />)}
     </div>
@@ -258,6 +294,8 @@ const desc = 'Practical plain-language guides to traffic impact assessments, roa
       if (visible) shown++;
     });
     if (emptyMsg) emptyMsg.hidden = matchCount > 0;
+    var latestSec = document.getElementById('latest-sec');
+    if (latestSec) latestSec.style.display = filtering ? 'none' : '';
     if (moreBtn) moreBtn.hidden = filtering || matchCount <= shownLimit;
     if (countEl) {
       countEl.textContent = filtering

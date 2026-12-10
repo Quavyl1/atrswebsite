@@ -351,6 +351,12 @@ a.pillar{text-decoration:none}
 .topic-tile[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); }
 .topic-tile[aria-pressed="true"] strong { color: #fff; }
 .topic-tile[aria-pressed="true"] span { color: #C9D2DE; }
+.blog-sec-title { font-size: 1.6rem; margin: 0 0 22px; }
+.latest-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 28px; }
+.latest-item h3 { font-size: 1.18rem; line-height: 1.35; margin: 0 0 8px; }
+.latest-item h3 a { text-decoration: none; color: inherit; }
+.latest-item h3 a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.latest-excerpt { color: var(--text); font-size: .95rem; margin: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .insights-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 44px 28px; }
 /* Flat editorial post card: image, byline, title, excerpt — no box */
 .post-card { display: flex; flex-direction: column; }
