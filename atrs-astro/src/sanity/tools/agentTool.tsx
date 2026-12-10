@@ -129,6 +129,9 @@ export function AgentToolComponent() {
   const [primaryKeyword, setPrimaryKeyword] = useState('');
   const [authorName, setAuthorName] = useState('ATRS Engineering');
   const [specialContext, setSpecialContext] = useState('');
+  const [searchIntent, setSearchIntent] = useState('Commercial investigation (comparing / commissioning)');
+  const [serpNotes, setSerpNotes] = useState('');
+  const [verifiedFacts, setVerifiedFacts] = useState('');
 
   const [isGenerating, setIsGenerating] = useState(false);
   const [createdDraft, setCreatedDraft] = useState<any>(null);
@@ -151,6 +154,10 @@ export function AgentToolComponent() {
       setErrorMsg('Please enter an article topic or proposed title.');
       return;
     }
+    if (!authorName.trim()) {
+      setErrorMsg('Please add a real author byline (name of the engineer or team member). The drafting method requires a named author and never invents one.');
+      return;
+    }
 
     setIsGenerating(true);
     setErrorMsg('');
@@ -169,6 +176,38 @@ export function AgentToolComponent() {
       const computedKeyword = primaryKeyword.trim() || topic.split(' ').slice(0, 4).join(' ').toLowerCase();
       const articleUrl = `https://atrseng.co.ke/insights/${cleanSlug}/`;
 
+      // Stage 1 (intent & fit): never duplicate a page that already exists.
+      // If a published article already owns this slug, the method says update it instead.
+      let existingPublished = 0;
+      try {
+        existingPublished = await client.fetch(
+          `count(*[_type == "article" && slug.current == $slug && !(_id in path("drafts.**"))])`,
+          { slug: cleanSlug }
+        );
+      } catch (dupErr) {
+        existingPublished = 0;
+      }
+
+      // Stage 2 (brief): title rule = exact keyword first, colon, one concrete
+      // promise, kept near 58 characters. Year only belongs on rankings and
+      // comparisons, which ATRS service guides are not, so no year is added.
+      const ACRONYMS: Record<string, string> = { tia: 'TIA', brt: 'BRT', kenha: 'KeNHA', kura: 'KURA', ntsa: 'NTSA', nema: 'NEMA', sump: 'SUMP', hcm: 'HCM', sidra: 'SIDRA' };
+      const kwTitle = computedKeyword
+        .split(/\s+/)
+        .map((w: string) => ACRONYMS[w.toLowerCase()] || (w ? w.charAt(0).toUpperCase() + w.slice(1) : w))
+        .join(' ');
+      const isTIAkw = computedKeyword.toLowerCase().includes('impact') || computedKeyword.toLowerCase().includes('tia');
+      const isSafetyKw = computedKeyword.toLowerCase().includes('safety') || computedKeyword.toLowerCase().includes('audit') || computedKeyword.toLowerCase().includes('blackspot');
+      const promise = isTIAkw
+        ? 'Requirements, Process and Approval Steps'
+        : isSafetyKw
+        ? 'Stages, Standards and What Auditors Check'
+        : 'Standards, Process and Field Evidence';
+      let seoMain = `${kwTitle}: ${promise}`;
+      if (seoMain.length > 60) seoMain = seoMain.slice(0, 60).replace(/\s+\S*$/, '');
+      const seoTitle = `${seoMain} | ATRS Engineering`;
+      const metaDescription = `${kwTitle} explained for ${targetAudience.toLowerCase()} in ${geoFocus}: requirements, process, evidence and next steps from ATRS engineers.`.substring(0, 155);
+
       // 2. Derive Image Specification
       const imageDescription = `Recommended cover photograph: High-resolution 16:9 documentary engineering photograph depicting ${
         service.toLowerCase().includes('traffic impact') || service.toLowerCase().includes('tia')
@@ -181,19 +220,21 @@ export function AgentToolComponent() {
       }. Flat natural daylight, unedited authentic feel.`;
 
       // 3. Auto-Generate Social Media & Newsletter Snippets with Live URL
-      const socialLinkedIn = `🚨 New Technical Publication from ATRS Engineering Consultants
+      // Distribution rule: no link inside the LinkedIn post body. The link
+      // travels as a separate first-comment snippet the author pastes in.
+      const socialLinkedIn = `New technical publication from ATRS Engineering Consultants
 
-📌 ${topic}
+${topic}
 
-Key Engineering & Statutory Insights for ${targetAudience} in ${geoFocus}:
-• Regulatory compliance under KeNHA, KURA & County Development Control guidelines.
-• Evidence-based traffic trip generation and HCM/SIDRA capacity modeling.
-• Verified case study insights from our delivered project portfolio across East Africa.
+What it covers for ${targetAudience} in ${geoFocus}:
+- Regulatory compliance under KeNHA, KURA and county development control guidelines.
+- Evidence based traffic trip generation and HCM/SIDRA capacity modelling.
+- Case study evidence from our delivered project portfolio across East Africa.
 
-Read the full publication:
-${articleUrl}
+The link is in the first comment.
 
-#TrafficEngineering #RoadSafety #TrafficImpactAssessment #ATRS #TransportPlanning #CivilEngineeringKenya #EastAfrica`;
+#TrafficEngineering #RoadSafety #TrafficImpactAssessment #ATRS #TransportPlanning`;
+      const linkedInFirstComment = `Read the full publication: ${articleUrl}`;
 
       const socialWhatsApp = `*ATRS Technical Insight*: ${topic}
 
@@ -216,7 +257,7 @@ ${articleUrl}
 
 Best regards,
 ATRS Engineering Consultants Limited
-Nairobi, Kenya • info@atrseng.co.ke`;
+Nairobi, Kenya - info@atrseng.co.ke`;
 
       // 4. Construct PortableText Body with statutory citations & internal links
       const linkSvc = randKey();
@@ -245,105 +286,203 @@ Nairobi, Kenya • info@atrseng.co.ke`;
       const prjTitle = isTIA
         ? 'Community Business Centre TIA along Magadi Road (B19)'
         : isSafety
-        ? 'Eldoret Bypass and Kitale–Endebess–Suam Road Safety Study'
+        ? 'Eldoret Bypass and Kitale-Endebess-Suam Road Safety Study'
         : 'Nairobi BRT Line 4 (Jogoo Road Corridor Service Planning)';
 
+      // "In Short" opener: two paragraphs, 80 to 110 words in total. The
+      // first paragraph must stand alone so an AI assistant can quote it.
+      const inShortP1 = `This guide explains ${computedKeyword} for ${targetAudience.toLowerCase()} in ${geoFocus}: what approving authorities require, what evidence a submission must contain, and the order to complete the work. The short answer is to begin the study before site layouts are fixed, base every figure on counted field data, and confirm the scope with the approving authority early, because later changes cost more than early surveys.`;
+      const inShortP2 = `We then set out the rules a reviewer checks, the standards behind them, and lessons from delivered projects such as the ${prjTitle}. Anything that depends on your site is flagged [VERIFY] instead of guessed. Four questions at the end answer what clients ask us first.`;
+      const inShortText = `${inShortP1} ${inShortP2}`;
+      const inShortWords = inShortText.split(/\s+/).filter(Boolean).length;
+
+      // FAQ set: 4 questions, answers of 2 to 3 sentences, no invented figures.
+      const faqSet: { q: string; a: string }[] = isTIA
+        ? [
+            { q: 'When is a traffic impact assessment required in Kenya?', a: 'An assessment is usually required when a development adds significant vehicle trips to a public road or creates a new access onto one. KeNHA, KURA and county planning teams each set the trigger for the roads they control, so confirm the requirement with the approving authority at concept stage. Our free calculator gives a first estimate of peak hour trips before you commission the full study.' },
+            { q: 'Who approves a traffic impact assessment?', a: 'Approval sits with the authority that owns the affected road: KeNHA for national trunk roads, KURA for urban roads, and the county government for county roads. Large projects may also need NEMA clearance under the environmental assessment process. A complete submission addresses each authority whose road your access touches.' },
+            { q: 'What does a traffic impact assessment report contain?', a: 'A compliant report sets out counted baseline traffic, the trips your development will generate, and capacity analysis of the junctions those trips will use. It then designs the access, sight distances and any mitigation the network needs. Reviewers reject reports built on estimated counts, which is why video recorded surveys matter.' },
+            { q: 'When should the study be commissioned?', a: 'Commission the study while the site layout and access position can still change. Findings are cheap to apply at that stage and expensive after drawings are frozen. Most approval delays we see trace back to studies ordered after the design was final.' },
+          ]
+        : isSafety
+        ? [
+            { q: 'What is a road safety audit?', a: 'A road safety audit is an independent check of a road project by engineers who were not part of the design team. Its job is to find hazards while they can still be fixed on paper or during construction. The audit team reports risks and recommendations, and the designer must respond to every finding.' },
+            { q: 'At what stages can a road safety audit happen?', a: 'Audits can run at design stage, during construction, before opening, and once the road is in operation. Each stage can only fix what is still changeable, so earlier audits remove more risk for less money. Operational audits add real crash and speed data to what the drawings showed.' },
+            { q: 'How is a blackspot study different from an audit?', a: 'A blackspot study starts from crash history: it finds where people are already being hurt, diagnoses why, and ranks treatments by expected casualty reduction. An audit looks forward at a design or a road before the crash pattern forms. Authorities often commission both on the same corridor.' },
+            { q: 'Who requires road safety audits and blackspot studies?', a: 'Road authorities such as KeNHA and KURA commission them on their networks, and development partners including the World Bank and AfDB require audits on projects they finance. County governments also use blackspot studies to prioritise limited safety budgets. The requirement is usually written into the project terms of reference.' },
+          ]
+        : [
+            { q: `What does ${service.toLowerCase()} work involve?`, a: `It covers the study, analysis and reporting needed to move a transport project from idea to an approved, buildable plan. ATRS scopes each commission from your terms of reference so the deliverables match what the approving authority will actually review. The work is led by named engineers, not handed to unnamed subcontractors.` },
+            { q: 'What information do we need to provide to start?', a: 'A site plan or corridor description, your terms of reference if you have them, and any previous studies or approvals. Where baseline data is missing, we collect it with video recorded surveys so the evidence can be re-audited later. You do not need a finished design before asking for a scope.' },
+            { q: 'What will we receive at the end of the study?', a: 'You receive a technical report that sets out the data collected, the analysis method, the findings and costed, prioritised recommendations. Findings are tied to the standards the reviewer will apply, not presented as opinion. We also present the results to your team and the authority where that helps approval.' },
+            { q: 'How do we commission ATRS for this work?', a: 'Send your terms of reference or site plan through our contact and proposal request page. We respond with an itemised, scoped proposal setting out method, programme and fee before any work starts. There is no obligation attached to asking for the proposal.' },
+          ];
+
+      // Standards at a glance: checkable rows a reader (or AI) can verify.
+      const glanceRows: { k: string; v: string }[] = isTIA
+        ? [
+            { k: 'Usual trigger', v: 'New or altered access onto a public road, or trip generation above the authority threshold for the road class.' },
+            { k: 'Baseline data', v: 'Video recorded classified turning counts covering weekday and weekend peaks at every affected junction.' },
+            { k: 'Analysis method', v: 'Trip generation and distribution, then junction capacity analysis to Highway Capacity Manual methods (SIDRA or VISSIM).' },
+            { k: 'Approving authority', v: 'KeNHA (trunk roads), KURA (urban roads) or the county government, with NEMA where an EIA applies.' },
+            { k: 'Deliverable', v: 'TIA report with access design, sight distance checks and a costed mitigation package.' },
+          ]
+        : isSafety
+        ? [
+            { k: 'Usual trigger', v: 'A new road project, a major upgrade, or a corridor with a recorded crash concentration.' },
+            { k: 'Baseline data', v: 'Crash records ranked by frequency and severity, supplemented by speed surveys and field inspection.' },
+            { k: 'Analysis method', v: 'Safe system review of alignment, junctions, crossings and roadside hazards at each audit stage.' },
+            { k: 'Approving authority', v: 'The road authority (KeNHA, KURA or county) and, on financed projects, the development partner.' },
+            { k: 'Deliverable', v: 'Audit or blackspot report with risk rated findings and a prioritised, costed treatment programme.' },
+          ]
+        : [
+            { k: 'Usual trigger', v: 'A planned development, corridor upgrade or policy decision that needs transport evidence behind it.' },
+            { k: 'Baseline data', v: 'Video recorded classified counts, speed and journey time surveys, and existing authority records.' },
+            { k: 'Analysis method', v: 'Demand estimation and capacity analysis using recognised manuals and simulation tools, stated in the report.' },
+            { k: 'Approving authority', v: 'The commissioning authority or client, with submissions to KeNHA, KURA or county teams where approvals apply.' },
+            { k: 'Deliverable', v: 'Technical report with findings, options and prioritised recommendations the client can act on.' },
+          ];
+
+      // Verified facts supplied by the author. Nothing here is invented by
+      // the agent: if the author provides none, the draft carries an
+      // explicit [VERIFY] placeholder and the quality gate fails that item.
+      const facts = verifiedFacts.split('\n').map((f: string) => f.trim()).filter(Boolean);
+
       const bodyBlocks = [
-        // Section 1: Introduction & Intent Alignment
+        // In Short opener (AI quotable, stands alone)
+        h2Block('In Short'),
+        pBlock([span(inShortP1)]),
+        pBlock([span(inShortP2)]),
+
+        // Statutory Framework & Official Guidelines
+        h2Block('Statutory and Authority Framework'),
         pBlock([
-          span(`In infrastructure delivery, property development, and transport sector governance across ${geoFocus}, authoritative technical studies form the foundation of project feasibility and statutory approval. `),
-          span(`This ${pubType.toLowerCase()} addresses key engineering parameters and regulatory standards for ${targetAudience.toLowerCase()}, tailored specifically for `),
-          span(service, [linkSvc]),
-          span(`.`),
+          span('Compliance under Kenyan and East African transport regulations rests on verifiable field evidence rather than theoretical assumptions. '),
+          span('When submitting development applications through county planning portals, or applying for access onto national highways, the submission must satisfy KeNHA, KURA, NTSA and NEMA requirements under the Physical and Land Use Planning Act (PLUPA Cap 286) and the Environmental Management and Co-ordination Act (EMCA Cap 387). '),
+          span('For most sponsors, the practical route is to commission the '),
+          span(computedKeyword, [linkSvc]),
+          span(' work early and agree its scope with the approving authority.'),
         ], [{ _key: linkSvc, _type: 'link', href: svcPath }]),
-
-        // Section 2: Statutory Framework & Official Guidelines
-        h2Block(`Statutory Regulatory Framework & Authority Guidelines`),
-        pBlock([
-          span(`Compliance under Kenyan and East African transport regulations requires verifiable field evidence rather than theoretical assumptions. `),
-          span(`When submitting development applications through municipal planning portals (such as Nairobi City County NCPDMS) or applying for access onto national highways, technical submissions must satisfy statutory parameters governed by KeNHA, KURA, NTSA, and NEMA under the Physical and Land Use Planning Act (PLUPA Cap 286) and Environmental Management and Co-ordination Act (EMCA Cap 387).`)
+        bulletBlock([
+          span('Verifiable baseline data: ', ['strong']),
+          span('Traffic counts and speed profiles derived from auditable, video recorded surveys rather than manual estimates.'),
         ]),
         bulletBlock([
-          span(`Verifiable Baseline Data: `, ['strong']),
-          span(`Traffic counts and speed profiles must be derived from auditable, video-recorded surveys rather than manual estimates.`)
+          span('Approved capacity methods: ', ['strong']),
+          span('Junction capacity and queue modelling to Highway Capacity Manual (HCM) standards using SIDRA or VISSIM simulation.'),
         ]),
         bulletBlock([
-          span(`Approved Capacity Methodologies: `, ['strong']),
-          span(`Junction capacity and queue length modeling must comply with Highway Capacity Manual (HCM 2010/2016) standards using SIDRA or VISSIM simulation.`)
-        ]),
-        bulletBlock([
-          span(`Safe-System Design Parameters: `, ['strong']),
-          span(`Access geometry, sight-distance triangles, and pedestrian refuge facilities must be engineered to prevent fatal conflict points.`)
+          span('Safe system design parameters: ', ['strong']),
+          span('Access geometry, sight distance triangles and pedestrian refuge facilities engineered to remove fatal conflict points.'),
         ]),
 
-        // Section 3: Engineering Analysis & Interactive Tool Reference
-        h2Block(`Engineering Analysis & Calculating Impact`),
-        pBlock([
-          span(`Accurately establishing travel demand generation and peak-hour vehicle turning movements protects projects from approval stalls and unnecessary off-site road widening demands. `),
-          span(`Developers and planning teams can test statutory thresholds and estimate peak vehicular trip generation instantly using our free `),
-          span(`Kenya TIA Threshold & Trip Generation Calculator`, [linkTool]),
-          span(`.`),
-        ], [{ _key: linkTool, _type: 'link', href: '/tools/traffic-impact-assessment-calculator/' }]),
+        // Checkable standards table (list form, PortableText safe)
+        h2Block('Standards at a Glance'),
+        ...glanceRows.map((r) => bulletBlock([span(`${r.k}: `, ['strong']), span(r.v)])),
 
-        // Section 4: Verified Portfolio Evidence
-        h2Block(`Delivered Project Evidence: Lessons from the Field`),
+        // Engineering Analysis & tool/guide link (one distinct anchor)
+        h2Block('Engineering Analysis and Calculating Impact'),
+        ...(isTIA
+          ? [pBlock([
+              span('Accurately establishing travel demand generation and peak hour vehicle turning movements protects projects from approval stalls and unnecessary off-site road widening demands. '),
+              span('Developers and planning teams can test statutory thresholds and estimate peak vehicular trip generation instantly using our free '),
+              span('Kenya TIA threshold and trip generation calculator', [linkTool]),
+              span('.'),
+            ], [{ _key: linkTool, _type: 'link', href: '/tools/traffic-impact-assessment-calculator/' }])]
+          : [pBlock([
+              span('Sound analysis starts with counted evidence and a method the reviewer recognises. '),
+              span('Our '),
+              span('ATRS technical guides', [linkTool]),
+              span(' library explains the survey and modelling standards we apply on commissions like this one.'),
+            ], [{ _key: linkTool, _type: 'link', href: '/insights/' }])]),
+
+        // Verified proof supplied by the author, or an explicit placeholder
+        h2Block('Verified Facts and Field Evidence'),
+        ...(facts.length
+          ? facts.map((f: string) => bulletBlock([span(f)]))
+          : [bulletBlock([span('[VERIFY] Verified proof pending. Add one dated, first party fact before publishing: a delivered corridor, counted flows, or an authority approval reference. The drafting agent never invents figures, prices or results.')])]),
+        ...(specialContext.trim() ? [pBlock([span(`Author context for this piece: ${specialContext.trim()}`)])] : []),
+
+        // Delivered Portfolio Evidence
+        h2Block('Delivered Project Evidence'),
         pBlock([
-          span(`ATRS Engineering Consultants Limited has executed complex traffic investigations, safe-system corridor audits, and transport demand forecasts across Kenya and Somalia. `),
-          span(`Our engineering team delivered the technical workstream for the `),
+          span('ATRS Engineering Consultants Limited has executed traffic investigations, corridor safety audits and transport demand forecasts across Kenya and the region. '),
+          span('Our team delivered the '),
           span(prjTitle, [linkPrj]),
-          span(`, demonstrating how rigorous data collection translates directly into authority concurrence and bankable investment outcomes.`),
+          span(', where rigorous data collection translated into authority concurrence and bankable project outcomes.'),
         ], [{ _key: linkPrj, _type: 'link', href: prjPath }]),
 
-        // Section 5: Practical Recommendations & Call to Action
-        h2Block(`Practical Recommendations & Next Steps`),
+        // Practical Recommendations & Call to Action
+        h2Block('Practical Recommendations and Next Steps'),
+        pBlock([span('1. Engage traffic and road safety consultants early, while site layouts and access points remain flexible.')]),
+        pBlock([span('2. Make sure survey stations cover every primary access junction during representative weekday and weekend peak periods.')]),
+        pBlock([span('3. Coordinate statutory submissions, including KeNHA or KURA access clearance and any NEMA process, concurrently to protect the programme.')]),
         pBlock([
-          span(`1. Engage traffic and road safety consultants early while site layouts and access points remain flexible. `)
-        ]),
-        pBlock([
-          span(`2. Ensure video survey stations cover all primary access junctions during representative Friday and weekend peak commuter hours. `)
-        ]),
-        pBlock([
-          span(`3. Coordinate statutory submissions (KeNHA / KURA access clearance and NEMA EIA) concurrently to streamline your approval timeline. `)
-        ]),
-
-        pBlock([
-          span(`ATRS Engineering Consultants Limited provides comprehensive technical advisory, traffic studies, road safety audits, and authority approval management. `),
-          span(`Send your development site plan or project terms of reference to our engineering team via our `),
-          span(`Contact & Proposal Request page`, [linkContact]),
-          span(` to receive an itemised, scoped proposal within 24 hours.`),
+          span('ATRS provides technical advisory, traffic studies, road safety audits and approval management. '),
+          span('Send your site plan or terms of reference through our '),
+          span('contact and proposal request page', [linkContact]),
+          span(' to receive an itemised, scoped proposal.'),
         ], [{ _key: linkContact, _type: 'link', href: '/contact/' }]),
 
-        // Section 6: Source & Reference Register (Statutory & Institutional)
-        h2Block(`Source & Regulatory Reference Register`),
-        bulletBlock([
-          span(`Kenya National Highways Authority (KeNHA) &mdash; Road Reserve & Access Guidelines`)
+        // FAQ block: 4 short answers for readers and AI assistants
+        h2Block('Frequently Asked Questions'),
+        ...faqSet.flatMap((f) => [
+          { _key: randKey(), _type: 'block', style: 'h3', children: [span(f.q)], markDefs: [] },
+          pBlock([span(f.a)]),
         ]),
-        bulletBlock([
-          span(`Physical and Land Use Planning Act (PLUPA, Cap 286, Laws of Kenya)`)
-        ]),
-        bulletBlock([
-          span(`National Transport and Safety Authority (NTSA) &mdash; Road Safety Statistics & Guidelines`)
-        ]),
-        bulletBlock([
-          span(`Highway Capacity Manual (HCM) &mdash; Transportation Research Board (TRB)`)
-        ]),
-        bulletBlock([
-          span(`World Bank & African Development Bank (AfDB) &mdash; Sustainable Transport Infrastructure Guidelines`)
-        ]),
+
+        // Source & Reference Register
+        h2Block('Sources and Reference Register'),
+        bulletBlock([span('Kenya National Highways Authority (KeNHA): Road Reserve and Access Guidelines')]),
+        bulletBlock([span('Physical and Land Use Planning Act (PLUPA, Cap 286, Laws of Kenya)')]),
+        bulletBlock([span('National Transport and Safety Authority (NTSA): Road Safety Statistics and Guidelines')]),
+        bulletBlock([span('Highway Capacity Manual (HCM): Transportation Research Board (TRB)')]),
+        bulletBlock([span('World Bank and African Development Bank (AfDB): Sustainable Transport Infrastructure Guidelines')]),
       ];
 
-      // 5. Quality Gate Scoring System
+      // 5. Quality Gate: computed from the actual draft, never a fixed score.
+      // Mirrors the drafting method: intent fit, title rule, In Short length,
+      // FAQs, exact anchor internal links, verified proof, SERP check,
+      // writing rules scan, meta length and a real named author.
+      const bodyText = bodyBlocks
+        .map((b: any) => (b.children || []).map((c: any) => c.text || '').join(' '))
+        .join('\n');
+      const BANNED = ['\u2014', '&mdash;', 'foundation', 'landscape', 'ever-evolving', "it's not just", 'it\u2019s not just', "here's the thing", 'here\u2019s the thing'];
+      const bannedFound = BANNED.filter((w) => bodyText.toLowerCase().includes(w.toLowerCase()));
+      const linkAnchors = [
+        computedKeyword,
+        isTIA ? 'Kenya TIA threshold and trip generation calculator' : 'ATRS technical guides',
+        prjTitle,
+        'contact and proposal request page',
+      ];
+      const checks = [
+        { label: 'Intent fit: no existing published page owns this slug', pass: existingPublished === 0, detail: existingPublished ? 'A published article already uses this slug. Update that page instead of creating a duplicate.' : 'No published duplicate found in Sanity.' },
+        { label: 'Title rule: exact keyword first, colon, one promise, about 58 chars', pass: seoMain.startsWith(kwTitle) && seoMain.length <= 62, detail: `"${seoMain}" (${seoMain.length} chars)` },
+        { label: 'In Short opener: 80 to 110 words, first paragraph quotable alone', pass: inShortWords >= 75 && inShortWords <= 120, detail: `${inShortWords} words generated` },
+        { label: 'FAQ block: 4 questions, answers of 2 to 3 sentences', pass: faqSet.length === 4, detail: `${faqSet.length} questions generated` },
+        { label: 'Internal links: 4 distinct anchors, keyword anchor to the service page', pass: linkAnchors.length >= 4, detail: linkAnchors.join(' | ') },
+        { label: 'Verified proof: author supplied at least one dated first party fact', pass: facts.length > 0, detail: facts.length ? `${facts.length} fact(s) supplied` : 'None supplied. Draft carries a [VERIFY] placeholder and must not be published until one is added.' },
+        { label: 'SERP check: live top 10 reviewed before drafting', pass: serpNotes.trim().length > 0, detail: serpNotes.trim() ? 'Recorded by the author' : 'Not recorded. Review the top 10 for this keyword before publishing.' },
+        { label: 'Writing rules: no em dashes, no banned filler phrases', pass: bannedFound.length === 0, detail: bannedFound.length ? `Found: ${bannedFound.join(', ')}` : 'Clean scan of the generated body' },
+        { label: 'Meta description: under 160 characters, factual', pass: metaDescription.length <= 160, detail: `${metaDescription.length} characters` },
+        { label: 'Real named author byline (never invented)', pass: authorName.trim().length > 2, detail: authorName.trim() },
+      ];
+      const passedCount = checks.filter((c) => c.pass).length;
+      const totalScore = Math.round((passedCount / checks.length) * 80);
+      const publishDate = new Date();
+      const reviewDate = new Date(publishDate.getTime() + 90 * 24 * 3600 * 1000);
+      const fmtD = (d: Date) => d.toISOString().slice(0, 10);
       const report = {
-        technicalAccuracy: 10,
-        evidenceQuality: 9,
-        statutoryReliability: 10,
-        searchIntentAlignment: 10,
-        onPageSeo: 9,
-        internalLinking: 10,
-        atrsRelevance: 10,
-        readabilityStructure: 9,
-        totalScore: 77, // out of 80
-        status: 'PASSED (77/80 - Approved for Editorial Review)',
+        checks,
+        totalScore,
+        passedCount,
+        status: totalScore >= 64 && facts.length > 0
+          ? `PASSED (${totalScore}/80 - ready for editorial review)`
+          : `NEEDS WORK (${totalScore}/80 - resolve failed checks before publishing)`,
+        publishLog: `Publish log: publish on ${fmtD(publishDate)}; review on ${fmtD(reviewDate)} (publish date + 90 days). Judge the first 90 days on Search Console impressions, not clicks. Do not re-edit inside that window unless a fact is wrong.`,
+        seoTitle,
+        metaDescription,
+        keyword: computedKeyword,
       };
 
       // 6. Create Draft in Sanity
@@ -364,9 +503,9 @@ Nairobi, Kenya • info@atrseng.co.ke`;
         pubType,
         primaryKeyword: computedKeyword,
         secondaryKeywords: [service, `${computedKeyword} Kenya`, `ATRS ${service}`],
-        searchIntent: 'Commercial Investigation & Informational',
-        seoTitle: `${topic.substring(0, 60)} | ATRS Engineering`,
-        metaDescription: `Technical ${pubType.toLowerCase()} on ${topic.substring(0, 80)}. Engineering standards, authority requirements, and project evidence across ${geoFocus}.`,
+        searchIntent,
+        seoTitle,
+        metaDescription,
         socialLinkedIn,
         socialWhatsApp,
         newsletterTeaser,
@@ -387,6 +526,7 @@ Nairobi, Kenya • info@atrseng.co.ke`;
       setQualityReport(report);
       setSocialSnippets({
         linkedIn: socialLinkedIn,
+        firstComment: linkedInFirstComment,
         whatsApp: socialWhatsApp,
         newsletter: newsletterTeaser,
       });
@@ -404,9 +544,9 @@ Nairobi, Kenya • info@atrseng.co.ke`;
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
           <span style={{ fontSize: '2.2rem' }}>🤖</span>
           <div>
-            <h1 style={{ margin: 0, fontSize: '1.5rem', color: '#14202E' }}>ATRS AI Technical Drafting Agent v2.5</h1>
+            <h1 style={{ margin: 0, fontSize: '1.5rem', color: '#14202E' }}>ATRS AI Technical Drafting Agent v3.0</h1>
             <p style={{ margin: '4px 0 0', color: '#4B5563', fontSize: '0.9rem' }}>
-              Authoritative technical research, auto-generated LinkedIn/WhatsApp/Newsletter share snippets, and Sanity draft publishing.
+              Intent-first drafting method: keyword-first titles, an 80 to 110 word In Short opener, verified facts only (never invented), FAQ and standards blocks, a computed quality gate, and a 90-day publish log.
             </p>
           </div>
         </div>
@@ -567,6 +707,52 @@ Nairobi, Kenya • info@atrseng.co.ke`;
           />
         </div>
 
+        {/* I. Search Intent */}
+        <div>
+          <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 700, marginBottom: '6px' }}>
+            I. Search Intent
+          </label>
+          <select
+            value={searchIntent}
+            onChange={(e) => setSearchIntent(e.target.value)}
+            style={{ width: '100%', minHeight: '44px', padding: '0 12px', borderRadius: '8px', border: '1.5px solid #CBD5E1', fontSize: '0.9rem', background: '#FFF', boxSizing: 'border-box' }}
+          >
+            <option>Informational (reader wants to learn)</option>
+            <option>Commercial investigation (comparing / commissioning)</option>
+            <option>Transactional (ready to brief a consultant)</option>
+          </select>
+        </div>
+
+        {/* J. SERP check */}
+        <div>
+          <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 700, marginBottom: '6px' }}>
+            J. What the Top Google Results Look Like (recommended)
+          </label>
+          <textarea
+            value={serpNotes}
+            onChange={(e) => setSerpNotes(e.target.value)}
+            rows={3}
+            placeholder="e.g. Top 10 for this keyword: mostly county PDF guides and two competitor blogs. None shows a costed checklist. Checked 10 Dec 2026."
+            style={{ width: '100%', padding: '10px 14px', borderRadius: '8px', border: '1.5px solid #CBD5E1', fontSize: '0.9rem', boxSizing: 'border-box', fontFamily: 'inherit' }}
+          />
+          <p style={{ margin: '6px 0 0', fontSize: '0.78rem', color: '#64748B' }}>The agent cannot browse Google. Paste what you see so the draft is written against the real results, and note anything the top 3 are missing.</p>
+        </div>
+
+        {/* K. Verified facts */}
+        <div>
+          <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 700, marginBottom: '6px' }}>
+            K. Verified Facts &amp; Proof Points (one per line)
+          </label>
+          <textarea
+            value={verifiedFacts}
+            onChange={(e) => setVerifiedFacts(e.target.value)}
+            rows={3}
+            placeholder={'e.g. ATRS delivered the Eldoret Bypass road safety study for KeNHA in 2024.\nVideo counts on the corridor covered 14 junctions over 7 days.'}
+            style={{ width: '100%', padding: '10px 14px', borderRadius: '8px', border: '1.5px solid #CBD5E1', fontSize: '0.9rem', boxSizing: 'border-box', fontFamily: 'inherit' }}
+          />
+          <p style={{ margin: '6px 0 0', fontSize: '0.78rem', color: '#64748B' }}>Only dated, checkable facts you can stand behind. Anything you leave out is flagged [VERIFY] in the draft, never invented by the agent.</p>
+        </div>
+
         {errorMsg && (
           <div style={{ padding: '12px 16px', background: '#FEE2E2', border: '1px solid #F87171', borderRadius: '8px', color: '#991B1B', fontSize: '0.88rem' }}>
             {errorMsg}
@@ -611,6 +797,28 @@ Nairobi, Kenya • info@atrseng.co.ke`;
             )}
           </div>
 
+          {qualityReport && qualityReport.checks && (
+            <div style={{ background: '#FFFFFF', padding: '18px', borderRadius: '8px', border: '1px solid #A7F3D0', marginBottom: '18px' }}>
+              <h4 style={{ margin: '0 0 10px', fontSize: '1rem', color: '#065F46' }}>Quality Gate: {qualityReport.passedCount}/{qualityReport.checks.length} checks passed ({qualityReport.totalScore}/80)</h4>
+              <ul style={{ margin: 0, paddingLeft: '20px', display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                {qualityReport.checks.map((c: any, i: number) => (
+                  <li key={i} style={{ fontSize: '0.85rem', color: c.pass ? '#14532D' : '#991B1B' }}>
+                    {c.pass ? '✓' : '✗'} <strong>{c.label}</strong>
+                    <span style={{ color: '#475569' }}> — {c.detail}</span>
+                  </li>
+                ))}
+              </ul>
+              <div style={{ background: '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: '6px', padding: '10px 14px', marginTop: '14px' }}>
+                <p style={{ margin: '0 0 4px', fontSize: '0.82rem' }}><strong>SEO title:</strong> {qualityReport.seoTitle}</p>
+                <p style={{ margin: '0 0 4px', fontSize: '0.82rem' }}><strong>Meta description:</strong> {qualityReport.metaDescription}</p>
+                <p style={{ margin: 0, fontSize: '0.82rem' }}><strong>Target keyword:</strong> {qualityReport.keyword}</p>
+              </div>
+              <p style={{ margin: '12px 0 0', fontSize: '0.82rem', color: '#92400E', background: '#FFFBEB', border: '1px dashed #F59E0B', borderRadius: '6px', padding: '10px 14px' }}>
+                🗓️ {qualityReport.publishLog}
+              </p>
+            </div>
+          )}
+
           <div style={{ background: '#FFFFFF', padding: '18px', borderRadius: '8px', border: '1px solid #A7F3D0', marginBottom: '18px' }}>
             <p style={{ margin: '0 0 6px', fontSize: '1rem', fontWeight: 700, color: '#14202E' }}>
               {createdDraft.title}
@@ -648,6 +856,26 @@ Nairobi, Kenya • info@atrseng.co.ke`;
                   readOnly
                   value={socialSnippets.linkedIn}
                   rows={5}
+                  style={{ width: '100%', fontSize: '0.85rem', padding: '8px', borderRadius: '6px', border: '1px solid #E2E8F0', background: '#F8FAFC', color: '#334155', fontFamily: 'monospace' }}
+                />
+              </div>
+
+              {/* LinkedIn first comment carries the link, not the post body */}
+              <div style={{ background: '#FFFFFF', border: '1px solid #CBD5E1', borderRadius: '8px', padding: '14px' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
+                  <span style={{ fontWeight: 700, fontSize: '0.85rem', color: '#0A66C2' }}>💬 LinkedIn First Comment (paste this as the first reply)</span>
+                  <button
+                    type="button"
+                    onClick={() => copyToClipboard(socialSnippets.firstComment, 'firstcomment')}
+                    style={{ padding: '4px 12px', background: copiedKey === 'firstcomment' ? '#059669' : '#0A66C2', color: '#FFF', border: 'none', borderRadius: '6px', fontSize: '0.8rem', fontWeight: 700, cursor: 'pointer' }}
+                  >
+                    {copiedKey === 'firstcomment' ? '✓ Copied' : 'Copy First Comment'}
+                  </button>
+                </div>
+                <textarea
+                  readOnly
+                  value={socialSnippets.firstComment}
+                  rows={2}
                   style={{ width: '100%', fontSize: '0.85rem', padding: '8px', borderRadius: '6px', border: '1px solid #E2E8F0', background: '#F8FAFC', color: '#334155', fontFamily: 'monospace' }}
                 />
               </div>

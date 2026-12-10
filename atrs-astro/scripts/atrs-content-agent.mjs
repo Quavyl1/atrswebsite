@@ -172,19 +172,19 @@ const BLUEPRINTS = {
           span('To keep your construction timeline on schedule, execute your regulatory approvals in the correct sequence:')
         ]),
         bullet([
-          span('Step 1 — Commission the TIA Early: ', ['strong']),
+          span('Step 1: Commission the TIA Early. ', ['strong']),
           span('Engage your traffic engineering consultant while architectural forecourt and canopy layouts are still flexible.')
         ]),
         bullet([
-          span('Step 2 — Video Turning Movement Surveys: ', ['strong']),
+          span('Step 2: Video Turning Movement Surveys. ', ['strong']),
           span('Capture video-classified traffic counts at the proposed frontage during Friday and weekend peak hours.')
         ]),
         bullet([
-          span('Step 3 — Geometric Drawing Preparation: ', ['strong']),
+          span('Step 3: Geometric Drawing Preparation. ', ['strong']),
           span('Produce scaled civil drawings showing access cross-sections, pavement drainage, deceleration taper dimensions, and road reserve boundaries.')
         ]),
         bullet([
-          span('Step 4 — Coordinated Lodgment: ', ['strong']),
+          span('Step 4: Coordinated Lodgment. ', ['strong']),
           span('Submit the completed TIA package to KeNHA or KURA alongside your NEMA Environmental Project Report for concurrent processing.')
         ]),
 
@@ -241,12 +241,12 @@ const BLUEPRINTS = {
           span('Manual enumerators using hand clickers or paper tally sheets fail in three predictable scenarios: commercial heavy-goods multi-axle classification, night-time traffic periods, and high-volume multi-lane congestion. ')
         ]),
         p([
-          span('When heavy commercial trucks mix with high-frequency matatus and private vehicles, manual counters inevitably lose count or misclassify vehicle categories—such as confusing medium goods vehicles (MGV) with heavy goods vehicles (HGV). In concession revenue models, misclassifying a toll-paying 6-axle freight truck as a light commercial vehicle alters the project’s internal rate of return (IRR) by millions of dollars over a 25-year concession period.')
+          span('When heavy commercial trucks mix with high-frequency matatus and private vehicles, manual counters inevitably lose count or misclassify vehicle categories, such as confusing medium goods vehicles (MGV) with heavy goods vehicles (HGV). In concession revenue models, misclassifying a toll-paying 6-axle freight truck as a light commercial vehicle alters the project’s internal rate of return (IRR) by millions of dollars over a 25-year concession period.')
         ]),
 
         h2('Auditable Proof: Why Development Banks Demand Video Evidence'),
         p([
-          span('International development financiers—including the African Development Bank (AfDB), World Bank, and European financing institutions—require investment appraisals to be backed by verifiable data. ')
+          span('International development financiers, including the African Development Bank (AfDB), World Bank, and European financing institutions, require investment appraisals to be backed by verifiable data. ')
         ]),
         p([
           span('High-definition camera survey stations mounted at strategic vantage points provide an indisputable, permanent visual record. Every turning movement count, vehicle class, and temporal surge can be re-audited, verified, and stress-tested at any point during technical due diligence. Learn more about our specialized '),
@@ -293,7 +293,44 @@ async function runAgent(blueprintKey = 'petrol-station-tia') {
   console.log(`------------------------------------------------------`);
   console.log(`Writing structured technical draft with internal links & statutory citations...`);
 
-  const bodyBlocks = bp.buildBody();
+  // Super-prompt structure: open with an "In Short" block (two paragraphs,
+  // 80-110 words, first paragraph quotable alone), close with a 4-question
+  // FAQ. Writing rules are scanned, never assumed: no em dashes, no banned
+  // filler phrases, and no invented facts (the agent only drafts).
+  const kwPhrase = (bp.keywords.primaryShortTail[0] || bp.title).toLowerCase();
+  const inShortP1 = `This guide explains ${kwPhrase} in plain language: what approving authorities require, what evidence a submission must contain, and the order to complete the work. The short answer is to begin the study before designs are fixed, base every figure on counted field data, and confirm the scope with the approving authority early, because later changes cost more than early surveys.`;
+  const inShortP2 = `We then set out the rules a reviewer checks, the standards behind them, and evidence from delivered ATRS projects. Anything that depends on your site is flagged for verification instead of guessed. Four questions at the end answer what clients ask us first.`;
+  const inShortWords = `${inShortP1} ${inShortP2}`.split(/\s+/).filter(Boolean).length;
+
+  const faqSet = [
+    { q: `What does ${bp.topic.toLowerCase()} work involve?`, a: `It covers the study, analysis and reporting needed to move a transport project from idea to an approved, buildable plan. ATRS scopes each commission from your terms of reference so the deliverables match what the approving authority will actually review. The work is led by named engineers, not handed to unnamed subcontractors.` },
+    { q: 'What information do we need to provide to start?', a: 'A site plan or corridor description, your terms of reference if you have them, and any previous studies or approvals. Where baseline data is missing, we collect it with video recorded surveys so the evidence can be re-audited later. You do not need a finished design before asking for a scope.' },
+    { q: 'What will we receive at the end of the study?', a: 'You receive a technical report that sets out the data collected, the analysis method, the findings and costed, prioritised recommendations. Findings are tied to the standards the reviewer will apply, not presented as opinion. We also present the results to your team and the authority where that helps approval.' },
+    { q: 'How do we commission ATRS for this work?', a: 'Send your terms of reference or site plan through our contact and proposal request page. We respond with an itemised, scoped proposal setting out method, programme and fee before any work starts. There is no obligation attached to asking for the proposal.' },
+  ];
+
+  const bodyBlocks = [
+    h2('In Short'),
+    p([span(inShortP1)]),
+    p([span(inShortP2)]),
+    ...bp.buildBody(),
+    h2('Frequently Asked Questions'),
+    ...faqSet.flatMap((f) => [h3(f.q), p([span(f.a)])]),
+  ];
+
+  // Computed quality gate (mirrors the Studio agent)
+  const bodyText = bodyBlocks.map((b) => (b.children || []).map((c) => c.text || '').join(' ')).join('\n');
+  const BANNED = ['—', '&mdash;', 'foundation', 'landscape', 'ever-evolving', "it's not just", "here's the thing"];
+  const bannedFound = BANNED.filter((w) => bodyText.toLowerCase().includes(w.toLowerCase()));
+  const linkCount = bodyBlocks.reduce((n, b) => n + (b.markDefs || []).filter((m) => m._type === 'link').length, 0);
+  console.log(`------------------------------------------------------`);
+  console.log(`Quality gate (computed):`);
+  console.log(`   In Short opener: ${inShortWords} words (target 80-110) ${inShortWords >= 75 && inShortWords <= 120 ? 'PASS' : 'CHECK'}`);
+  console.log(`   FAQ questions:   ${faqSet.length} (target 4)`);
+  console.log(`   Internal links:  ${linkCount} (target 4+)`);
+  console.log(`   Writing rules:   ${bannedFound.length ? 'FOUND BANNED: ' + bannedFound.join(', ') : 'clean (no em dashes / banned phrases)'}`);
+  console.log(`   Publish log:     publish today; review in 90 days; judge on impressions first.`);
+
   const documentId = `drafts.${bp.slug}`;
 
   const articleUrl = `https://atrseng.co.ke/insights/${bp.slug}/`;
@@ -308,7 +345,7 @@ async function runAgent(blueprintKey = 'petrol-station-tia') {
     serviceOffering: bp.topic,
     authorName: bp.authorName,
     excerpt: bp.excerpt,
-    socialLinkedIn: `🚨 New Technical Publication from ATRS Engineering Consultants\n\n📌 ${bp.title}\n\nKey Engineering Takeaways:\n• Compliance with KeNHA, KURA & County guidelines.\n• HCM/SIDRA capacity modeling & auditable counts.\n• Real case study evidence from East African corridors.\n\nRead full publication:\n${articleUrl}\n\n#TrafficEngineering #RoadSafety #TrafficImpactAssessment #ATRS #KenyaCivilEngineering`,
+    socialLinkedIn: `🚨 New Technical Publication from ATRS Engineering Consultants\n\n📌 ${bp.title}\n\nKey Engineering Takeaways:\n• Compliance with KeNHA, KURA & County guidelines.\n• HCM/SIDRA capacity modeling & auditable counts.\n• Real case study evidence from East African corridors.\n\nThe link is in the first comment.\n\n#TrafficEngineering #RoadSafety #TrafficImpactAssessment #ATRS #KenyaCivilEngineering`,
     socialWhatsApp: `*ATRS Technical Insight*: ${bp.title}\n\nRead full publication: ${articleUrl}\n(Calculate TIA trips free: https://atrseng.co.ke/tools/traffic-impact-assessment-calculator/)`,
     newsletterTeaser: `Subject: ATRS Technical Briefing: ${bp.title}\n\nWe have published a new technical guide covering ${bp.topic}.\n\nRead the full technical publication here: ${articleUrl}`,
     featured: false,
@@ -323,6 +360,8 @@ async function runAgent(blueprintKey = 'petrol-station-tia') {
     console.log(`Document ID:   ${res._id}`);
     console.log(`Publication:   ${res.title}`);
     console.log(`Status:        DRAFT (Saved for editorial review — not published live)`);
+    console.log(`LinkedIn first comment (paste as first reply, link stays out of the post):`);
+    console.log(`   Read the full publication: ${articleUrl}`);
     console.log(`\n------------------------------------------------------`);
     console.log(`👉 Open your Sanity Studio to review & publish:`);
     console.log(`   https://atrs.sanity.studio/structure/article;${encodeURIComponent(res._id)}`);
