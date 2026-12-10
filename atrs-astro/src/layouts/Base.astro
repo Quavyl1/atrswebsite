@@ -2,15 +2,15 @@
 import headerHtml from '../html/header.html?raw';
 import bandHtml from '../html/band.html?raw';
 import footHtml from '../html/foot.html?raw';
-export interface Props { title: string; description: string; path: string; ld?: string[]; showBand?: boolean }
-const { title, description, path, ld = [], showBand = true } = Astro.props;
+export interface Props { title: string; description: string; path: string; ld?: string[]; showBand?: boolean; noindex?: boolean }
+const { title, description, path, ld = [], showBand = true, noindex = false } = Astro.props;
 const SEG: Record<string, string> = { services: 'Services', projects: 'Projects', insights: 'Insights', about: 'About', partner: 'Partner with us', contact: 'Contact', credentials: 'Credentials', privacy: 'Privacy notice', terms: 'Terms of use' };
 const segs = path.split('/').filter(Boolean);
 const crumbs = [{ name: 'Home', item: 'https://atrseng.co.ke/' }];
 let acc = '';
 segs.forEach((s, i) => { acc += '/' + s; crumbs.push({ name: i === segs.length - 1 ? title.split('|')[0].trim() : (SEG[s] || s), item: 'https://atrseng.co.ke' + acc + '/' }); });
 const breadcrumbLd = segs.length ? JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: c.item })) }) : '';
-const allLd = breadcrumbLd ? [breadcrumbLd, ...ld] : ld;
+const allLd = noindex ? ld : breadcrumbLd ? [breadcrumbLd, ...ld] : ld;
 const url = 'https://atrseng.co.ke' + path;
 
 // Google Tag (GA4 / GTM / Google Ads)
@@ -30,6 +30,7 @@ const googleTagId = import.meta.env.PUBLIC_GOOGLE_TAG_ID || import.meta.env.PUBL
 </script>
 <title>{title}</title>
 <meta name="description" content={description} />
+{noindex && <meta name="robots" content="noindex, follow" />}
 <link rel="canonical" href={url} />
 <meta property="og:type" content="website" /><meta property="og:site_name" content="ATRS Engineering Consultants Limited" />
 <meta property="og:title" content={title} /><meta property="og:description" content={description} />
@@ -48,6 +49,20 @@ const googleTagId = import.meta.env.PUBLIC_GOOGLE_TAG_ID || import.meta.env.PUBL
 <main id="main"><slot /></main>
 {showBand && <Fragment set:html={bandHtml} />}
 <Fragment set:html={footHtml} />
-<script src="/assets/site.js?v=2" defer is:inline></script>
+<script is:inline>
+  document.addEventListener('click', function (event) {
+    var link = event.target.closest && event.target.closest('a[href]');
+    if (!link || typeof window.gtag !== 'function') return;
+    var href = link.getAttribute('href') || '';
+    var label = (link.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 80);
+    var eventName = '';
+    if (href.indexOf('/contact') === 0 || href.indexOf('#proposal') === 0) eventName = 'contact_cta_click';
+    else if (href.indexOf('/capability-statement') === 0 || href.indexOf('/capability-statement.pdf') === 0) eventName = 'capability_statement_click';
+    else if (href.indexOf('mailto:') === 0) eventName = 'email_click';
+    else if (href.indexOf('tel:') === 0) eventName = 'phone_click';
+    if (eventName) window.gtag('event', eventName, { link_url: href, link_text: label, page_path: window.location.pathname });
+  });
+</script>
+<script src="/assets/site.js?v=3" defer is:inline></script>
 </body>
 </html>

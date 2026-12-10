@@ -12,13 +12,18 @@ const org = JSON.stringify({
   slogan: 'Transportation Planning and Engineering | Awareness | Traffic | Road Safety',
   description: desc,
   address: { '@type': 'PostalAddress', streetAddress: '7th Floor, The Oval, Westlands', postOfficeBoxNumber: '577-00100', addressLocality: 'Nairobi', addressCountry: 'KE' },
-  sameAs: ['https://www.linkedin.com/company/atrs-engineering-consultants/'],
+  sameAs: ['https://www.linkedin.com/company/atrs-engineering-consultants/', 'https://github.com/Quavyl1'],
   areaServed: ['Kenya', 'Somalia', 'Ghana', 'Ethiopia', 'Egypt', 'Tanzania', 'Rwanda'],
   knowsAbout: ['Transportation planning and engineering', 'Traffic impact assessment', 'Traffic engineering', 'Road safety audit', 'Blackspot studies', 'BRT service planning', 'Transport demand forecasting', 'Road safety awareness campaigns'],
   contactPoint: { '@type': 'ContactPoint', contactType: 'sales', email: 'info@atrseng.co.ke', areaServed: 'KE' },
 });
+const website = JSON.stringify({
+  '@context': 'https://schema.org', '@type': 'WebSite', '@id': 'https://atrseng.co.ke/#website',
+  name: 'ATRS Engineering Consultants Limited', alternateName: ['ATRS Engineering', 'ATRS Kenya'],
+  url: 'https://atrseng.co.ke/', publisher: { '@id': 'https://atrseng.co.ke/#org' }, inLanguage: 'en-KE',
+});
 ---
-<Base title={title} description={desc} path="/" ld={[org]}>
+<Base title={title} description={desc} path="/" ld={[org, website]}>
   <Fragment set:html={main} />
 </Base>
 

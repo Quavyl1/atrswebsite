@@ -158,6 +158,9 @@
       fetch(SB + table, { method: 'POST', headers: { 'apikey': KEY, 'Authorization': 'Bearer ' + KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' }, body: JSON.stringify(data) })
         .then(function (r) {
           if (r.ok) {
+            if (typeof window.gtag === 'function') {
+              window.gtag('event', kind === 'proposal' ? 'generate_lead' : kind === 'capability' ? 'capability_download' : 'newsletter_signup', { form_type: kind, page_path: window.location.pathname });
+            }
             form.reset();
             if (kind === 'proposal') {
               say('Thank you. A lead engineer will reply within 24 hours. If you have ToR or tender documents, please email them to info@atrseng.co.ke.', 'ok');
