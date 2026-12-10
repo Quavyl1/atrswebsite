@@ -499,13 +499,22 @@ export async function researchContent({ url = '', query = '' } = {}) {
     return { mode: 'content', articles: [extractOutline(res.text, res.finalUrl || url)] };
   }
   const { results } = await searchWeb(query, 6);
+  // Region-skewed engines return homonym junk (BRT = a tax board in
+  // Philadelphia). Only outline articles whose title and headings actually
+  // share the query's subject tokens.
+  const GENERIC_Q = new Set(['transport', 'road', 'roads', 'study', 'report', 'kenya', 'county', 'project', 'services', 'service']);
+  const qTokens = [...new Set(query.toLowerCase().split(/[^a-z0-9]+/).filter((t) => t.length >= 4 && !GENERIC_Q.has(t)))];
   const articles = [];
   for (const r of results) {
     const host = hostOf(r.url);
     if (!host || host === OWN_HOST || EXCLUDED_HOSTS.some((h) => host === h || host.endsWith(`.${h}`))) continue;
     try {
       const res = await fetchText(r.url, 10000);
-      if (res.ok && res.text) articles.push(extractOutline(res.text, res.finalUrl || r.url));
+      if (res.ok && res.text) {
+        const outline = extractOutline(res.text, res.finalUrl || r.url);
+        const hay = `${outline.title} ${outline.headings.map((h) => h.text).join(' ')}`.toLowerCase();
+        if (qTokens.filter((t) => hay.includes(t)).length >= 2) articles.push(outline);
+      }
     } catch { /* skip unreachable */ }
     if (articles.length >= 2) break;
     await sleep(200);
