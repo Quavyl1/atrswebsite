@@ -1,0 +1,72 @@
+# ATRS Content Drafting Agent: How It Works
+
+The AI Drafting Agent in Sanity Studio (and the CLI twin in
+`scripts/atrs-content-agent.mjs`) follows an intent-first drafting method
+adapted from `uploads/content-drafting-agent-super-prompt.md` for a transport
+consultancy. The agent only ever creates **drafts**. A human reviews and
+publishes. It never invents facts, prices, authors or results.
+
+## Inputs the agent asks for (and why)
+
+| Input | Why it matters |
+|---|---|
+| Topic / proposed title | Becomes the H1 variation and the slug |
+| Service discipline | Maps the article to a service ("money") page for internal links |
+| Primary keyword | Drives the SEO title, anchors and intent check |
+| Search intent | Informational vs commercial vs transactional framing |
+| Real author byline | Required. The method needs a named human; the agent refuses to run without one |
+| Top Google results (SERP notes) | The agent cannot browse. Paste what the top 10 looks like and what the top 3 lack |
+| Verified facts (one per line) | The only proof the draft may state. Anything missing is flagged `[VERIFY]`, never filled in by guessing |
+| Special context | Corridors, counties, client instructions, pasted into the draft for the editor |
+
+## What every draft contains
+
+1. **In Short** opener: two paragraphs, 80–110 words. Paragraph one stands
+   alone so AI assistants can quote it.
+2. **Statutory and Authority Framework** with the exact-keyword anchor
+   linking to the matching service page.
+3. **Standards at a Glance**: checkable rows (trigger, baseline data,
+   method, approving authority, deliverable).
+4. **Engineering Analysis** with the calculator or guides link.
+5. **Verified Facts and Field Evidence**: your facts, or an explicit
+   `[VERIFY]` placeholder.
+6. **Delivered Project Evidence** linking to a real ATRS project page.
+7. **Practical Recommendations** and a contact CTA.
+8. **Frequently Asked Questions**: four questions, 2–3 sentence answers.
+9. **Sources and Reference Register** (KeNHA, PLUPA, NTSA, HCM, World Bank/AfDB).
+
+Internal links: four distinct anchors, never the same anchor to two URLs.
+
+## The quality gate (computed, not fixed)
+
+Every run scores the actual draft out of 80 across ten checks: no existing
+published page owns the slug (update instead of duplicating), title rule
+(keyword first, colon, one promise, ~58 chars, no year on service guides),
+In Short word count, FAQ count, internal links, verified proof present,
+SERP check recorded, writing-rules scan (no em dashes; banned filler:
+"foundation", "landscape", "ever-evolving", "it's not just…", "here's the
+thing"), meta description under 160 characters, real named author.
+Failed checks show in red in the Studio result panel. Do not publish a
+draft with red items unresolved.
+
+## Distribution snippets
+
+- **LinkedIn**: post body carries no link. Paste the generated
+  "first comment" snippet as the first reply; it holds the URL.
+- **WhatsApp** and **newsletter** snippets keep their links as before.
+
+## Publish log and pacing
+
+Each draft shows a publish log: publish date and a review date 90 days
+later. Judge the first 90 days on Search Console impressions, not clicks,
+and do not re-edit inside the window unless a fact is wrong. Sensible
+pacing for this site: 2–4 reviewed pages a week, edited by hand until you
+would read them yourself.
+
+## Caveats
+
+The source method's numbers come from software/B2B sites and are
+self-reported; treat pacing and the 90-day window as defaults to test on
+our own Search Console data, not guarantees. Clicks are not revenue: if a
+ranking page does not produce enquiries, fix the offer or the keyword
+intent rather than publishing more pages.
