@@ -350,6 +350,157 @@ async function findBacklinkProspects(env) {
   return prospects.slice(0, 12);
 }
 
+// ---------- Topic ideation & content research ----------
+// Topic suggestions come from what is actually ranking for the selected
+// service discipline. Relatable-article research extracts STRUCTURE ONLY
+// (headings, questions, claims to verify) from top articles so our draft
+// can be rewired: same reader questions, fresh original ATRS writing.
+// No prose is copied; extracted claims are flagged for verification.
+
+const SERVICE_SEEDS = {
+  'Traffic Impact Assessment': ['traffic impact assessment Kenya requirements', 'when is a TIA required in Kenya', 'traffic impact assessment process Kenya'],
+  'Road Safety Engineering': ['road safety audit stages', 'blackspot study Kenya roads', 'road safety audit requirements Kenya'],
+  'Transport and Mobility Planning': ['BRT planning African cities', 'sustainable urban mobility plan guide', 'public transport planning Kenya'],
+  'Transport Planning and Engineering': ['transport planning Kenya corridors', 'highway planning study Kenya', 'transport master plan guide'],
+  'Traffic Engineering and Operations': ['traffic surveys turning movement counts', 'junction capacity analysis SIDRA', 'traffic data collection methods'],
+  'Sustainable and Low-Emission Transport': ['electric bus transition Africa', 'low emission transport Kenya', 'transport greenhouse gas emissions inventory'],
+  'Awareness and Behaviour Change': ['road safety awareness campaign effectiveness', 'school road safety programme', 'behaviour change road safety'],
+  'Data, Analytics and Advisory': ['traffic data analytics transport planning', 'axle load survey ESAL analysis', 'transport cost benefit analysis HDM-4'],
+};
+
+function cleanSuggestionTitle(title = '') {
+  let t = stripTags(title).replace(/\s+/g, ' ').trim();
+  // Cut site-name suffixes: "Guide to X | SiteName", "Guide to X - SiteName"
+  const parts = t.split(/\s+[|\-–—]\s+/);
+  if (parts.length > 1 && parts[0].length >= 25) t = parts[0];
+  return t.slice(0, 120);
+}
+
+async function findTopicSuggestions({ service = '', env }) {
+  const seeds = SERVICE_SEEDS[service] || [`${service} Kenya`, `${service} guide`, `${service} how to`];
+  const pool = [];
+  for (const q of seeds) {
+    const { results } = await searchWeb(q, env, 8);
+    for (const r of results) pool.push({ ...r, foundBy: q });
+    await sleep(250);
+  }
+  const seenNorm = new Set();
+  const suggestions = [];
+  for (const r of pool) {
+    const host = hostOf(r.url);
+    if (!host || host === OWN_HOST || EXCLUDED_HOSTS.some((h) => host === h || host.endsWith(`.${h}`))) continue;
+    const title = cleanSuggestionTitle(r.title);
+    if (title.length < 25 || title.length > 115) continue;
+    if (/^(home|welcome|index)\b/i.test(title)) continue;
+    const norm = title.toLowerCase().replace(/[^a-z0-9 ]/g, '').split(/\s+/).slice(0, 4).join(' ');
+    if (seenNorm.has(norm)) continue;
+    seenNorm.add(norm);
+    let score = Math.max(0, scoreCandidate(r.url, r.title));
+    if (/\?|^(how|when|what|why|which)\b/i.test(title)) score += 1;
+    const keyword = title.toLowerCase().replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, ' ').trim().split(' ').slice(0, 6).join(' ');
+    const intent = /cost|price|requirements|process|approval|consultant|company|firm/i.test(title)
+      ? 'Commercial investigation (comparing / commissioning)'
+      : 'Informational (reader wants to learn)';
+    const isAuthority = score >= 4;
+    suggestions.push({
+      topic: title,
+      keyword,
+      intent,
+      score,
+      sourceTitle: title,
+      sourceUrl: r.url,
+      domain: host,
+      angle: isAuthority
+        ? 'State the official rules, then add the worked steps, worked example and ATRS project evidence the official page lacks.'
+        : 'Rewire it: keep the questions readers are searching for, but answer them with Kenyan authority steps, your own structure and ATRS project evidence. Fresh writing, no copied text.',
+    });
+  }
+  return suggestions.sort((a, b) => b.score - a.score).slice(0, 8);
+}
+
+function extractOutline(html = '', sourceUrl = '') {
+  const titleM = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+  const headings = [];
+  const hRe = /<h([1-3])[^>]*>([\s\S]*?)<\/h\1>/gi;
+  let m;
+  while ((m = hRe.exec(html)) && headings.length < 24) {
+    const text = stripTags(m[2]).slice(0, 130);
+    if (text.length >= 4 && !headings.some((h) => h.text === text)) headings.push({ level: Number(m[1]), text });
+  }
+  // Questions: interrogative headings + FAQPage JSON-LD question names
+  const questions = [];
+  for (const h of headings) {
+    if (/\?\s*$/.test(h.text) || /^(how|what|when|why|who|which|can|do|does|is|are)\b/i.test(h.text)) {
+      if (!questions.includes(h.text)) questions.push(h.text);
+    }
+  }
+  const ldRe = /<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi;
+  while ((m = ldRe.exec(html))) {
+    try {
+      const data = JSON.parse(m[1]);
+      const items = Array.isArray(data) ? data : [data];
+      for (const item of items) {
+        if (item && item['@type'] === 'FAQPage' && Array.isArray(item.mainEntity)) {
+          for (const q of item.mainEntity) {
+            if (q && q.name && !questions.includes(q.name)) questions.push(String(q.name).slice(0, 160));
+          }
+        }
+      }
+    } catch { /* malformed JSON-LD is common; ignore */ }
+  }
+  // First sentence under several headings: research notes, not copy.
+  const points = [];
+  const pRe = /<p[^>]*>([\s\S]*?)<\/p>/gi;
+  while ((m = pRe.exec(html)) && points.length < 10) {
+    const text = stripTags(m[1]);
+    if (text.length < 60) continue;
+    const sentence = text.split(/(?<=\.)\s+/)[0].slice(0, 180);
+    if (sentence.length >= 50 && !points.includes(sentence)) points.push(sentence);
+  }
+  // Numeric claims are extracted only as items to verify, never to reuse.
+  const claims = [];
+  const plain = stripTags(html.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<style[\s\S]*?<\/style>/gi, ' '));
+  const claimRe = /[^.!?]*\b(KES|KSh|USD|\$)\s?[\d,]+[^.!?]*[.!?]|[^.!?]*\b\d+(\.\d+)?\s?(%|km|vehicles|days|weeks|months|junctions|trips)[^.!?]*[.!?]/gi;
+  while ((m = claimRe.exec(plain)) && claims.length < 8) {
+    const c = m[0].replace(/\s+/g, ' ').trim().slice(0, 180);
+    if (c.length >= 30 && !claims.includes(c)) claims.push(c);
+  }
+  const wordCount = plain.split(/\s+/).filter(Boolean).length;
+  return {
+    sourceUrl,
+    domain: hostOf(sourceUrl),
+    title: stripTags(titleM ? titleM[1] : '').slice(0, 140),
+    headings,
+    questions: questions.slice(0, 10),
+    points,
+    claimsToVerify: claims,
+    wordCount,
+  };
+}
+
+async function researchContent({ url = '', query = '', env }) {
+  if (url) {
+    const host = hostOf(url);
+    if (!host || host === OWN_HOST) throw new Error('Provide an external article URL (not atrseng.co.ke).');
+    const res = await fetchText(url, 12000);
+    if (!res.ok || !res.text) throw new Error(`Could not fetch that article (HTTP ${res.status}).`);
+    return { mode: 'content', articles: [extractOutline(res.text, res.finalUrl || url)] };
+  }
+  const { results } = await searchWeb(query, env, 6);
+  const articles = [];
+  for (const r of results) {
+    const host = hostOf(r.url);
+    if (!host || host === OWN_HOST || EXCLUDED_HOSTS.some((h) => host === h || host.endsWith(`.${h}`))) continue;
+    try {
+      const res = await fetchText(r.url, 10000);
+      if (res.ok && res.text) articles.push(extractOutline(res.text, res.finalUrl || r.url));
+    } catch { /* skip unreachable */ }
+    if (articles.length >= 2) break;
+    await sleep(200);
+  }
+  return { mode: 'content', articles };
+}
+
 // ---------- Handler ----------
 
 const CORS = {
@@ -368,6 +519,26 @@ export async function onRequestGet(context) {
   const mode = (url.searchParams.get('mode') || 'references').toLowerCase();
   const clean = (v, max = 120) => (v || '').toString().replace(/\s+/g, ' ').trim().slice(0, max);
   try {
+    if (mode === 'topics') {
+      const service = clean(url.searchParams.get('service') || 'Traffic Impact Assessment', 80);
+      const suggestions = await findTopicSuggestions({ service, env: context.env });
+      return Response.json(
+        { mode, generatedAt: new Date().toISOString(), service, suggestions },
+        { headers: { ...CORS, 'Cache-Control': 'public, max-age=1800' } }
+      );
+    }
+    if (mode === 'content') {
+      const targetUrl = clean(url.searchParams.get('url') || '', 400);
+      const query = clean(url.searchParams.get('q') || '', 140);
+      if (!targetUrl && !query) {
+        return Response.json({ error: 'missing_url_or_query', articles: [] }, { status: 200, headers: CORS });
+      }
+      const content = await researchContent({ url: targetUrl, query, env: context.env });
+      return Response.json(
+        { ...content, generatedAt: new Date().toISOString() },
+        { headers: { ...CORS, 'Cache-Control': 'public, max-age=1800' } }
+      );
+    }
     if (mode === 'prospects') {
       const prospects = await findBacklinkProspects(context.env);
       return Response.json(
