@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useClient, definePlugin } from 'sanity';
 
 // All 8 official ATRS Service Disciplines
@@ -77,11 +77,27 @@ const TOPIC_SUGGESTIONS: Record<string, string[]> = {
   ],
 };
 
-// Verified project evidence generated from the website portfolio
-// (src/content/projects) by scripts/build-project-evidence.mjs.
-// The agent cites these facts; it never invents project claims.
+// Verified project evidence for citations. Primary source is the website's
+// own live feed, /project-evidence.json, regenerated from the portfolio on
+// every site build, so new or edited project pages become citable with no
+// manual step and no Studio redeploy. The bundled snapshot below is only an
+// offline fallback (refresh it any time with: npm run evidence).
 import projectEvidenceData from './projectEvidence.json';
 const PROJECT_EVIDENCE: any[] = (projectEvidenceData as any[]) || [];
+const EVIDENCE_FEED_URL = 'https://atrseng.co.ke/project-evidence.json';
+
+async function fetchSiteEvidence(): Promise<any[]> {
+  try {
+    const res = await fetch(EVIDENCE_FEED_URL, { cache: 'no-store' });
+    if (res.ok) {
+      const data = await res.json();
+      if (data && Array.isArray(data.projects) && data.projects.length) return data.projects;
+    }
+  } catch (feedErr) {
+    // fall through to the bundled snapshot
+  }
+  return PROJECT_EVIDENCE;
+}
 
 const SERVICE_TOKENS: Record<string, string[]> = {
   'Traffic Impact Assessment': ['tia', 'traffic impact', 'access', 'development'],
@@ -185,6 +201,15 @@ export function AgentToolComponent() {
   const [searchIntent, setSearchIntent] = useState('Commercial investigation (comparing / commissioning)');
   const [serpNotes, setSerpNotes] = useState('');
   const [verifiedFacts, setVerifiedFacts] = useState('');
+
+  // Live portfolio evidence for the form preview (refreshes itself from the
+  // website feed; bundled snapshot until the fetch returns).
+  const [evidencePoolState, setEvidencePoolState] = useState<any[]>(PROJECT_EVIDENCE);
+  useEffect(() => {
+    let active = true;
+    fetchSiteEvidence().then((ev) => { if (active && ev && ev.length) setEvidencePoolState(ev); });
+    return () => { active = false; };
+  }, []);
 
   const [isGenerating, setIsGenerating] = useState(false);
   const [createdDraft, setCreatedDraft] = useState<any>(null);
@@ -364,7 +389,8 @@ Nairobi, Kenya - info@atrseng.co.ke`;
         order: typeof x.order === 'number' ? x.order : 99, filters: x.filters || [],
         tags: x.tags || [], summary: x.summary || '', scope: x.scope || [],
       }));
-      const evidencePool = [...liveMapped, ...PROJECT_EVIDENCE.filter((e: any) => !liveMapped.some((l: any) => l.slug === e.slug))];
+      const siteEvidence = await fetchSiteEvidence();
+      const evidencePool = [...liveMapped, ...siteEvidence.filter((e: any) => !liveMapped.some((l: any) => l.slug === e.slug))];
       const matchedProjects = matchProjects(service, topic, computedKeyword, evidencePool, 3);
       const projectFacts = matchedProjects.map(factForProject);
       if (matchedProjects.length) {
@@ -730,7 +756,7 @@ Nairobi, Kenya - info@atrseng.co.ke`;
         </div>
 
         {(() => {
-          const preview = matchProjects(service, topic, primaryKeyword, PROJECT_EVIDENCE, 3);
+          const preview = matchProjects(service, topic, primaryKeyword, evidencePoolState, 3);
           return (
             <div style={{ background: '#FFFBEB', border: '1px dashed #F59E0B', borderRadius: '8px', padding: '12px 16px' }}>
               <span style={{ fontSize: '0.78rem', fontWeight: 700, textTransform: 'uppercase', color: '#92400E', display: 'block', marginBottom: '6px' }}>

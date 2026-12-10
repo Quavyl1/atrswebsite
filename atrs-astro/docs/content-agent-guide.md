@@ -41,19 +41,26 @@ Internal links: four distinct anchors, never the same anchor to two URLs.
 
 ## Where the verified facts come from
 
-`scripts/build-project-evidence.mjs` converts the website portfolio
-(`src/content/projects/*.mdoc`) into `src/sanity/tools/projectEvidence.json`:
-client, location, period, scope outcomes and the delivery basis for all 13
-projects. On every run the agent scores that evidence against the draft's
-service discipline, topic and keyword, and cites the best three matches in
-the Verified Facts section, each with a link to its project page. The form
-shows a live preview of what will be cited before you generate.
+The website publishes a live evidence feed at
+`atrseng.co.ke/project-evidence.json`, regenerated from the portfolio
+(`src/content/projects`) on every site build: client, location, period,
+scope outcomes and the delivery basis for every project. On every run the
+agent fetches that feed, scores the evidence against the draft's service
+discipline, topic and keyword, and cites the best three matches in the
+Verified Facts section, each with a link to its project page. The form
+shows a live preview of what will be cited before you generate. Projects
+managed in Sanity are merged in live as well.
+
+This is fully self-sustaining: add or edit a project page, let the site
+deploy as usual, and the next draft the agent writes can already cite it.
+No evidence script to run and no Studio redeploy. A bundled snapshot
+(`src/sanity/tools/projectEvidence.json`, refreshed with `npm run evidence`)
+is used only if the feed cannot be reached.
 
 Honesty rule: projects flagged `keyPersonnel` are experience of ATRS key
 personnel in previous roles, and the agent phrases them that way ("ATRS key
 personnel contributed… within a team led by…"). Only direct contracts are
-written as "ATRS delivered…". If you add or edit a project page, re-run
-`npm run evidence` and redeploy the Studio so future drafts cite it.
+written as "ATRS delivered…".
 
 ## The quality gate (computed, not fixed)
 

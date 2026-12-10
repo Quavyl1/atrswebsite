@@ -327,7 +327,19 @@ async function runAgent(blueprintKey = 'petrol-station-tia') {
   const STOP = new Set(['and', 'the', 'for', 'with', 'how', 'what', 'when', 'why', 'who', 'into', 'from', 'that', 'this', 'are', 'our', 'your']);
   let evidenceFacts = [];
   try {
-    const pool = JSON.parse(fs.readFileSync(new URL('../src/sanity/tools/projectEvidence.json', import.meta.url), 'utf-8'));
+    // Primary source: the website's live evidence feed (rebuilt on every
+    // site deploy). Bundled snapshot is only an offline fallback.
+    let pool = [];
+    try {
+      const res = await fetch('https://atrseng.co.ke/project-evidence.json');
+      if (res.ok) {
+        const data = await res.json();
+        if (data && Array.isArray(data.projects) && data.projects.length) pool = data.projects;
+      }
+    } catch (feedErr) { /* use snapshot below */ }
+    if (!pool.length) {
+      pool = JSON.parse(fs.readFileSync(new URL('../src/sanity/tools/projectEvidence.json', import.meta.url), 'utf-8'));
+    }
     const svcTokens = SERVICE_TOKENS[bp.topic] || [];
     const otherTokens = `${bp.title} ${kwPhrase}`.toLowerCase().split(/[^a-z0-9]+/).filter((t, i, arr) => t.length > 2 && !STOP.has(t) && arr.indexOf(t) === i);
     const matched = pool.map((e) => {

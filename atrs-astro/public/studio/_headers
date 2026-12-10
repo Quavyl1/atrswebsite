@@ -5,6 +5,10 @@
   X-Frame-Options: SAMEORIGIN
   Strict-Transport-Security: max-age=31536000; includeSubDomains
 
+/project-evidence.json
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300
+
 /assets/*
   Cache-Control: public, max-age=86400
 
