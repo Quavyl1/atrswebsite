@@ -19,6 +19,7 @@ try {
       "image": image.asset->url,
       "imageAlt": image.alt,
       "author": coalesce(author->name, authorName, "ATRS Engineering"),
+      "authorAvatar": author->avatar.asset->url,
       body
     }
   `);
@@ -58,6 +59,7 @@ const localArticles = await Promise.all(
       image: a.data.image,
       imageAlt: a.data.imageAlt,
       author: 'ATRS Engineering',
+      authorAvatar: null,
       readingTime: readMin,
     };
   })

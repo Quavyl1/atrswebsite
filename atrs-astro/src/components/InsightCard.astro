@@ -1,30 +1,43 @@
 ---
-// Compact article card used in the topic-grouped Insights grids.
-// Small by design so the listing scales as the article catalogue grows.
+// Editorial article card (Shukran-style): flat, no box — large rounded image,
+// author byline with avatar, bold title and grey excerpt. Used in the
+// topic-grouped Insights grids; compact enough to scale as articles pile up.
 const { a } = Astro.props;
 const href = `/insights/${a.slug}/`;
-const dateLabel = (a.date instanceof Date ? a.date : new Date(a.date)).toLocaleDateString('en-GB', {
-  day: 'numeric', month: 'short', year: 'numeric',
-});
+const d = a.date instanceof Date ? a.date : new Date(a.date);
+const dateLabel = `${d.toLocaleDateString('en-GB', { weekday: 'short' })} ${String(d.getDate()).padStart(2, '0')} ${d.toLocaleDateString('en-GB', { month: 'short' })}, ${d.getFullYear()}`;
+const initials = (a.author || 'ATRS Engineering')
+  .split(/\s+/)
+  .map((w: string) => w[0])
+  .filter(Boolean)
+  .slice(0, 2)
+  .join('')
+  .toUpperCase();
 const searchText = `${a.title} ${a.excerpt || ''} ${a.topicLabel || ''} ${a.serviceOffering || ''} ${a.author || ''}`.toLowerCase();
 ---
-<article
-  class={`card mini-card article-card${a.featured ? ' is-featured-article' : ''}`}
-  data-topic={a.topicKey}
-  data-search={searchText}
->
+<article class="post-card article-card" data-topic={a.topicKey} data-search={searchText}>
   {a.image
-    ? <a class="card-media mini-media" href={href} tabindex="-1" aria-hidden="true"><img src={a.image} alt="" width="640" height="400" loading="lazy" /></a>
-    : <div class="card-media mini-media" aria-hidden="true"><span>ATRS Insights</span></div>}
-  <div class="mini-top">
-    <span class="chip mini-chip">{a.topicLabel}</span>
-    {a.featured && <span class="chip mini-chip pin">📌 Featured</span>}
+    ? (
+      <a class="post-media" href={href} tabindex="-1" aria-hidden="true">
+        <img src={a.image} alt="" width="800" height="500" loading="lazy" />
+        {a.featured && <span class="post-pin">📌 Featured</span>}
+      </a>
+    )
+    : (
+      <div class="post-media post-media-empty" aria-hidden="true">
+        <span>ATRS Insights</span>
+        {a.featured && <span class="post-pin">📌 Featured</span>}
+      </div>
+    )}
+  <div class="post-byline">
+    {a.authorAvatar
+      ? <img class="post-avatar" src={a.authorAvatar} alt="" width="44" height="44" loading="lazy" />
+      : <span class="post-avatar post-initials" aria-hidden="true">{initials}</span>}
+    <div>
+      <p class="post-author">{a.author}</p>
+      <p class="post-date">{dateLabel} &middot; {a.readingTime} min read</p>
+    </div>
   </div>
-  <h3><a href={href}>{a.title}</a></h3>
-  <p class="mini-excerpt">{a.excerpt}</p>
-  <div class="mini-meta">
-    <span class="small">{dateLabel} &bull; {a.readingTime} min read</span>
-    <a class="mini-read" href={href}>Read <span aria-hidden="true">&rarr;</span></a>
-  </div>
-  <span class="small mini-author">{a.author}</span>
+  <h3 class="post-title"><a href={href}>{a.title}</a></h3>
+  <p class="post-excerpt">{a.excerpt}</p>
 </article>
