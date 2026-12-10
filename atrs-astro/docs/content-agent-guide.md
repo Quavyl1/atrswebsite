@@ -92,6 +92,27 @@ brave.com/search/api) under Cloudflare Pages → the atrseng project →
 Settings → Environment variables (Production), then redeploy the Pages
 project. The endpoint picks the key up automatically.
 
+## Automatic keyword, publication type and SERP brief
+
+Type a title, then click **Auto-fill Keyword, Publication Type & Top
+Google Results** in the Studio form. The agent:
+
+1. **Selects the publication type from the title's language** (rules and
+   requirements → Policy and regulatory analysis; how-to and stages →
+   Practical engineering guide; what/when questions → Explainer; delivered
+   project stories → Case study; and so on). If the live SERP is dominated
+   by guides or authority pages, that can refine the choice.
+2. **Researches the primary keyword** from phrases in the titles that are
+   actually ranking (discipline phrases only; generic words cannot win),
+   falling back to the discipline's proven seed keywords.
+3. **Writes field J for you**: what the top Google results look like —
+   page types winning, how many titles use the exact keyword (zero is an
+   opening for an exact keyword-first title), PDF/video features to match,
+   and the top five results with domains.
+
+Everything stays editable; check the keyword makes sense before
+generating. CLI equivalent: `node scripts/atrs-content-agent.mjs --analyze "Your title" "Service Discipline"`.
+
 ## Topic suggestions and rewiring relatable articles
 
 The agent no longer waits for a human to invent the topic. In the Studio

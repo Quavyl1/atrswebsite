@@ -146,6 +146,23 @@ function factForProject(e: any): { text: string; title: string; url: string } {
   };
 }
 
+// Publication type auto-detection from the article title. Ordered rules:
+// regulatory language first, then how-to, case study, explainers, and so on.
+function computedKeywordFallback(title: string): string {
+  return (title || '').split(' ').slice(0, 4).join(' ').toLowerCase();
+}
+
+function autoPubType(title: string): { type: string; reason: string } {
+  const t = (title || '').toLowerCase();
+  if (/case study|lessons from|how we delivered|what we learned|delivered:/.test(t)) return { type: 'Case study', reason: 'title signals a delivered-project story' };
+  if (/regulation|regulations|\bact\b|guideline|guidelines|requirement|requirements|approval|approvals|compliance|policy|statutory|permit|clearance/.test(t)) return { type: 'Policy and regulatory analysis', reason: 'title is about rules, requirements or approvals' };
+  if (/how to|step-by-step|step by step|checklist|practical guide|process for|stages of|steps to/.test(t)) return { type: 'Practical engineering guide', reason: 'title promises a how-to or staged process' };
+  if (/trend|trends|future|outlook|industry|market|investment|growth|transition/.test(t)) return { type: 'Industry analysis', reason: 'title is about sector direction or change' };
+  if (/research|findings|survey data|data analysis|study of|evidence from|audit stages|stages of a/.test(t)) return { type: 'Research article', reason: 'title is evidence or findings led' };
+  if (/what is|what are|explained|introduction|basics|meaning|when does|when is|when do|involved|involves/.test(t)) return { type: 'Explainer', reason: 'title asks a what/when question a newcomer would search' };
+  return { type: 'Technical insight', reason: 'default for a specialist technical topic' };
+}
+
 function randKey() {
   return Math.random().toString(36).substring(2, 10);
 }
@@ -205,6 +222,8 @@ export function AgentToolComponent() {
   const [prospects, setProspects] = useState<any[] | null>(null);
   const [prospectsLoading, setProspectsLoading] = useState(false);
 
+  const [analyzing, setAnalyzing] = useState(false);
+  const [analyzeStatus, setAnalyzeStatus] = useState('');
   const [topicSuggestions, setTopicSuggestions] = useState<any[] | null>(null);
   const [topicsLoading, setTopicsLoading] = useState(false);
   const [relatableUrl, setRelatableUrl] = useState('');
@@ -229,8 +248,50 @@ export function AgentToolComponent() {
     setTopic(sugg.topic);
     setPrimaryKeyword(sugg.keyword || '');
     if (sugg.intent) setSearchIntent(sugg.intent);
+    setPubType(autoPubType(sugg.topic).type);
     setRelatableUrl(sugg.sourceUrl || '');
     setSerpNotes(`Web research: relatable source "${sugg.sourceTitle}" on ${sugg.domain} (${sugg.sourceUrl}). Angle: ${sugg.angle}`);
+  };
+
+  // One-click research auto-fill: publication type from the title, primary
+  // keyword mined from what actually ranks, and the "Top Google Results"
+  // brief written by the research endpoint. Everything stays editable.
+  const handleAnalyze = async () => {
+    if (!topic.trim()) {
+      setErrorMsg('Enter an article topic first, then run the research auto-fill.');
+      return;
+    }
+    setErrorMsg('');
+    const local = autoPubType(topic);
+    let usedType = local.type;
+    setPubType(local.type);
+    setAnalyzing(true);
+    setAnalyzeStatus('Researching keyword, publication type and top Google results...');
+    try {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 50000);
+      const res = await fetch(
+        `https://atrseng.co.ke/api/research?mode=analyze&title=${encodeURIComponent(topic)}&service=${encodeURIComponent(service)}`,
+        { signal: ctrl.signal }
+      );
+      clearTimeout(timer);
+      if (!res.ok) throw new Error('endpoint');
+      const data = await res.json();
+      if (data.primaryKeyword) setPrimaryKeyword(data.primaryKeyword);
+      if (data.serpNote) setSerpNotes(data.serpNote);
+      if (data.suggestedPubType && local.type === 'Technical insight') {
+        usedType = data.suggestedPubType;
+        setPubType(data.suggestedPubType);
+      }
+      const serp = data.serp || {};
+      setAnalyzeStatus(
+        `Auto-filled: keyword "${data.primaryKeyword || computedKeywordFallback(topic)}" · publication type "${usedType}" (${local.reason}) · SERP: ${(serp.results || []).length} relevant results, ${serp.exactKeywordTitles || 0} exact-keyword titles. Review and edit freely below.`
+      );
+    } catch (err) {
+      setAnalyzeStatus(`Publication type auto-detected: "${usedType}" (${local.reason}). Web research was unavailable, so keyword and SERP fields were not auto-filled.`);
+    } finally {
+      setAnalyzing(false);
+    }
   };
 
   // Backlink prospects come from the website's research endpoint
@@ -870,6 +931,23 @@ Nairobi, Kenya - info@atrseng.co.ke`;
               ))}
             </div>
           </div>
+        </div>
+
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+          <button
+            type="button"
+            onClick={handleAnalyze}
+            disabled={analyzing}
+            style={{ alignSelf: 'flex-start', padding: '8px 18px', background: analyzing ? '#94A3B8' : '#14202E', color: '#FFF', border: 'none', borderRadius: '999px', fontWeight: 700, fontSize: '0.85rem', cursor: analyzing ? 'not-allowed' : 'pointer' }}
+          >
+            {analyzing ? 'Researching...' : '🔍 Auto-fill Keyword, Publication Type & Top Google Results'}
+          </button>
+          {analyzeStatus && <p style={{ margin: 0, fontSize: '0.8rem', color: '#475569' }}>{analyzeStatus}</p>}
+          {!analyzeStatus && (
+            <p style={{ margin: 0, fontSize: '0.78rem', color: '#64748B' }}>
+              The agent reads the title, picks the publication type automatically, mines the primary keyword from pages actually ranking, and writes the "What the Top Google Results Look Like" brief (field J) for you.
+            </p>
+          )}
         </div>
 
         {/* Web-researched topic suggestions, driven by the service below */}

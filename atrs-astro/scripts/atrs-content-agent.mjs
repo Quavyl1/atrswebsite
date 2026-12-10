@@ -501,7 +501,19 @@ async function runAgent(blueprintKey = 'petrol-station-tia') {
 // Check CLI arguments
 const chosen = process.argv[2] || 'petrol-station-tia';
 
-if (chosen === '--topics') {
+if (chosen === '--analyze') {
+  // Keyword + SERP + publication-type research for a proposed title.
+  const { analyzeTopic } = await import('./lib/web-research.mjs');
+  const title = process.argv[3] || '';
+  const service = process.argv[4] || 'Traffic Impact Assessment';
+  if (!title) { console.error('Usage: --analyze "Article title" "Service Discipline"'); process.exit(1); }
+  console.log(`\nAnalysing: "${title}" (${service}) ...\n`);
+  const a = await analyzeTopic({ title, service });
+  console.log(`Primary keyword: ${a.primaryKeyword}`);
+  console.log(`Alternatives: ${a.keywordSuggestions.map((k) => k.keyword).join(' | ')}`);
+  console.log(`SERP type signal: ${a.suggestedPubType || 'none (use title-based detection)'}`);
+  console.log(`\n${a.serpNote}`);
+} else if (chosen === '--topics') {
   // Topic ideation from web research for a service discipline.
   const { findTopicSuggestions } = await import('./lib/web-research.mjs');
   const service = process.argv[3] || 'Traffic Impact Assessment';

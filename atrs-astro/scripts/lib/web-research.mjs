@@ -522,6 +522,118 @@ export async function researchContent({ url = '', query = '' } = {}) {
   return { mode: 'content', articles };
 }
 
+// ---------- Job 4: title analysis (keyword, SERP, type signal) ----------
+
+function classifyResult(r) {
+  const host = hostOf(r.url);
+  const t = `${r.title} ${r.url}`.toLowerCase();
+  if (/\.pdf($|\?)/i.test(r.url)) return 'PDF document';
+  if (host.includes('youtube') || host.includes('vimeo')) return 'Video';
+  if (host.endsWith('.go.ke') || AUTHORITY_HOSTS.some((h) => host === h || host.endsWith(`.${h}`))) return 'Authority page';
+  if (/(news|nation|daily|standardmedia|press)/.test(host) || /announces|launches|unveils|says today/i.test(r.title)) return 'News';
+  if (/guideline|guidelines|manual|standard|how to|guide|checklist|requirements|process/i.test(t)) return 'Guide';
+  if (/(consult|engineering|solutions|group|associates)/.test(host)) return 'Firm/service page';
+  return 'Article';
+}
+
+function extractKeywordSuggestions(titles, service) {
+  const STOP = new Set(['and', 'the', 'for', 'with', 'how', 'what', 'when', 'why', 'who', 'into', 'from', 'that', 'this', 'are', 'our', 'your', 'you', 'can', 'all', 'guide', 'guides']);
+  const GENERIC_K = new Set(['transport', 'traffic', 'road', 'roads', 'county', 'project', 'services', 'service']);
+  const WEAK_K = new Set(['stages', 'stage', 'process', 'required', 'using', 'used', 'use']);
+  const svcTokens = [...new Set(`${service} ${(SERVICE_SEEDS[service] || []).join(' ')}`.toLowerCase().split(/[^a-z0-9]+/).filter((t) => t.length >= 4 && !STOP.has(t) && !GENERIC_K.has(t)))];
+  const counts = new Map();
+  for (const title of titles) {
+    const words = title.toLowerCase().replace(/[^a-z0-9 ]/g, '').split(/\s+/).filter((w) => w.length > 2 && !STOP.has(w));
+    for (let n = 2; n <= 4; n++) {
+      for (let i = 0; i + n <= words.length; i++) {
+        const phrase = words.slice(i, i + n).join(' ');
+        if (!svcTokens.some((t) => phrase.includes(t) && !WEAK_K.has(t)) && !phrase.includes('kenya')) continue;
+        const entry = counts.get(phrase) || { keyword: phrase, mentions: 0 };
+        entry.mentions += 1 + (n - 2) * 0.25 + (phrase.includes('kenya') ? 0.75 : 0);
+        counts.set(phrase, entry);
+      }
+    }
+  }
+  return [...counts.values()]
+    .filter((k) => k.mentions >= 1.5)
+    .sort((a, b) => b.mentions - a.mentions)
+    .slice(0, 6)
+    .map((k) => ({ keyword: k.keyword, mentions: Math.round(k.mentions * 10) / 10 }));
+}
+
+export async function analyzeTopic({ title = '', service = '' } = {}) {
+  const cleanTitle = title.replace(/\s+/g, ' ').trim().replace(/\?+$/, '');
+  const STOPQ = new Set(['when', 'does', 'what', 'how', 'why', 'which', 'who', 'can', 'should', 'the', 'a', 'an', 'in', 'on', 'for', 'to', 'of', 'and', 'is', 'are', 'do']);
+  const coreWords = cleanTitle.toLowerCase().replace(/[^a-z0-9 ]/g, '').split(/\s+/).filter((w) => w.length > 2 && !STOPQ.has(w));
+  const coreQuery = coreWords.slice(0, 7).join(' ');
+  const queries = [...new Set([coreQuery, ...((SERVICE_SEEDS[service] || [`${service} Kenya`]).slice(0, 2))])];
+  const seen = new Set();
+  const pooled = [];
+  for (const q of queries) {
+    const { results } = await searchWeb(q, 8);
+    for (const r of results) {
+      if (!r.url || seen.has(r.url)) continue;
+      const host = hostOf(r.url);
+      if (!host || host === OWN_HOST || EXCLUDED_HOSTS.some((h) => host === h || host.endsWith(`.${h}`))) continue;
+      seen.add(r.url);
+      pooled.push(r);
+    }
+    await sleep(250);
+  }
+  const perDomain = new Map();
+  const topResults = [];
+  for (const r of pooled) {
+    const host = hostOf(r.url);
+    const n = perDomain.get(host) || 0;
+    if (n >= 2) continue;
+    perDomain.set(host, n + 1);
+    topResults.push({ position: topResults.length + 1, title: cleanSuggestionTitle(r.title) || r.title, url: r.url, domain: host, type: classifyResult(r) });
+    if (topResults.length >= 10) break;
+  }
+  const relTokens = [...new Set(`${service} ${(SERVICE_SEEDS[service] || []).join(' ')}`.toLowerCase().split(/[^a-z0-9]+/).filter((t) => t.length >= 4 && !STOPQ.has(t) && !['transport', 'traffic', 'road', 'roads', 'county', 'project', 'services', 'service', 'development'].includes(t)))];
+  const WEAK_R = new Set(['stages', 'stage', 'process', 'required', 'using', 'used', 'use']);
+  const serpResults = topResults.filter((r) => {
+    const hay = `${r.title} ${r.url}`.toLowerCase();
+    const hits = relTokens.filter((t) => hay.includes(t));
+    return hits.some((t) => !WEAK_R.has(t)) || hits.length >= 2;
+  });
+  const droppedCount = topResults.length - serpResults.length;
+
+  let keywordSuggestions = extractKeywordSuggestions(serpResults.map((r) => r.title), service);
+  if (!keywordSuggestions.length) {
+    keywordSuggestions = (SERVICE_SEEDS[service] || [`${service} Kenya`]).slice(0, 3).map((k) => ({ keyword: k.toLowerCase(), mentions: 0 }));
+  }
+  const seedKeyword = (SERVICE_SEEDS[service] || [])[0] || '';
+  const primaryKeyword = (keywordSuggestions[0] && keywordSuggestions[0].keyword)
+    || seedKeyword.toLowerCase()
+    || cleanTitle.toLowerCase().replace(/[^a-z0-9 ]/g, '').split(/\s+/).slice(0, 6).join(' ');
+  const kwWords = primaryKeyword.split(/\s+/).filter((w) => w.length > 2);
+  const exactKeywordTitles = serpResults.filter((r) => {
+    const t = r.title.toLowerCase();
+    return kwWords.length > 0 && kwWords.every((w) => t.includes(w));
+  }).length;
+  const types = {};
+  for (const r of serpResults) types[r.type] = (types[r.type] || 0) + 1;
+  const typeSummary = Object.entries(types).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${v} ${k.toLowerCase()}${v > 1 ? 's' : ''}`).join(', ');
+  const pdfCount = serpResults.filter((r) => r.type === 'PDF document').length;
+  const videoCount = serpResults.filter((r) => r.type === 'Video').length;
+  const today = new Date().toISOString().slice(0, 10);
+  const serpNote = [
+    `Web research SERP check for "${cleanTitle}" (${today}), via ATRS web research.`,
+    serpResults.length
+      ? `Top ${serpResults.length} relevant results reviewed (${droppedCount} off-topic results discarded). Page types winning: ${typeSummary || 'mixed'}. ${exactKeywordTitles} of ${serpResults.length} titles contain the exact keyword "${primaryKeyword}"${exactKeywordTitles === 0 ? ' — an exact keyword-first title is an opening' : ''}. Non-text features to match or beat: ${pdfCount} PDF(s), ${videoCount} video(s).`
+      : 'Search returned no usable relevant results this run (region-limited without an API key); check the top 10 manually before publishing.',
+    ...serpResults.slice(0, 5).map((r) => `${r.position}. ${r.title} (${r.domain}, ${r.type})`),
+    'Gap to exploit: answer first in plain language, cite Kenyan authority steps, and add ATRS project evidence the ranking pages lack.',
+  ].join('\n');
+  const suggestedPubType = (types['Guide'] || 0) >= 3
+    ? 'Practical engineering guide'
+    : (types['Authority page'] || 0) >= 3
+    ? 'Policy and regulatory analysis'
+    : null;
+  return { primaryKeyword, keywordSuggestions, serp: { query: cleanTitle, results: serpResults, dropped: droppedCount, exactKeywordTitles, types }, serpNote, suggestedPubType };
+}
+
 // ---------- Job 2: backlink prospects ----------
 
 export async function findBacklinkProspects() {
