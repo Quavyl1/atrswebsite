@@ -543,6 +543,106 @@ async function researchContent({ url = '', query = '', env }) {
   return { mode: 'content', articles };
 }
 
+// ---------- Title analysis: keyword, SERP, publication type ----------
+
+function classifyResult(r) {
+  const host = hostOf(r.url);
+  const t = `${r.title} ${r.url}`.toLowerCase();
+  if (/\.pdf($|\?)/i.test(r.url)) return 'PDF document';
+  if (host.includes('youtube') || host.includes('vimeo')) return 'Video';
+  if (host.endsWith('.go.ke') || AUTHORITY_HOSTS.some((h) => host === h || host.endsWith(`.${h}`))) return 'Authority page';
+  if (/(news|nation|daily|standardmedia|press)/.test(host) || /announces|launches|unveils|says today/i.test(r.title)) return 'News';
+  if (/guideline|guidelines|manual|standard|how to|guide|checklist|requirements|process/i.test(t)) return 'Guide';
+  if (/(consult|engineering|solutions|group|associates)/.test(host)) return 'Firm/service page';
+  return 'Article';
+}
+
+function extractKeywordSuggestions(titles, service) {
+  const STOP = new Set(['and', 'the', 'for', 'with', 'how', 'what', 'when', 'why', 'who', 'into', 'from', 'that', 'this', 'are', 'our', 'your', 'you', 'can', 'all', 'guide', 'guides']);
+  const svcTokens = [...new Set(`${service} ${(SERVICE_SEEDS[service] || []).join(' ')}`.toLowerCase().split(/[^a-z0-9]+/).filter((t) => t.length >= 4 && !STOP.has(t)))];
+  const counts = new Map();
+  for (const title of titles) {
+    const words = title.toLowerCase().replace(/[^a-z0-9 ]/g, '').split(/\s+/).filter((w) => w.length > 2 && !STOP.has(w));
+    for (let n = 2; n <= 4; n++) {
+      for (let i = 0; i + n <= words.length; i++) {
+        const phrase = words.slice(i, i + n).join(' ');
+        if (!svcTokens.some((t) => phrase.includes(t))) continue;
+        const entry = counts.get(phrase) || { keyword: phrase, mentions: 0 };
+        entry.mentions += 1 + (n - 2) * 0.25;
+        counts.set(phrase, entry);
+      }
+    }
+  }
+  return [...counts.values()]
+    .filter((k) => k.mentions >= 1.5)
+    .sort((a, b) => b.mentions - a.mentions)
+    .slice(0, 6)
+    .map((k) => ({ keyword: k.keyword, mentions: Math.round(k.mentions * 10) / 10 }));
+}
+
+async function analyzeTopic({ title = '', service = '', env }) {
+  const cleanTitle = title.replace(/\s+/g, ' ').trim().replace(/\?+$/, '');
+  const queries = [cleanTitle, ...((SERVICE_SEEDS[service] || [`${service} Kenya`]).slice(0, 2))];
+  const seen = new Set();
+  const pooled = [];
+  for (const q of queries) {
+    const { results } = await searchWeb(q, env, 8);
+    for (const r of results) {
+      if (!r.url || seen.has(r.url)) continue;
+      const host = hostOf(r.url);
+      if (!host || host === OWN_HOST || EXCLUDED_HOSTS.some((h) => host === h || host.endsWith(`.${h}`))) continue;
+      seen.add(r.url);
+      pooled.push(r);
+    }
+    await sleep(250);
+  }
+  const perDomain = new Map();
+  const topResults = [];
+  for (const r of pooled) {
+    const host = hostOf(r.url);
+    const n = perDomain.get(host) || 0;
+    if (n >= 2) continue;
+    perDomain.set(host, n + 1);
+    topResults.push({ position: topResults.length + 1, title: cleanSuggestionTitle(r.title) || r.title, url: r.url, domain: host, type: classifyResult(r) });
+    if (topResults.length >= 10) break;
+  }
+
+  const keywordSuggestions = extractKeywordSuggestions(topResults.map((r) => r.title), service);
+  const seedKeyword = (SERVICE_SEEDS[service] || [])[0] || '';
+  const primaryKeyword = (keywordSuggestions[0] && keywordSuggestions[0].keyword)
+    || seedKeyword.toLowerCase()
+    || cleanTitle.toLowerCase().replace(/[^a-z0-9 ]/g, '').split(/\s+/).slice(0, 6).join(' ');
+  const kwWords = primaryKeyword.split(/\s+/).filter((w) => w.length > 2);
+  const exactKeywordTitles = topResults.filter((r) => {
+    const t = r.title.toLowerCase();
+    return kwWords.length > 0 && kwWords.every((w) => t.includes(w));
+  }).length;
+
+  const types = {};
+  for (const r of topResults) types[r.type] = (types[r.type] || 0) + 1;
+  const typeSummary = Object.entries(types).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${v} ${k.toLowerCase()}${v > 1 ? 's' : ''}`).join(', ');
+  const pdfCount = topResults.filter((r) => r.type === 'PDF document').length;
+  const videoCount = topResults.filter((r) => r.type === 'Video').length;
+
+  const today = new Date().toISOString().slice(0, 10);
+  const serpNote = [
+    `Web research SERP check for "${cleanTitle}" (${today}), via atrseng.co.ke research endpoint.`,
+    topResults.length
+      ? `Top ${topResults.length} results reviewed. Page types winning: ${typeSummary || 'mixed'}. ${exactKeywordTitles} of ${topResults.length} titles contain the exact keyword "${primaryKeyword}"${exactKeywordTitles === 0 ? ' — an exact keyword-first title is an opening' : ''}. Non-text features to match or beat: ${pdfCount} PDF(s), ${videoCount} video(s).`
+      : 'Search returned no usable results this run (region-limited without an API key); check the top 10 manually before publishing.',
+    ...topResults.slice(0, 5).map((r) => `${r.position}. ${r.title} (${r.domain}, ${r.type})`),
+    'Gap to exploit: answer first in plain language, cite Kenyan authority steps, and add ATRS project evidence the ranking pages lack.',
+  ].join('\n');
+
+  const suggestedPubType = (types['Guide'] || 0) >= 3
+    ? 'Practical engineering guide'
+    : (types['Authority page'] || 0) >= 3
+    ? 'Policy and regulatory analysis'
+    : null;
+
+  return { primaryKeyword, keywordSuggestions, serp: { query: cleanTitle, results: topResults, exactKeywordTitles, types }, serpNote, suggestedPubType };
+}
+
 // ---------- Handler ----------
 
 const CORS = {
@@ -561,6 +661,18 @@ export async function onRequestGet(context) {
   const mode = (url.searchParams.get('mode') || 'references').toLowerCase();
   const clean = (v, max = 120) => (v || '').toString().replace(/\s+/g, ' ').trim().slice(0, max);
   try {
+    if (mode === 'analyze') {
+      const title = clean(url.searchParams.get('title') || '', 160);
+      const service = clean(url.searchParams.get('service') || 'Traffic Impact Assessment', 80);
+      if (!title) {
+        return Response.json({ error: 'missing_title' }, { status: 200, headers: CORS });
+      }
+      const analysis = await analyzeTopic({ title, service, env: context.env });
+      return Response.json(
+        { mode, generatedAt: new Date().toISOString(), ...analysis },
+        { headers: { ...CORS, 'Cache-Control': 'public, max-age=1800' } }
+      );
+    }
     if (mode === 'topics') {
       const service = clean(url.searchParams.get('service') || 'Traffic Impact Assessment', 80);
       const suggestions = await findTopicSuggestions({ service, env: context.env });
