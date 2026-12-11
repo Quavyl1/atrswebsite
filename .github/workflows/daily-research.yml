@@ -1,0 +1,44 @@
+name: Daily Research (08:00 Nairobi)
+
+# Rebuild of the n8n "Daily Research and Blog Draft Generator" in our own
+# stack: Google News RSS -> dedupe/score -> topic pitches -> feed for the
+# Sanity drafting agent. Outputs are committed back to the repo, which
+# triggers the normal Cloudflare Pages deploy, so the Studio agent sees
+# fresh pitches the same morning. No n8n, no extra hosting.
+on:
+  schedule:
+    - cron: '0 5 * * *' # 08:00 Africa/Nairobi (UTC+3, no DST)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-research
+  cancel-in-progress: false
+
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run daily research
+        working-directory: atrs-astro
+        env:
+          # Optional: add these repo secrets to upgrade research quality.
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          BRAVE_SEARCH_API_KEY: ${{ secrets.BRAVE_SEARCH_API_KEY }}
+        run: node scripts/daily-research.mjs
+
+      - name: Commit research outputs
+        run: |
+          git config user.name "ATRS Research Bot"
+          git config user.email "info@atrseng.co.ke"
+          git add atrs-astro/public/daily-topics.json atrs-astro/research-digests
+          git diff --cached --quiet || git commit -m "Daily research digest $(date -u +%F)"
+          git push
