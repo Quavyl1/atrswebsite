@@ -356,14 +356,7 @@ a.pillar{text-decoration:none}
 .chip.active, button.chip[aria-pressed="true"] { background: var(--ink); color: #fff; }
 
 /* Topic-grouped small insights grid (scales as articles pile up) */
-/* Newsroom layout (Virgin Galactic placement): title, feature, tabs, grid */
-.news-head { padding: 52px 0 4px; }
-.news-kicker { color: var(--gold-dark, #8A6500); font-weight: 700; letter-spacing: .3em; text-transform: uppercase; font-size: .78rem; margin: 14px 0 6px; }
-.news-title { font-size: clamp(2.4rem, 5vw, 3.6rem); line-height: 1.02; margin: 0; max-width: 820px; }
-.news-sub { max-width: 640px; font-size: 1.08rem; margin-top: 14px; }
-.news-links { display: flex; gap: 26px; flex-wrap: wrap; margin-top: 20px; }
-.news-links a { font-weight: 700; font-size: .92rem; text-decoration: none; border-bottom: 2px solid var(--gold); padding-bottom: 2px; }
-.news-links a:hover { color: var(--gold-dark, #8A6500); }
+/* Newsroom layout (Virgin Galactic placement): feature, tabs, grid (under the standard cover-photo hero) */
 .featured-article { display: grid; grid-template-columns: 1fr 1.3fr; gap: 40px; align-items: center; }
 .featured-title { font-size: clamp(1.6rem, 3vw, 2.3rem); line-height: 1.18; margin: 10px 0; }
 .featured-title a { text-decoration: none; color: inherit; }
