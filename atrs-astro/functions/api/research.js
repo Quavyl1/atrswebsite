@@ -29,6 +29,8 @@ const AUTHORITY_SITES = [
   'https://www.ntsa.go.ke',
   'https://namata.go.ke',
   'http://www.kenyalaw.org',
+  'https://www.worldbank.org',
+  'https://www.itdp.org',
 ];
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

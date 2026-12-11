@@ -254,7 +254,19 @@ export function AgentToolComponent() {
   // Topic ideation: research what ranks for the selected service and offer
   // topics from it. Clicking one fills the form (topic, keyword, intent,
   // SERP note, relatable source) so the draft can be rewired from it.
+  const [suggestionStart, setSuggestionStart] = useState(0);
+  const [topicVariant, setTopicVariant] = useState(0);
+  const SUGGESTION_BATCH = 5;
+
   const handleSuggestTopics = async () => {
+    // Cycle through the current pool first (5 at a time). When it runs
+    // out, fetch a fresh research variant so topics actually change.
+    // (Today's news pitches stay until tomorrow's run: they are the day's
+    // stories, not a rotating list.)
+    if (topicSuggestions && suggestionStart + SUGGESTION_BATCH < topicSuggestions.length) {
+      setSuggestionStart(suggestionStart + SUGGESTION_BATCH);
+      return;
+    }
     setTopicsLoading(true);
     try {
       // Today's news-driven pitches first (daily research feed, published
@@ -283,10 +295,12 @@ export function AgentToolComponent() {
       } catch (feedErr) {
         daily = [];
       }
-      const res = await fetch(`https://atrseng.co.ke/api/research?mode=topics&service=${encodeURIComponent(service)}`);
+      const res = await fetch(`https://atrseng.co.ke/api/research?mode=topics&service=${encodeURIComponent(service)}&variant=${topicVariant}`);
       const data = await res.json();
       const web = Array.isArray(data.suggestions) ? data.suggestions : [];
-      setTopicSuggestions([...daily, ...web].slice(0, 10));
+      setTopicVariant(topicVariant + 1);
+      setTopicSuggestions([...daily, ...web].slice(0, 16));
+      setSuggestionStart(0);
     } catch (err) {
       setTopicSuggestions([]);
     } finally {
@@ -926,7 +940,10 @@ Nairobi, Kenya - info@atrseng.co.ke`;
           {topicSuggestions !== null && (
             topicSuggestions.length ? (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                {topicSuggestions.map((sugg: any, i: number) => (
+                <span style={{ fontSize: '0.75rem', color: '#92400E' }}>
+                  Showing {Math.min(suggestionStart + 1, topicSuggestions.length)}–{Math.min(suggestionStart + SUGGESTION_BATCH, topicSuggestions.length)} of {topicSuggestions.length}. Click "Suggest Different Topics" for more.
+                </span>
+                {topicSuggestions.slice(suggestionStart, suggestionStart + SUGGESTION_BATCH).map((sugg: any, i: number) => (
                   <button
                     key={i}
                     type="button"
