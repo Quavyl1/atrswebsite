@@ -27,6 +27,37 @@ const website = JSON.stringify({
   <Fragment set:html={main} />
 </Base>
 
+<script is:inline>
+(function () {
+  var splash = document.getElementById('splash');
+  if (!splash) return;
+  var seen = false;
+  try { seen = !!sessionStorage.getItem('atrs-splash'); } catch (e) { /* private mode */ }
+  if (seen || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    splash.remove();
+    return;
+  }
+  document.documentElement.style.setProperty('--hero-delay', '1.05s');
+  var done = false;
+  var started = Date.now();
+  function hide() {
+    if (done) return;
+    done = true;
+    try { sessionStorage.setItem('atrs-splash', '1'); } catch (e) { /* ignore */ }
+    splash.classList.add('splash-done');
+    setTimeout(function () { splash.remove(); }, 950);
+  }
+  function whenLoaded() {
+    var remaining = 1150 - (Date.now() - started);
+    setTimeout(hide, Math.max(0, remaining));
+  }
+  if (document.readyState === 'complete') whenLoaded();
+  else window.addEventListener('load', whenLoaded);
+  setTimeout(hide, 2600); // never trap the visitor behind the splash
+  splash.addEventListener('click', hide);
+})();
+</script>
+
 <script>
   import { createElement } from 'react';
   import { createRoot } from 'react-dom/client';

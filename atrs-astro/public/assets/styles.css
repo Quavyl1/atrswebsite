@@ -198,6 +198,44 @@ footer.site .ft-capture fieldset{border:0;margin:0;padding:0}
 @keyframes marquee{to{transform:translateX(-25%)}}
 @media (prefers-reduced-motion:reduce){.hero-bg-img,.hero-copy>*{animation:none}.marquee-track{animation:none;width:auto;flex-wrap:wrap;justify-content:center}.marquee-set[aria-hidden=true]{display:none}.marquee::before,.marquee::after{display:none}}
 
+/* ---------- Splash intro (homepage): logo on white, then reveal ---------- */
+.splash{position:fixed;inset:0;z-index:2000;background:#fff;display:flex;align-items:center;justify-content:center;animation:splash-autohide .8s ease 3.6s forwards;transition:transform .85s cubic-bezier(.76,0,.24,1)}
+.splash-inner{display:flex;flex-direction:column;align-items:center;gap:10px;animation:splash-in .7s cubic-bezier(.2,.7,.2,1) both;padding:24px;text-align:center}
+.splash-mark{width:84px;height:84px}
+.splash-word{font-family:'Space Grotesk','Inter',sans-serif;font-size:2rem;font-weight:700;letter-spacing:.14em;color:var(--ink);margin:2px 0 0;line-height:1}
+.splash-word span{color:var(--gold)}
+.splash-tag{font-size:.72rem;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:var(--field);margin:0}
+.splash-bar{width:180px;height:3px;background:#E8ECF1;border-radius:99px;overflow:hidden;margin-top:16px}
+.splash-bar-fill{display:block;height:100%;width:0;background:var(--gold);animation:splash-fill 1.2s cubic-bezier(.3,.7,.3,1) .15s forwards}
+.splash.splash-done{transform:translateY(-101%)}
+@keyframes splash-in{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes splash-fill{to{width:100%}}
+@keyframes splash-autohide{to{opacity:0;visibility:hidden;pointer-events:none}}
+@media (prefers-reduced-motion:reduce){.splash{display:none}.splash-inner,.splash-bar-fill{animation:none}}
+
+/* ---------- Spyker-style centered full-bleed hero (homepage) ---------- */
+.hero-home{min-height:calc(100svh - 64px);padding:88px 0 96px}
+.hero-home::before{background:linear-gradient(180deg,rgba(10,17,26,.52) 0%,rgba(10,17,26,.58) 52%,rgba(10,17,26,.82) 100%)}
+.hero-home-w{display:flex;justify-content:center;width:100%}
+.hero-stack{text-align:center;max-width:900px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:24px}
+.hero-eyebrow{letter-spacing:.34em;text-transform:uppercase;font-size:.76rem;font-weight:700;color:var(--gold);margin:0}
+.hero-home h1{font-size:clamp(2.65rem,6.8vw,5.3rem);text-transform:uppercase;line-height:.98;letter-spacing:.015em;font-weight:700;color:#fff;margin:0}
+.hero-sub{max-width:660px;font-size:1.1rem;color:#E8ECF1;margin:0}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+.btn-white{display:inline-block;background:#fff;color:var(--ink);padding:16px 32px;font-weight:800;text-transform:uppercase;letter-spacing:.09em;font-size:.85rem;text-decoration:none;border-radius:3px;transition:background .15s ease,color .15s ease}
+.btn-white:hover{background:var(--gold);color:var(--ink)}
+.btn-ghost{display:inline-block;background:transparent;color:#fff;padding:15px 30px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;font-size:.85rem;text-decoration:none;border:1.5px solid rgba(255,255,255,.8);border-radius:3px;transition:background .15s ease,color .15s ease}
+.btn-ghost:hover{background:#fff;color:var(--ink)}
+.hero-stack>*{animation:rise .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--hero-delay,.1s)}
+.hero-stack>*:nth-child(2){animation-delay:calc(var(--hero-delay,.1s) + .13s)}
+.hero-stack>*:nth-child(3){animation-delay:calc(var(--hero-delay,.1s) + .26s)}
+.hero-stack>*:nth-child(4){animation-delay:calc(var(--hero-delay,.1s) + .39s)}
+.hero-scroll{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);width:26px;height:44px;border:2px solid rgba(255,255,255,.55);border-radius:20px;z-index:2}
+.hero-scroll span{display:block;width:4px;height:9px;border-radius:4px;background:#fff;margin:8px auto 0;animation:scroll-dot 1.9s ease-in-out infinite}
+@keyframes scroll-dot{0%{transform:translateY(0);opacity:1}70%{transform:translateY(14px);opacity:0}100%{transform:translateY(0);opacity:0}}
+@media (max-width:860px){.hero-home{min-height:calc(100svh - 58px);padding:64px 0 84px}.hero-eyebrow{letter-spacing:.24em}}
+@media (prefers-reduced-motion:reduce){.hero-stack>*{animation:none}.hero-scroll span{animation:none}}
+
 /* ---------- Pillars as primary navigation ---------- */
 .pillar{gap:12px}.pillar h3{font-size:1.5rem}.pillar h3 a{text-decoration:none}.pillar h3 a::after{content:'';position:absolute;inset:0}
 .pillar{position:relative}.sublinks{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
