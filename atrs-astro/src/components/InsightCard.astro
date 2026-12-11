@@ -1,18 +1,11 @@
 ---
-// Editorial article card (Shukran-style): flat, no box — large rounded image,
-// author byline with avatar, bold title and grey excerpt. Used in the
-// topic-grouped Insights grids; compact enough to scale as articles pile up.
+// Newsroom card (Virgin Galactic placement): image, date, category, title.
+// Deliberately minimal so the grid stays clean as the catalogue grows.
+// Author and excerpt live on the featured story and the article page.
 const { a } = Astro.props;
 const href = `/insights/${a.slug}/`;
 const d = a.date instanceof Date ? a.date : new Date(a.date);
 const dateLabel = `${d.toLocaleDateString('en-GB', { weekday: 'short' })} ${String(d.getDate()).padStart(2, '0')} ${d.toLocaleDateString('en-GB', { month: 'short' })}, ${d.getFullYear()}`;
-const initials = (a.author || 'ATRS Engineering')
-  .split(/\s+/)
-  .map((w: string) => w[0])
-  .filter(Boolean)
-  .slice(0, 2)
-  .join('')
-  .toUpperCase();
 const searchText = `${a.title} ${a.excerpt || ''} ${a.topicLabel || ''} ${a.serviceOffering || ''} ${a.author || ''}`.toLowerCase();
 ---
 <article class="post-card article-card" data-topic={a.topicKey} data-search={searchText}>
@@ -29,15 +22,7 @@ const searchText = `${a.title} ${a.excerpt || ''} ${a.topicLabel || ''} ${a.serv
         {a.featured && <span class="post-pin">📌 Featured</span>}
       </div>
     )}
-  <div class="post-byline">
-    {a.authorAvatar
-      ? <img class="post-avatar" src={a.authorAvatar} alt="" width="44" height="44" loading="lazy" />
-      : <span class="post-avatar post-initials" aria-hidden="true">{initials}</span>}
-    <div>
-      <p class="post-author">{a.author}</p>
-      <p class="post-date">{dateLabel} &middot; {a.readingTime} min read</p>
-    </div>
-  </div>
+  <p class="post-date">{dateLabel} &middot; {a.readingTime} min read</p>
+  <p class="post-cat">{a.topicLabel}</p>
   <h3 class="post-title"><a href={href}>{a.title}</a></h3>
-  <p class="post-excerpt">{a.excerpt}</p>
 </article>

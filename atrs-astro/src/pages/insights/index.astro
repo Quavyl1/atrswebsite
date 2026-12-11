@@ -138,53 +138,85 @@ for (const a of enriched) {
 }
 const topicGroups = [...groupMap.values()].sort((x: any, y: any) => x.order - y.order || x.label.localeCompare(y.label));
 
+// Virgin Galactic newsroom placement: the first article (featured flag
+// first, then newest) becomes the large feature above the filter tabs;
+// the rest flow into the card grid below it.
+const featuredArticle = enriched.length ? enriched[0] : null;
+const gridArticles = enriched.slice(1);
+const initialsFor = (name: string) =>
+  (name || 'ATRS Engineering').split(/\s+/).map((w) => w[0]).filter(Boolean).slice(0, 2).join('').toUpperCase();
+const dateLabelFor = (date: any) => {
+  const d = date instanceof Date ? date : new Date(date);
+  return `${d.toLocaleDateString('en-GB', { weekday: 'short' })} ${String(d.getDate()).padStart(2, '0')} ${d.toLocaleDateString('en-GB', { month: 'short' })}, ${d.getFullYear()}`;
+};
+
 const desc = 'Practical plain-language guides to traffic impact assessments, road safety audits and blackspot studies, written for the people who commission them.';
 ---
 <Base title="Insights & Technical Knowledge Platform | ATRS Engineering" description={desc} path="/insights/">
-<section class="hero-bg page-hero">
-  <img class="hero-bg-img" aria-hidden="true" src="/assets/transport-engineer-traffic-data-analysis.jpg" alt="" width="1600" height="900" fetchpriority="high" />
-  <div class="w stack" style="gap:16px">
+<!-- Newsroom title block -->
+<section class="news-head">
+  <div class="w">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Insights</nav>
-    <span class="chip" style="align-self:flex-start">Technical Knowledge Platform</span>
-    <h1 style="max-width:820px">Insights &amp; Publications</h1>
-    <p style="max-width:700px;font-size:1.15rem">Authoritative engineering guides, regulatory walkthroughs, and practical insights on traffic studies, road safety, and transport planning across East Africa.</p>
+    <p class="news-kicker">The ATRS</p>
+    <h1 class="news-title">Insights &amp; Publications</h1>
+    <p class="news-sub">Authoritative engineering guides, regulatory walkthroughs, and practical insights on traffic studies, road safety, and transport planning across East Africa.</p>
+    <div class="news-links">
+      <a href="/capability-statement/">Capability statement</a>
+      <a href="/projects/">Our projects</a>
+      <a href="/contact/">Talk to an engineer</a>
+    </div>
   </div>
 </section>
 
-<section class="sec" style="padding-bottom:8px">
-  <div class="w stack" style="gap:20px">
-    <div class="insights-toolbar" style="margin-bottom:0">
-      <div class="insights-search-row">
-        <input id="insight-search" type="search" placeholder="Search technical guides, topics, questions..." aria-label="Search articles" autocomplete="off" />
-        <p class="small" id="insight-count" role="status" style="white-space:nowrap">{allArticles.length} article{allArticles.length === 1 ? '' : 's'} &bull; {topicGroups.length} topic{topicGroups.length === 1 ? '' : 's'}</p>
-      </div>
+{featuredArticle && (
+  <section class="sec" id="featured-article" style="padding-top:20px;padding-bottom:12px">
+    <div class="w">
+      <article class="featured-article">
+        <div class="featured-copy">
+          <p class="post-date">{dateLabelFor(featuredArticle.date)} &middot; {featuredArticle.readingTime} min read</p>
+          <p class="post-cat">{featuredArticle.topicLabel}</p>
+          <h2 class="featured-title"><a href={`/insights/${featuredArticle.slug}/`}>{featuredArticle.title}</a></h2>
+          <p class="featured-excerpt">{featuredArticle.excerpt}</p>
+          <div class="post-byline" style="margin-top:16px">
+            {featuredArticle.authorAvatar
+              ? <img class="post-avatar" src={featuredArticle.authorAvatar} alt="" width="44" height="44" loading="lazy" />
+              : <span class="post-avatar post-initials" aria-hidden="true">{initialsFor(featuredArticle.author)}</span>}
+            <div>
+              <p class="post-author">{featuredArticle.author}</p>
+              <p class="post-date" style="margin:0">Featured article</p>
+            </div>
+          </div>
+          <a class="btn" href={`/insights/${featuredArticle.slug}/`} style="margin-top:20px">Read article</a>
+        </div>
+        {featuredArticle.image
+          ? <a class="post-media featured-media" href={`/insights/${featuredArticle.slug}/`} tabindex="-1" aria-hidden="true"><img src={featuredArticle.image} alt="" width="1200" height="750" fetchpriority="high" /></a>
+          : <div class="post-media post-media-empty featured-media" aria-hidden="true"><span>ATRS Insights</span></div>}
+      </article>
     </div>
+  </section>
+)}
 
-    <div>
-      <h2 style="font-size:1.05rem;margin:0 0 10px">Browse by topic</h2>
-      <div class="topic-tiles" role="group" aria-label="Filter publications by topic">
-        <button class="topic-tile" type="button" data-cat="all" aria-pressed="true">
-          <strong>All topics</strong>
-          <span>{allArticles.length} article{allArticles.length === 1 ? '' : 's'}</span>
-        </button>
+<!-- Filter tabs + search -->
+<section class="sec" style="padding-top:12px;padding-bottom:8px">
+  <div class="w">
+    <div class="news-filterbar">
+      <div class="news-tabs" role="group" aria-label="Filter publications by topic">
+        <button class="news-tab" type="button" data-cat="all" aria-pressed="true">All</button>
         {topicGroups.map((g) => (
-          <button class="topic-tile" type="button" data-cat={g.key} aria-pressed="false">
-            <strong>{g.label}</strong>
-            <span>{g.articles.length} article{g.articles.length === 1 ? '' : 's'}</span>
-          </button>
+          <button class="news-tab" type="button" data-cat={g.key} aria-pressed="false">{g.label}</button>
         ))}
       </div>
+      <input id="insight-search" type="search" placeholder="Search articles..." aria-label="Search articles" autocomplete="off" />
     </div>
-
-    <p class="small" id="insight-none" hidden style="padding:24px;text-align:center;background:var(--grey);border-radius:var(--radius)">No publications found matching your search. Clear the search box or choose &ldquo;All topics&rdquo; above.</p>
+    <p class="small" id="insight-count" role="status" style="margin-top:12px">{allArticles.length} article{allArticles.length === 1 ? '' : 's'} &bull; {topicGroups.length} topic{topicGroups.length === 1 ? '' : 's'}</p>
+    <p class="small" id="insight-none" hidden style="padding:24px;text-align:center;background:var(--grey);border-radius:var(--radius)">No publications found matching your search. Clear the search box or choose &ldquo;All&rdquo; above.</p>
   </div>
 </section>
 
 <section class="sec" style="padding-top:8px">
   <div class="w">
-    <h2 class="blog-sec-title">All Insights</h2>
     <div class="insights-grid" id="insights-grid">
-      {enriched.map((a: any) => <InsightCard a={a} />)}
+      {gridArticles.map((a: any) => <InsightCard a={a} />)}
     </div>
     <div style="text-align:center">
       <button class="topic-more" type="button" id="insight-more" hidden>Load more articles</button>
@@ -259,6 +291,8 @@ const desc = 'Practical plain-language guides to traffic impact assessments, roa
       if (visible) shown++;
     });
     if (emptyMsg) emptyMsg.hidden = matchCount > 0;
+    var featuredSec = document.getElementById('featured-article');
+    if (featuredSec) featuredSec.style.display = filtering ? 'none' : '';
     if (moreBtn) moreBtn.hidden = filtering || matchCount <= shownLimit;
     if (countEl) {
       countEl.textContent = filtering
