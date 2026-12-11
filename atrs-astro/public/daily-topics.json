@@ -1,0 +1,208 @@
+{
+  "generatedAt": "2026-12-11T10:50:32.312Z",
+  "runDate": "2026-12-11",
+  "region": "Kenya, Somalia and East Africa",
+  "storiesConsidered": 19,
+  "pitches": [
+    {
+      "id": "db42186304bc",
+      "topic": "NTSA warns motorists against fake traffic-fine SMS links",
+      "storyTitle": "NTSA warns motorists against fake traffic-fine SMS links",
+      "storyUrl": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5FeUlpenJ6Zk9oeDI0QUJrb0lCM2F3MU5icDBYOXo2dFY0eXhKMXYxTVJ1SDdvSFBjREVENTNnbkZxWU9xWjJTTHRXWTFHMk9wNTQ1V1hlS09HdW9IZHpPSW1aMWtyYTk0U2c?oc=5",
+      "source": "5050 Markets Kenya",
+      "publishedAt": "2026-12-09T22:27:24.000Z",
+      "service": "Traffic Engineering and Operations",
+      "keyword": "ntsa warns motorists against fake",
+      "intent": "Informational (reader wants to learn)",
+      "angle": "News peg: this story from 5050 Markets Kenya. ATRS angle: explain, in plain language, what it means in practice for transport sector decision-makers — the standards and approval steps behind the headline, what decision-makers should do next, and evidence from a related delivered ATRS project. Fresh writing; do not copy the news article.",
+      "evidenceGaps": [
+        "Verify every fact against the primary source (authority statement, gazette notice or official report) before citing any figure.",
+        "Find the underlying data or document the headline is based on; the RSS snippet is a lead, not evidence.",
+        "Add ATRS first-party evidence from a related delivered project (the drafting agent matches this automatically)."
+      ],
+      "score": 73,
+      "scoreBreakdown": {
+        "relevance": 23,
+        "region": 20,
+        "authority": 20,
+        "timeliness": 10
+      },
+      "status": "new"
+    },
+    {
+      "id": "1a8f19458c64",
+      "topic": "KeNHA marks Kangundo Road structures for possible removal",
+      "storyTitle": "KeNHA marks Kangundo Road structures for possible removal",
+      "storyUrl": "https://news.google.com/rss/articles/CBMieEFVX3lxTE92RHNvc3lEM1dIYy1xOUZ5alNwc3pBM3RSSFk5dHpfSTdSTjRqZm10QUNoY0JzQVFDbXpjWnN4VjB3ek1CZ0w2c2JLbEZDTmpKb0k3ckRWQzFUVTUtNUdzVmVXNWtuMTc0UDhaNjhUbzNBQmt1U01oTA?oc=5",
+      "source": "5050 Markets Kenya",
+      "publishedAt": "2026-12-08T22:10:06.000Z",
+      "service": "Transport Planning and Engineering",
+      "keyword": "transport planning kenya corridors",
+      "intent": "Informational (reader wants to learn)",
+      "angle": "News peg: this story from 5050 Markets Kenya. ATRS angle: explain, in plain language, what it means in practice for county governments, transport authorities and development partners — the standards and approval steps behind the headline, what decision-makers should do next, and evidence from a related delivered ATRS project. Fresh writing; do not copy the news article.",
+      "evidenceGaps": [
+        "Verify every fact against the primary source (authority statement, gazette notice or official report) before citing any figure.",
+        "Find the underlying data or document the headline is based on; the RSS snippet is a lead, not evidence.",
+        "Add ATRS first-party evidence from a related delivered project (the drafting agent matches this automatically)."
+      ],
+      "score": 65,
+      "scoreBreakdown": {
+        "relevance": 15,
+        "region": 20,
+        "authority": 20,
+        "timeliness": 10
+      },
+      "status": "new"
+    },
+    {
+      "id": "ccd196c6b7ad",
+      "topic": "NTSA's new vehicle rules: Is your car facing a mandatory annual inspection?",
+      "storyTitle": "NTSA's new vehicle rules: Is your car facing a mandatory annual inspection?",
+      "storyUrl": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQTGRaYTBPQlF3VklsZ0NzN056eld3R2lVSjFkWExZSjNadnFhNzctN1d5VDJmTDNzQ3FUMHE5OU1yNmg0YmtoOUFIYi1yenBUZnViQzRtMDl3TEp3Y2thMmNBVGlhQXpMMXlHUVhRcVdWcC1SbzJIcmtFTU8ycnM4eWl6enJycDh3MEx5NnB1ZUpxX3I1TGZHX3FQQkcwdkIyTXdYaHM4OFFoUEppZzR0dUpjNjdYZnRBZ1Z6MTlKMA?oc=5",
+      "source": "Pulse Kenya",
+      "publishedAt": "2026-12-04T18:20:49.000Z",
+      "service": "Transport Planning and Engineering",
+      "keyword": "transport planning kenya corridors",
+      "intent": "Informational (reader wants to learn)",
+      "angle": "News peg: this story from Pulse Kenya. ATRS angle: explain, in plain language, what it means in practice for county governments, transport authorities and development partners — the standards and approval steps behind the headline, what decision-makers should do next, and evidence from a related delivered ATRS project. Fresh writing; do not copy the news article.",
+      "evidenceGaps": [
+        "Verify every fact against the primary source (authority statement, gazette notice or official report) before citing any figure.",
+        "Find the underlying data or document the headline is based on; the RSS snippet is a lead, not evidence.",
+        "Add ATRS first-party evidence from a related delivered project (the drafting agent matches this automatically)."
+      ],
+      "score": 60,
+      "scoreBreakdown": {
+        "relevance": 15,
+        "region": 20,
+        "authority": 20,
+        "timeliness": 5
+      },
+      "status": "new"
+    },
+    {
+      "id": "4dda96e02817",
+      "topic": "KeNHA begins road reserve marking exercise along Kangundo Road as buildings and stalls risk demolition",
+      "storyTitle": "KeNHA begins road reserve marking exercise along Kangundo Road as buildings and stalls risk demolition",
+      "storyUrl": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOYU9abFk0UlVLT3hhdG5TWGpEODh0Qmk4d2FZWDJkdmluRHp2dXdrWTk3cWJ4cHBUeDN2enRyRUpRREU5SG9zemRITkV3SjRKUVE5eTluOHJaaXhJc2hLcC1jM3VJdDFwVGN6YkVuTmZna3BEQ0dMZndpOTRWSTBNTmhVejJCdjVBektENEJocXVrdUJERjA3UUJocEI3NUI1Y2ZVaW1COEhadkZNWXdpTnpXZFJla3czMkVJaUNuZlZiUE50aUlBWFlBRVZjNEdh?oc=5",
+      "source": "People Daily",
+      "publishedAt": "2026-12-08T11:24:51.000Z",
+      "service": "Transport Planning and Engineering",
+      "keyword": "transport planning kenya corridors",
+      "intent": "Informational (reader wants to learn)",
+      "angle": "News peg: this story from People Daily. ATRS angle: explain, in plain language, what it means in practice for county governments, transport authorities and development partners — the standards and approval steps behind the headline, what decision-makers should do next, and evidence from a related delivered ATRS project. Fresh writing; do not copy the news article.",
+      "evidenceGaps": [
+        "Verify every fact against the primary source (authority statement, gazette notice or official report) before citing any figure.",
+        "Find the underlying data or document the headline is based on; the RSS snippet is a lead, not evidence.",
+        "Add ATRS first-party evidence from a related delivered project (the drafting agent matches this automatically)."
+      ],
+      "score": 45,
+      "scoreBreakdown": {
+        "relevance": 15,
+        "region": 0,
+        "authority": 20,
+        "timeliness": 10
+      },
+      "status": "new"
+    },
+    {
+      "id": "26b6182de177",
+      "topic": "Kenya eyes policy reforms to accelerate electric mobility transition",
+      "storyTitle": "Kenya eyes policy reforms to accelerate electric mobility transition",
+      "storyUrl": "https://news.google.com/rss/articles/CBMingFBVV95cUxPbGpFUXNMMnItblE4THdEQUtZaExKdVlkTXhibkZzYTd3a2lUUFprOWJqd3dsUEs0WjJoRU54cm5IOEktb1VyLVZYYUJlSXVhVk1jaFU0Mzg2d0k5aGJpeWk4R1BWaU5zR2FaLWdXaWg0ZlFZb0ZKSjJEQ3lnaVZncGtxcDRKMzNoYWZBNXRIV2tmVEhXY3M2Vll1UDZmZw?oc=5",
+      "source": "Kenya News Agency",
+      "publishedAt": "2026-12-10T17:32:56.000Z",
+      "service": "Transport and Mobility Planning",
+      "keyword": "kenya eyes policy reforms accelerate",
+      "intent": "Informational (reader wants to learn)",
+      "angle": "News peg: this story from Kenya News Agency. ATRS angle: explain, in plain language, what it means in practice for county governments, transport authorities and development partners — the standards and approval steps behind the headline, what decision-makers should do next, and evidence from a related delivered ATRS project. Fresh writing; do not copy the news article.",
+      "evidenceGaps": [
+        "Verify every fact against the primary source (authority statement, gazette notice or official report) before citing any figure.",
+        "Find the underlying data or document the headline is based on; the RSS snippet is a lead, not evidence.",
+        "Add ATRS first-party evidence from a related delivered project (the drafting agent matches this automatically)."
+      ],
+      "score": 45,
+      "scoreBreakdown": {
+        "relevance": 10,
+        "region": 20,
+        "authority": 0,
+        "timeliness": 15
+      },
+      "status": "new"
+    },
+    {
+      "id": "952285a2b0eb",
+      "topic": "Driving schools threaten to sue NTSA chief over tough rules",
+      "storyTitle": "Driving schools threaten to sue NTSA chief over tough rules",
+      "storyUrl": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOaFpHZVMzdGpmNEpTRmZyU1U5emp2NVNCcl95aUVHeDc5S0kxSXRKWndpeUNpQzJlaGoxZjhBOGtTcENndk82Uk1rUDNMS25CbDdFVUtRVWtfbFZzeExCVUlIczlIYUlFLXdFM1NWZ0VjWHptcmRkZXluR3Jtc3Mzc2ZJNlp0aHl5dExheWYzT1VJc0YwcTIxaGRYZGRTcWQwblNfSzRNNEluRkM0N0RZeFJ1MUgxaElxdzJj?oc=5",
+      "source": "The Standard",
+      "publishedAt": "2026-12-06T03:00:34.000Z",
+      "service": "Transport Planning and Engineering",
+      "keyword": "driving schools threaten ntsa chief",
+      "intent": "Informational (reader wants to learn)",
+      "angle": "News peg: this story from The Standard. ATRS angle: explain, in plain language, what it means in practice for county governments, transport authorities and development partners — the standards and approval steps behind the headline, what decision-makers should do next, and evidence from a related delivered ATRS project. Fresh writing; do not copy the news article.",
+      "evidenceGaps": [
+        "Verify every fact against the primary source (authority statement, gazette notice or official report) before citing any figure.",
+        "Find the underlying data or document the headline is based on; the RSS snippet is a lead, not evidence.",
+        "Add ATRS first-party evidence from a related delivered project (the drafting agent matches this automatically)."
+      ],
+      "score": 40,
+      "scoreBreakdown": {
+        "relevance": 15,
+        "region": 0,
+        "authority": 20,
+        "timeliness": 5
+      },
+      "status": "new"
+    },
+    {
+      "id": "c99d1a5678fe",
+      "topic": "Shekel Mobility secures $40M to expand auto dealer financing in Nigeria, Kenya",
+      "storyTitle": "Shekel Mobility secures $40M to expand auto dealer financing in Nigeria, Kenya",
+      "storyUrl": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBjNjRXSHItbmdWSDJhUk1CdDdwZHFpeEtwMEdvcm5XajZ2eEprZElxY21HLWhpVVI4S2VfLTdSTzdodTJ2VF9fRE05aVkzc2pkM2syN21XdDNyUl9VaU9uSUs2VVJYQUdSeUVqTldyTTk5OEttU1JmbFNyMA?oc=5",
+      "source": "Condia",
+      "publishedAt": "2026-12-07T09:40:51.000Z",
+      "service": "Transport and Mobility Planning",
+      "keyword": "shekel mobility secures expand auto",
+      "intent": "Informational (reader wants to learn)",
+      "angle": "News peg: this story from Condia. ATRS angle: explain, in plain language, what it means in practice for county governments, transport authorities and development partners — the standards and approval steps behind the headline, what decision-makers should do next, and evidence from a related delivered ATRS project. Fresh writing; do not copy the news article.",
+      "evidenceGaps": [
+        "Verify every fact against the primary source (authority statement, gazette notice or official report) before citing any figure.",
+        "Find the underlying data or document the headline is based on; the RSS snippet is a lead, not evidence.",
+        "Add ATRS first-party evidence from a related delivered project (the drafting agent matches this automatically)."
+      ],
+      "score": 35,
+      "scoreBreakdown": {
+        "relevance": 10,
+        "region": 20,
+        "authority": 0,
+        "timeliness": 5
+      },
+      "status": "new"
+    },
+    {
+      "id": "5573c636ae4f",
+      "topic": "Shekel Mobility Secures $40m to Test Asset-Backed Lending in High-Rate Nigeria and Kenya",
+      "storyTitle": "Shekel Mobility Secures $40m to Test Asset-Backed Lending in High-Rate Nigeria and Kenya",
+      "storyUrl": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNWU83QkZrcm9TUk5TN0hLVXUyc3JRLTJsZG5yNXhBTkJKMnFFcGlHZkJaTUl4bGZnX3dCSlNuWm50OTU0U0NlMVdLOUNQMUhlZ1Jqa012amlvVzRzMGdpZVIxT2pTeE5MRUFqZ3RjMnlzaVF5cURpSmRMeWdmeFRHakJaRzViMHJTcXVteGt6VjE4eEpKT2pNRWZqbF9uVU5mR0tpZ1BLQW9VNWZySmFNcnlELWREU0lobW5TRURDVlVEYU9jT3Y0?oc=5",
+      "source": "Launch Base Africa",
+      "publishedAt": "2026-12-07T05:09:00.000Z",
+      "service": "Transport and Mobility Planning",
+      "keyword": "shekel mobility secures test assetbacked",
+      "intent": "Informational (reader wants to learn)",
+      "angle": "News peg: this story from Launch Base Africa. ATRS angle: explain, in plain language, what it means in practice for county governments, transport authorities and development partners — the standards and approval steps behind the headline, what decision-makers should do next, and evidence from a related delivered ATRS project. Fresh writing; do not copy the news article.",
+      "evidenceGaps": [
+        "Verify every fact against the primary source (authority statement, gazette notice or official report) before citing any figure.",
+        "Find the underlying data or document the headline is based on; the RSS snippet is a lead, not evidence.",
+        "Add ATRS first-party evidence from a related delivered project (the drafting agent matches this automatically)."
+      ],
+      "score": 35,
+      "scoreBreakdown": {
+        "relevance": 10,
+        "region": 20,
+        "authority": 0,
+        "timeliness": 5
+      },
+      "status": "new"
+    }
+  ]
+}

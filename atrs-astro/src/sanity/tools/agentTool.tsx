@@ -257,9 +257,36 @@ export function AgentToolComponent() {
   const handleSuggestTopics = async () => {
     setTopicsLoading(true);
     try {
+      // Today's news-driven pitches first (daily research feed, published
+      // every morning by the automated research job), then evergreen
+      // topics from live web research for this service.
+      let daily: any[] = [];
+      try {
+        const feedRes = await fetch('https://atrseng.co.ke/daily-topics.json', { cache: 'no-store' });
+        if (feedRes.ok) {
+          const feed = await feedRes.json();
+          daily = (feed.pitches || [])
+            .filter((pitch: any) => pitch.service === service)
+            .map((pitch: any) => ({
+              topic: pitch.topic,
+              keyword: pitch.keyword || '',
+              intent: pitch.intent || 'Informational (reader wants to learn)',
+              score: pitch.score,
+              sourceTitle: pitch.storyTitle,
+              sourceUrl: pitch.storyUrl,
+              domain: pitch.source || 'Google News',
+              angle: pitch.angle,
+              newsPeg: true,
+              publishedAt: pitch.publishedAt,
+            }));
+        }
+      } catch (feedErr) {
+        daily = [];
+      }
       const res = await fetch(`https://atrseng.co.ke/api/research?mode=topics&service=${encodeURIComponent(service)}`);
       const data = await res.json();
-      setTopicSuggestions(Array.isArray(data.suggestions) ? data.suggestions : []);
+      const web = Array.isArray(data.suggestions) ? data.suggestions : [];
+      setTopicSuggestions([...daily, ...web].slice(0, 10));
     } catch (err) {
       setTopicSuggestions([]);
     } finally {
@@ -272,7 +299,9 @@ export function AgentToolComponent() {
     setPrimaryKeyword(sugg.keyword || '');
     if (sugg.intent) setSearchIntent(sugg.intent);
     setPubType(autoPubType(sugg.topic).type);
-    setRelatableUrl(sugg.sourceUrl || '');
+    // News pitches are pegs, not articles to rewire: the draft is written
+    // fresh from keyword research, never from the news story's text.
+    setRelatableUrl(sugg.newsPeg ? '' : (sugg.sourceUrl || ''));
     setSerpNotes(`Web research: relatable source "${sugg.sourceTitle}" on ${sugg.domain} (${sugg.sourceUrl}). Angle: ${sugg.angle}`);
   };
 
@@ -906,7 +935,7 @@ Nairobi, Kenya - info@atrseng.co.ke`;
                   >
                     <span style={{ display: 'block', fontWeight: 700, fontSize: '0.9rem', color: '#14202E' }}>{sugg.topic}</span>
                     <span style={{ display: 'block', fontSize: '0.78rem', color: '#64748B', marginTop: '2px' }}>
-                      Keyword: {sugg.keyword} · Intent: {sugg.intent} · Source: {sugg.domain} (click to use this topic)
+                      {sugg.newsPeg ? `📰 News peg${sugg.publishedAt ? ` · ${String(sugg.publishedAt).slice(0, 10)}` : ''} · ` : ''}Keyword: {sugg.keyword} · Intent: {sugg.intent} · Source: {sugg.domain} (click to use this topic)
                     </span>
                   </button>
                 ))}

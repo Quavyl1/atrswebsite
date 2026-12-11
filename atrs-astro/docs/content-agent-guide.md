@@ -119,6 +119,33 @@ are detected, geography defaults to Kenya and East Africa, research
 always runs, and cited evidence is listed in the result panel instead.
 CLI equivalent: `node scripts/atrs-content-agent.mjs --analyze "Your title" "Service Discipline"`.
 
+## Daily news research (the n8n workflow, rebuilt in our stack)
+
+A GitHub Actions job (`.github/workflows/daily-research.yml`) runs
+`scripts/daily-research.mjs` every day at 08:00 Nairobi. It fetches Google
+News RSS for traffic, road safety, transport planning and mobility across
+Kenya, Somalia and East Africa; dedupes against a committed memory file
+(`research-digests/seen-stories.json`, so stories are never re-pitched);
+scores by relevance, region, source authority and timeliness; maps each
+story to a service discipline; and builds a topic pitch with an ATRS
+angle and evidence gaps. The best pitches are enriched with keyword
+research, then published to:
+
+- `public/daily-topics.json` — the feed. The Studio agent's **Suggest
+  Topics** shows today's pitches for the selected service first, badged
+  "📰 News peg", ahead of evergreen researched topics. News pitches are
+  pegs, not articles to rewire: the draft is written fresh from keyword
+  research and project evidence.
+- `research-digests/YYYY-MM-DD.md` — the morning digest for humans.
+
+The job commits its outputs, which triggers the normal site deploy: no
+n8n server, no extra hosting, nothing to maintain. If the
+`OPENAI_API_KEY` repo secret is ever added, an LLM planner pass refines
+angles and evidence gaps (same brief as the old n8n workflow); without it
+the deterministic planner runs at zero cost. Stories are leads, not
+evidence: every fact still needs primary-source verification, which the
+evidence-gaps list in each pitch spells out.
+
 ## Topic suggestions and rewiring relatable articles
 
 The agent no longer waits for a human to invent the topic. In the Studio
