@@ -367,8 +367,16 @@ function cleanSuggestionTitle(title = '') {
   return t.slice(0, 120);
 }
 
-export async function findTopicSuggestions({ service = '' } = {}) {
-  const seeds = [...new Set([`${service} Kenya`, ...(SERVICE_SEEDS[service] || [`${service} guide`, `${service} how to`])])];
+const TOPIC_VARIANTS = [
+  ['guide Kenya', 'how to', 'best practices'],
+  ['challenges Kenya', 'case study', 'checklist'],
+  ['costs and process Kenya', 'common mistakes', 'examples Kenya'],
+  ['regulations Kenya', 'for developers', 'step by step'],
+];
+
+export async function findTopicSuggestions({ service = '', variant = 0 } = {}) {
+  const variantSeeds = TOPIC_VARIANTS[Math.abs(variant) % TOPIC_VARIANTS.length].map((suffix) => `${service} ${suffix}`);
+  const seeds = [...new Set([`${service} Kenya`, ...(SERVICE_SEEDS[service] || [`${service} guide`, `${service} how to`]), ...variantSeeds])];
   const pool = [];
   for (const q of seeds) {
     const { results } = await searchWeb(q, 8);
@@ -430,7 +438,7 @@ export async function findTopicSuggestions({ service = '' } = {}) {
       });
     }
   } catch { /* search suggestions still stand */ }
-  return suggestions.sort((a, b) => b.score - a.score).slice(0, 8);
+  return suggestions.sort((a, b) => b.score - a.score).slice(0, 14);
 }
 
 export function extractOutline(html = '', sourceUrl = '') {

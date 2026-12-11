@@ -376,8 +376,16 @@ function cleanSuggestionTitle(title = '') {
   return t.slice(0, 120);
 }
 
-async function findTopicSuggestions({ service = '', env }) {
-  const seeds = [...new Set([`${service} Kenya`, ...(SERVICE_SEEDS[service] || [`${service} guide`, `${service} how to`])])];
+const TOPIC_VARIANTS = [
+  ['guide Kenya', 'how to', 'best practices'],
+  ['challenges Kenya', 'case study', 'checklist'],
+  ['costs and process Kenya', 'common mistakes', 'examples Kenya'],
+  ['regulations Kenya', 'for developers', 'step by step'],
+];
+
+async function findTopicSuggestions({ service = '', env, variant = 0 }) {
+  const variantSeeds = TOPIC_VARIANTS[Math.abs(variant) % TOPIC_VARIANTS.length].map((suffix) => `${service} ${suffix}`);
+  const seeds = [...new Set([`${service} Kenya`, ...(SERVICE_SEEDS[service] || [`${service} guide`, `${service} how to`]), ...variantSeeds])];
   const pool = [];
   for (const q of seeds) {
     const { results } = await searchWeb(q, env, 8);
@@ -447,7 +455,7 @@ async function findTopicSuggestions({ service = '', env }) {
     }
   } catch { /* suggestions from search still stand */ }
 
-  return suggestions.sort((a, b) => b.score - a.score).slice(0, 8);
+  return suggestions.sort((a, b) => b.score - a.score).slice(0, 14);
 }
 
 function extractOutline(html = '', sourceUrl = '') {
@@ -698,7 +706,8 @@ export async function onRequestGet(context) {
     }
     if (mode === 'topics') {
       const service = clean(url.searchParams.get('service') || 'Traffic Impact Assessment', 80);
-      const suggestions = await findTopicSuggestions({ service, env: context.env });
+      const variant = Number.parseInt(url.searchParams.get('variant') || '0', 10) || 0;
+      const suggestions = await findTopicSuggestions({ service, env: context.env, variant });
       return Response.json(
         { mode, generatedAt: new Date().toISOString(), service, suggestions },
         { headers: { ...CORS, 'Cache-Control': 'public, max-age=1800' } }

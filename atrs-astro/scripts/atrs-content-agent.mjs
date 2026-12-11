@@ -518,7 +518,7 @@ if (chosen === '--analyze') {
   const { findTopicSuggestions } = await import('./lib/web-research.mjs');
   const service = process.argv[3] || 'Traffic Impact Assessment';
   console.log(`\nResearching blog topics for: ${service} ...\n`);
-  const suggestions = await findTopicSuggestions({ service });
+  const suggestions = await findTopicSuggestions({ service, variant: Number(process.argv[4] || 0) || 0 });
   suggestions.forEach((sugg, i) => {
     console.log(`${i + 1}. ${sugg.topic}`);
     console.log(`   keyword: ${sugg.keyword} | intent: ${sugg.intent} | source: ${sugg.domain}`);
