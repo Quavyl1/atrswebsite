@@ -119,6 +119,19 @@ are detected, geography defaults to Kenya and East Africa, research
 always runs, and cited evidence is listed in the result panel instead.
 CLI equivalent: `node scripts/atrs-content-agent.mjs --analyze "Your title" "Service Discipline"`.
 
+## The topic knowledge bank
+
+Topic suggestions come from three layers: today's news pitches, live web
+research, and a built-in **knowledge bank of 119 topics** (106 curated
+evergreen topics across the eight disciplines, plus case-study topics
+derived automatically from the project portfolio). The bank is bundled
+into the Studio and shuffled on every fetch, so **Suggest Different
+Topics** cycles through dozens of options per service (five at a time)
+instead of repeating the few pages live scraping can see. To grow it:
+add entries to `CURATED` in `scripts/build-topic-bank.mjs`, run
+`npm run topics`, and redeploy the Studio. New project pages also become
+case-study topics automatically when the bank is regenerated.
+
 ## Daily news research (the n8n workflow, rebuilt in our stack)
 
 A GitHub Actions job (`.github/workflows/daily-research.yml`) runs

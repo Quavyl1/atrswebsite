@@ -525,7 +525,17 @@ if (chosen === '--analyze') {
     console.log(`   angle: ${sugg.angle}`);
     console.log(`   ${sugg.sourceUrl}\n`);
   });
-  if (!suggestions.length) console.log('No confident suggestions this run (region-limited search; a BRAVE_SEARCH_API_KEY helps).');
+  if (!suggestions.length) console.log('No confident web suggestions this run (region-limited search; a BRAVE_SEARCH_API_KEY helps).');
+  // Knowledge bank layer (always available, shuffled)
+  try {
+    const bankAll = JSON.parse(fs.readFileSync(new URL('../src/sanity/tools/topicBank.json', import.meta.url), 'utf-8'));
+    const bank = (bankAll.topics && bankAll.topics[service]) || [];
+    const shuffledBank = [...bank].sort(() => Math.random() - 0.5).slice(0, 10);
+    if (shuffledBank.length) {
+      console.log(`From the ATRS knowledge bank (${bank.length} banked for this service):`);
+      shuffledBank.forEach((t, i) => console.log(` B${i + 1}. ${t.topic}\n     keyword: ${t.keyword} | intent: ${t.intent}`));
+    }
+  } catch { /* bank optional for CLI */ }
 } else if (chosen === '--rewire') {
   // Outline a relatable article (structure only) before rewriting it fresh.
   const { researchContent } = await import('./lib/web-research.mjs');

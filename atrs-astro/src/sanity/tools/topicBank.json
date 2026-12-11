@@ -1,0 +1,1109 @@
+{
+  "generatedAt": "2026-12-11T11:57:48.681Z",
+  "counts": {
+    "curated": 106,
+    "projectDerived": 13
+  },
+  "topics": {
+    "Transport Planning and Engineering": [
+      {
+        "topic": "How transport planning studies shape new road projects in Kenya",
+        "keyword": "transport planning study Kenya",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "What a corridor transport study includes, step by step",
+        "keyword": "corridor transport study process",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "Transport master plans for fast-growing Kenyan towns: a practical guide",
+        "keyword": "transport master plan Kenya towns",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "How demand forecasting works in transport planning",
+        "keyword": "transport demand forecasting methods",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "Integrating land use and transport planning in new developments",
+        "keyword": "land use transport planning integration",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "What county governments need before commissioning a transport study",
+        "keyword": "county transport study requirements Kenya",
+        "intent": "Commercial investigation (comparing / commissioning)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "Freight and passenger movement: planning for both on shared corridors",
+        "keyword": "freight passenger corridor planning",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "How to scope a transport planning assignment: a terms of reference checklist",
+        "keyword": "transport study terms of reference checklist",
+        "intent": "Commercial investigation (comparing / commissioning)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "Multi-modal transport hubs: planning principles for Kenyan cities",
+        "keyword": "multi-modal transport hub planning Kenya",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "Transport planning for special economic zones and industrial parks",
+        "keyword": "transport planning industrial parks Kenya",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "Reading a transport study as a decision-maker: what to check first",
+        "keyword": "how to review a transport study",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "How PPP road projects use transport studies to reach financial close",
+        "keyword": "PPP road transport study bankability",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "Traffic and transport assessments inside county spatial plans",
+        "keyword": "county spatial plan transport assessment",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "Lessons from regional corridor planning across East Africa",
+        "keyword": "East Africa corridor transport planning",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "Case study: how Rironi–Nakuru–Mau Summit Road PPP was studied, approved and delivered",
+        "keyword": "rironi–nakuru–mau summit road ppp case study",
+        "intent": "Informational (reader wants to learn)",
+        "source": "project-evidence",
+        "sourceTitle": "Rironi–Nakuru–Mau Summit Road PPP",
+        "sourceUrl": "https://atrseng.co.ke/projects/rironi-mau-summit-ppp/",
+        "domain": "ATRS project portfolio",
+        "angle": "Case-study rewire from our own project page (Kenya National Highways Authority (KeNHA), Kiambu, Nyandarua, Nakuru and Baringo Counties, Kenya). Verified facts only: video-based traffic data collection and the decisions the study supported."
+      }
+    ],
+    "Awareness and Behaviour Change": [
+      {
+        "topic": "Designing a road safety awareness campaign that actually changes behaviour",
+        "keyword": "road safety awareness campaign design",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "School zone safety: combining education, enforcement and engineering",
+        "keyword": "school zone road safety programme",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "Why speeding persists on Kenyan highways, and what actually changes it",
+        "keyword": "speeding behaviour change Kenya highways",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "Measuring whether a safety campaign worked",
+        "keyword": "road safety campaign evaluation methods",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "Community engagement for safer trading-centre road sections",
+        "keyword": "community road safety engagement",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "Working with matatu SACCOs on driver behaviour",
+        "keyword": "matatu driver behaviour training",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "Boda boda rider safety: training and awareness approaches that work",
+        "keyword": "boda boda rider safety training Kenya",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "Pedestrian safety campaigns for market and school corridors",
+        "keyword": "pedestrian safety campaign design",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "Using crash data to target awareness campaigns where they matter",
+        "keyword": "crash data targeted safety campaigns",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "Road safety clubs in schools: how to set one up",
+        "keyword": "school road safety clubs Kenya",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "What makes drivers slow down near schools and markets",
+        "keyword": "speed reduction driver behaviour schools markets",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "Partnering with counties on road safety weeks",
+        "keyword": "county road safety week campaign",
+        "intent": "Commercial investigation (comparing / commissioning)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      }
+    ],
+    "Traffic Impact Assessment": [
+      {
+        "topic": "When does a development need a traffic impact assessment in Kenya?",
+        "keyword": "when is a TIA required in Kenya",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "Traffic impact assessments for petrol stations on highway corridors",
+        "keyword": "petrol station TIA Kenya",
+        "intent": "Commercial investigation (comparing / commissioning)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "How much does a traffic impact assessment cost in Kenya?",
+        "keyword": "traffic impact assessment cost Kenya",
+        "intent": "Commercial investigation (comparing / commissioning)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "KeNHA access approval: putting your development access onto a trunk road",
+        "keyword": "KeNHA access approval process",
+        "intent": "Commercial investigation (comparing / commissioning)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "Trip generation explained: how consultants estimate your development traffic",
+        "keyword": "trip generation rates development Kenya",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "Access design mistakes that delay development approvals",
+        "keyword": "development access design mistakes approvals",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "Traffic impact assessments for schools: drop-off and pick-up traffic",
+        "keyword": "school traffic impact assessment",
+        "intent": "Commercial investigation (comparing / commissioning)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "Traffic assessments for hospitals and health facilities",
+        "keyword": "hospital traffic impact assessment",
+        "intent": "Commercial investigation (comparing / commissioning)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "Residential estate TIAs: what county reviewers ask for",
+        "keyword": "residential development TIA Kenya county",
+        "intent": "Commercial investigation (comparing / commissioning)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "Shopping centre traffic studies: parking, access and peak hours",
+        "keyword": "shopping centre traffic study Kenya",
+        "intent": "Commercial investigation (comparing / commissioning)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "How long does a traffic impact assessment take from survey to approval?",
+        "keyword": "how long does a TIA take",
+        "intent": "Commercial investigation (comparing / commissioning)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "What reviewers check in a TIA report, and why reports get rejected",
+        "keyword": "TIA report review rejection reasons",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "Sight distances and deceleration lanes for service stations, explained",
+        "keyword": "service station access sight distance standards",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "Before you commission a TIA: run the free threshold and trip calculator first",
+        "keyword": "TIA threshold calculator Kenya",
+        "intent": "Transactional (ready to brief a consultant)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "Case study: how Community Business Centre TIA was studied, approved and delivered",
+        "keyword": "community business centre tia case study",
+        "intent": "Informational (reader wants to learn)",
+        "source": "project-evidence",
+        "sourceTitle": "Community Business Centre TIA",
+        "sourceUrl": "https://atrseng.co.ke/projects/community-business-centre-tia/",
+        "domain": "ATRS project portfolio",
+        "angle": "Case-study rewire from our own project page (Dawat-E-Hadiyah, Magadi Road (B19), Kenya). Verified facts only: traffic surveys and data collection and the decisions the study supported."
+      },
+      {
+        "topic": "Case study: how Lifestyle Bustani TIA was studied, approved and delivered",
+        "keyword": "lifestyle bustani tia case study",
+        "intent": "Informational (reader wants to learn)",
+        "source": "project-evidence",
+        "sourceTitle": "Lifestyle Bustani TIA",
+        "sourceUrl": "https://atrseng.co.ke/projects/lifestyle-bustani-tia/",
+        "domain": "ATRS project portfolio",
+        "angle": "Case-study rewire from our own project page (Home Bridge Limited, Ruiru–Tatu City–Kiambu Road (B115), Kiambu County, Kenya). Verified facts only: traffic surveys and data collection and the decisions the study supported."
+      },
+      {
+        "topic": "Case study: how Mai Mahiu Service Station TIA was studied, approved and delivered",
+        "keyword": "mai mahiu service station tia case study",
+        "intent": "Informational (reader wants to learn)",
+        "source": "project-evidence",
+        "sourceTitle": "Mai Mahiu Service Station TIA",
+        "sourceUrl": "https://atrseng.co.ke/projects/mai-mahiu-service-station-tia/",
+        "domain": "ATRS project portfolio",
+        "angle": "Case-study rewire from our own project page (Belo Horizonte Limited, Kamirithu, Limuru, Kiambu County, Kenya). Verified facts only: traffic surveys and data collection and the decisions the study supported."
+      }
+    ],
+    "Traffic Engineering and Operations": [
+      {
+        "topic": "Video traffic counts vs manual counts: accuracy, auditability and cost",
+        "keyword": "video vs manual traffic counts",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "How turning movement counts are done, and exactly what you receive",
+        "keyword": "turning movement count survey",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "Junction capacity analysis in plain language: HCM, SIDRA and VISSIM",
+        "keyword": "junction capacity analysis SIDRA HCM",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "Designing safer junctions where minor roads meet high-speed highways",
+        "keyword": "junction design safety high speed roads",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "Traffic signal timing: how engineers decide green times",
+        "keyword": "traffic signal timing design",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "How speed surveys inform safer road design",
+        "keyword": "speed survey road design",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "Axle load surveys and ESALs: what truck traffic does to a road",
+        "keyword": "axle load survey ESAL analysis",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "Origin-destination surveys: finding out where trips really go",
+        "keyword": "origin destination survey methods transport",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "Parking surveys for town centres and new developments",
+        "keyword": "parking survey methodology",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "Managing traffic safely through road construction work zones",
+        "keyword": "construction traffic management plan Kenya",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "Queues and delays: how to read a junction capacity report",
+        "keyword": "queue length delay capacity analysis",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "Classified traffic counts: vehicle classes explained",
+        "keyword": "classified traffic count vehicle classes",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "Counting pedestrians and cyclists: designing for people, not just cars",
+        "keyword": "pedestrian cyclist counts NMT data",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "Journey time surveys using GPS floating cars",
+        "keyword": "journey time survey floating car method",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      }
+    ],
+    "Transport and Mobility Planning": [
+      {
+        "topic": "Planning a BRT corridor: the feasibility steps in order",
+        "keyword": "BRT corridor feasibility steps",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "Sustainable Urban Mobility Plans (SUMP) for Kenyan municipalities",
+        "keyword": "sustainable urban mobility plan Kenya",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "How BRT ridership forecasts are built",
+        "keyword": "BRT ridership demand forecast",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "Integrating matatus into formal public transport planning",
+        "keyword": "matatu integration public transport Kenya",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "Bus priority measures that fall short of full BRT but still work",
+        "keyword": "bus priority measures cities",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "Station area planning: land use around BRT stations",
+        "keyword": "BRT station area planning",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "Public transport service planning: routes, frequencies and fleets",
+        "keyword": "public transport service planning basics",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "What makes BRT projects bankable",
+        "keyword": "BRT project bankability financing",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "First and last mile: walking and cycling access to public transport",
+        "keyword": "first last mile access public transport",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "Mobility planning for fast-growing secondary cities in East Africa",
+        "keyword": "mobility planning secondary cities Africa",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "Fare integration across competing transport operators",
+        "keyword": "integrated fare system public transport",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "How cities phase a BRT network over time",
+        "keyword": "BRT network phasing strategy",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "Gender and inclusion in urban mobility planning",
+        "keyword": "gender inclusive urban mobility planning",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "The data a city needs before reforming public transport",
+        "keyword": "public transport planning data requirements",
+        "intent": "Commercial investigation (comparing / commissioning)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "Inside Kumasi BRT feasibility and design: corridor lessons from a major East African programme",
+        "keyword": "kumasi brt feasibility and design case study",
+        "intent": "Informational (reader wants to learn)",
+        "source": "project-evidence",
+        "sourceTitle": "Kumasi BRT feasibility and design",
+        "sourceUrl": "https://atrseng.co.ke/projects/kumasi-brt-feasibility/",
+        "domain": "ATRS project portfolio",
+        "angle": "Case-study rewire from our own project page (Department of Urban Roads, Kumasi, Ghana). Verified facts only: traffic and passenger demand studies and the decisions the study supported."
+      },
+      {
+        "topic": "Inside Cairo BRT Transition Strategy: corridor lessons from a major East African programme",
+        "keyword": "cairo brt transition strategy case study",
+        "intent": "Informational (reader wants to learn)",
+        "source": "project-evidence",
+        "sourceTitle": "Cairo BRT Transition Strategy",
+        "sourceUrl": "https://atrseng.co.ke/projects/cairo-brt-transition-strategy/",
+        "domain": "ATRS project portfolio",
+        "angle": "Case-study rewire from our own project page (New Urban Communities Authority (NUCA) / Swedfund, Greater Cairo, Egypt). Verified facts only: public transport route and demand assessment and the decisions the study supported."
+      }
+    ],
+    "Sustainable and Low-Emission Transport": [
+      {
+        "topic": "Electric bus feasibility: duty cycles, range and depot charging",
+        "keyword": "electric bus feasibility study",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "Counting transport emissions: greenhouse gas inventories for cities",
+        "keyword": "transport GHG emissions inventory city",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "Electric mobility policy in Kenya: where it is heading",
+        "keyword": "Kenya electric mobility policy",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "Planning charging infrastructure for electric vehicle fleets",
+        "keyword": "EV fleet charging infrastructure planning",
+        "intent": "Commercial investigation (comparing / commissioning)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "How transport projects qualify for climate finance",
+        "keyword": "transport climate finance eligibility",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "Diesel to electric: total cost of ownership for bus fleets",
+        "keyword": "electric bus total cost of ownership",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "Could low emission zones work in African cities?",
+        "keyword": "low emission zones African cities",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "Walking and cycling as climate policy: the NMT investment case",
+        "keyword": "NMT investment climate benefits",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "Cleaner matatus: electrification pathways for informal fleets",
+        "keyword": "informal transport electrification matatu",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "Measuring the air quality benefits of a transport project",
+        "keyword": "transport air quality benefits assessment",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "Solar and off-grid charging for transport depots",
+        "keyword": "solar EV charging depots",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "What a transport emissions baseline study includes",
+        "keyword": "transport emissions baseline study",
+        "intent": "Commercial investigation (comparing / commissioning)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      }
+    ],
+    "Road Safety Engineering": [
+      {
+        "topic": "The stages of a road safety audit, explained stage by stage",
+        "keyword": "road safety audit stages",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "Blackspot studies: finding and treating the locations where people die",
+        "keyword": "blackspot study Kenya roads",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "How much does a road safety audit cost, and who pays for it?",
+        "keyword": "road safety audit cost",
+        "intent": "Commercial investigation (comparing / commissioning)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "Safe system design: what forgiving roads really means",
+        "keyword": "safe system road design principles",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "Speed management on highway sections through trading centres",
+        "keyword": "speed management trading centres roads",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "Choosing the right pedestrian crossing for the road",
+        "keyword": "pedestrian crossing types selection",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "School zone safety design: an engineer checklist",
+        "keyword": "school zone safety design checklist",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "Why development banks require independent road safety audits",
+        "keyword": "development bank road safety audit requirements",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "Road crash data in Kenya: sources, gaps and honest workarounds",
+        "keyword": "road crash data Kenya sources",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "Treating hazardous curves: signs, markings, geometry and speed",
+        "keyword": "hazardous curve treatment road safety",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "Roadside hazards: barriers, poles and clear zones explained",
+        "keyword": "roadside hazard management safety barriers",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "Night driving safety: lighting, delineation and reflectivity",
+        "keyword": "road lighting night time safety",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "Pre-opening safety inspections: what auditors look for",
+        "keyword": "pre-opening road safety inspection",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "From audit findings to fixes: how the designer response process works",
+        "keyword": "road safety audit designer response process",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "Case study: how Nairobi BRT Line 4 (Kifaru) was studied, approved and delivered",
+        "keyword": "nairobi brt line 4 (kifaru) case study",
+        "intent": "Informational (reader wants to learn)",
+        "source": "project-evidence",
+        "sourceTitle": "Nairobi BRT Line 4 (Kifaru)",
+        "sourceUrl": "https://atrseng.co.ke/projects/nairobi-brt-line-4-kifaru/",
+        "domain": "ATRS project portfolio",
+        "angle": "Case-study rewire from our own project page (Nairobi Metropolitan Area Transport Authority (NaMATA), Nairobi, Kenya). Verified facts only: traffic surveys and demand and the decisions the study supported."
+      },
+      {
+        "topic": "Case study: how Kismayo–Baar Sanguuni Road, 60 km was studied, approved and delivered",
+        "keyword": "kismayo–baar sanguuni road, 60 km case study",
+        "intent": "Informational (reader wants to learn)",
+        "source": "project-evidence",
+        "sourceTitle": "Kismayo–Baar Sanguuni Road, 60 km",
+        "sourceUrl": "https://atrseng.co.ke/projects/kismayo-baar-sanguuni-road/",
+        "domain": "ATRS project portfolio",
+        "angle": "Case-study rewire from our own project page (United Nations Office for Project Services (UNOPS), Kismayo–Baar Sanguuni, Jubaland, Somalia). Verified facts only: traffic surveys and data collection and the decisions the study supported."
+      },
+      {
+        "topic": "Inside Addis Ababa BRT B4 and B6: corridor lessons from a major East African programme",
+        "keyword": "addis ababa brt b4 and b6 case study",
+        "intent": "Informational (reader wants to learn)",
+        "source": "project-evidence",
+        "sourceTitle": "Addis Ababa BRT B4 and B6",
+        "sourceUrl": "https://atrseng.co.ke/projects/addis-ababa-brt-b4-b6/",
+        "domain": "ATRS project portfolio",
+        "angle": "Case-study rewire from our own project page (Addis Ababa City Roads Authority, Addis Ababa, Ethiopia). Verified facts only: traffic surveys and corridor performance and the decisions the study supported."
+      },
+      {
+        "topic": "Inside Dar es Salaam BRT Phases 3 and 4: corridor lessons from a major East African programme",
+        "keyword": "dar es salaam brt phases 3 and 4 case study",
+        "intent": "Informational (reader wants to learn)",
+        "source": "project-evidence",
+        "sourceTitle": "Dar es Salaam BRT Phases 3 and 4",
+        "sourceUrl": "https://atrseng.co.ke/projects/dar-es-salaam-brt-phases-3-4/",
+        "domain": "ATRS project portfolio",
+        "angle": "Case-study rewire from our own project page (IFC / World Bank, Dar es Salaam, Tanzania). Verified facts only: corridor geometry and traffic operations and the decisions the study supported."
+      },
+      {
+        "topic": "Inside Kitale–Morpus Road (A1): corridor lessons from a major East African programme",
+        "keyword": "kitale–morpus road (a1) case study",
+        "intent": "Informational (reader wants to learn)",
+        "source": "project-evidence",
+        "sourceTitle": "Kitale–Morpus Road (A1)",
+        "sourceUrl": "https://atrseng.co.ke/projects/kitale-morpus-road/",
+        "domain": "ATRS project portfolio",
+        "angle": "Case-study rewire from our own project page (KeNHA, Trans Nzoia and West Pokot Counties, Kenya). Verified facts only: traffic surveys and crash assessment and the decisions the study supported."
+      },
+      {
+        "topic": "Inside Sirari Corridor Monitoring: corridor lessons from a major East African programme",
+        "keyword": "sirari corridor monitoring case study",
+        "intent": "Informational (reader wants to learn)",
+        "source": "project-evidence",
+        "sourceTitle": "Sirari Corridor Monitoring",
+        "sourceUrl": "https://atrseng.co.ke/projects/sirari-corridor-monitoring/",
+        "domain": "ATRS project portfolio",
+        "angle": "Case-study rewire from our own project page (KeNHA, Kisii and Migori Counties, Kenya). Verified facts only: road safety monitoring and baseline review and the decisions the study supported."
+      },
+      {
+        "topic": "Inside Eldoret Bypass Road Safety Study: corridor lessons from a major East African programme",
+        "keyword": "eldoret bypass road safety study case study",
+        "intent": "Informational (reader wants to learn)",
+        "source": "project-evidence",
+        "sourceTitle": "Eldoret Bypass Road Safety Study",
+        "sourceUrl": "https://atrseng.co.ke/projects/eldoret-bypass-road-safety-study/",
+        "domain": "ATRS project portfolio",
+        "angle": "Case-study rewire from our own project page (KeNHA, Uasin Gishu and Trans Nzoia Counties, Kenya). Verified facts only: road safety audits and network risk assessment and the decisions the study supported."
+      }
+    ],
+    "Data, Analytics and Advisory": [
+      {
+        "topic": "The transport data to collect before making an investment decision",
+        "keyword": "transport data collection investment decisions",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "HDM-4 explained: modelling road deterioration and maintenance budgets",
+        "keyword": "HDM-4 road maintenance modelling",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "Cost-benefit analysis for road projects, in plain language",
+        "keyword": "road project cost benefit analysis CBA",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "How traffic data quality makes or breaks project bankability",
+        "keyword": "traffic data quality project appraisal",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "Setting up a corridor performance monitoring system",
+        "keyword": "corridor performance monitoring transport",
+        "intent": "Commercial investigation (comparing / commissioning)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "Traffic dashboards for road authorities: the KPIs that matter",
+        "keyword": "road authority traffic dashboard KPIs",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "Survey design: count durations and sample sizes that stand up to review",
+        "keyword": "traffic survey design sample size duration",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "Using mobile network and GPS data in transport planning",
+        "keyword": "mobile GPS data transport planning",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "Economic appraisal terms decoded: NPV, EIRR and benefit-cost ratio",
+        "keyword": "NPV EIRR BCR transport appraisal explained",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "Before-and-after studies: proving a road treatment actually worked",
+        "keyword": "before after study road safety evaluation",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "Data audits: stress-testing traffic numbers before you rely on them",
+        "keyword": "traffic data audit verification",
+        "intent": "Commercial investigation (comparing / commissioning)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      },
+      {
+        "topic": "Building the transport evidence base inside a county development plan",
+        "keyword": "county development plan transport data CIDP",
+        "intent": "Informational (reader wants to learn)",
+        "source": "knowledge-bank",
+        "sourceTitle": "ATRS Knowledge Bank",
+        "domain": "ATRS Knowledge Bank",
+        "angle": "Evergreen topic from the ATRS knowledge bank. Research the live SERP at generate time, answer first, and cite ATRS project evidence."
+      }
+    ]
+  }
+}

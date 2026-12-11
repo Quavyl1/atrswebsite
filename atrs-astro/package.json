@@ -9,7 +9,8 @@
     "agent:draft": "node scripts/atrs-content-agent.mjs",
     "preview": "astro preview",
     "studio": "sanity dev -p 3333",
-    "evidence": "node scripts/build-project-evidence.mjs"
+    "evidence": "node scripts/build-project-evidence.mjs",
+    "topics": "node scripts/build-topic-bank.mjs"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^11.2.0",

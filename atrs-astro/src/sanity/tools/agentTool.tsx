@@ -77,6 +77,21 @@ const TOPIC_SUGGESTIONS: Record<string, string[]> = {
   ],
 };
 
+// Built-in topic knowledge bank (scripts/build-topic-bank.mjs): 100+
+// curated topics per discipline plus case-study topics derived from the
+// portfolio, so suggestions never depend only on live scraping.
+import topicBankData from './topicBank.json';
+const TOPIC_BANK: Record<string, any[]> = ((topicBankData as any) && (topicBankData as any).topics) || {};
+
+function shuffled<T>(arr: T[]): T[] {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
 // Verified project evidence for citations. Primary source is the website's
 // own live feed, /project-evidence.json, regenerated from the portfolio on
 // every site build, so new or edited project pages become citable with no
@@ -295,11 +310,14 @@ export function AgentToolComponent() {
       } catch (feedErr) {
         daily = [];
       }
+      // Knowledge bank layer: shuffled fresh every fetch so regeneration
+      // surfaces different topics from the 100+ banked options.
+      const bank = shuffled(TOPIC_BANK[service] || []).map((t: any) => ({ ...t, bank: true }));
       const res = await fetch(`https://atrseng.co.ke/api/research?mode=topics&service=${encodeURIComponent(service)}&variant=${topicVariant}`);
       const data = await res.json();
       const web = Array.isArray(data.suggestions) ? data.suggestions : [];
       setTopicVariant(topicVariant + 1);
-      setTopicSuggestions([...daily, ...web].slice(0, 16));
+      setTopicSuggestions([...daily, ...bank, ...web].slice(0, 30));
       setSuggestionStart(0);
     } catch (err) {
       setTopicSuggestions([]);
@@ -313,9 +331,10 @@ export function AgentToolComponent() {
     setPrimaryKeyword(sugg.keyword || '');
     if (sugg.intent) setSearchIntent(sugg.intent);
     setPubType(autoPubType(sugg.topic).type);
-    // News pitches are pegs, not articles to rewire: the draft is written
-    // fresh from keyword research, never from the news story's text.
-    setRelatableUrl(sugg.newsPeg ? '' : (sugg.sourceUrl || ''));
+    // News pitches and knowledge-bank topics are starting points, not
+    // articles to rewire: the draft is written fresh from keyword
+    // research and project evidence, never from a source's text.
+    setRelatableUrl(sugg.newsPeg || sugg.bank ? '' : (sugg.sourceUrl || ''));
     setSerpNotes(`Web research: relatable source "${sugg.sourceTitle}" on ${sugg.domain} (${sugg.sourceUrl}). Angle: ${sugg.angle}`);
   };
 
