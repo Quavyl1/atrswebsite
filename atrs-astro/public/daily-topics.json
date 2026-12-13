@@ -1,181 +1,56 @@
 {
-  "generatedAt": "2026-12-12T20:21:50.795Z",
-  "runDate": "2026-12-12",
+  "generatedAt": "2026-12-13T19:41:48.938Z",
+  "runDate": "2026-12-13",
   "region": "Kenya, Somalia and East Africa",
-  "storiesConsidered": 7,
+  "storiesConsidered": 2,
   "pitches": [
     {
-      "id": "d25dbc2f26c6",
-      "topic": "Tribunal extends order blocking NTSA licence revocations",
-      "storyTitle": "Tribunal extends order blocking NTSA licence revocations",
-      "storyUrl": "https://news.google.com/rss/articles/CBMic0FVX3lxTFB2OE1sVmIxVWpfWGVsVUtKRlFpc0NDOS0ybEpaRVRNR09yRE03eHVoLVB5b1RybUtaUHk5U0NGLVlFdFNoRElCOUVlbHBieVAxa3ZLcFNSU2hidk44dndfZWkwVGt0c1N3em0xVWp1ODFBUVU?oc=5",
-      "source": "5050 Markets Kenya",
-      "publishedAt": "2026-12-11T21:50:04.000Z",
+      "id": "45cbcf77222a",
+      "topic": "Tribunal Extends Orders Stopping NTSA From Suspending 300,000 Driving Licences",
+      "storyTitle": "Tribunal Extends Orders Stopping NTSA From Suspending 300,000 Driving Licences",
+      "storyUrl": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNVVdOSmNPSVNIamQwaFZXcFdOQ01qTUJDN0JjeGN0Z185OHNJSjRDVldjODVEdlBYQ0pEZXlIUTFqUDVzY205ejhUUktpTUs1RERpbjBoOXIzTVlHN25tclhHeEdZQ2pzTjJUZ0twdVJNQTc0YmV2S0xvUHpBZUMxenJnSUtOYmpYd2w4eWM4MHZIS2RvLWhJd2h0NU10TmZiR2hkYzZ3?oc=5",
+      "source": "Capital FM Africa",
+      "publishedAt": "2026-12-11T05:45:29.000Z",
       "service": "Transport Planning and Engineering",
       "keyword": "transport planning kenya corridors",
       "intent": "Informational (reader wants to learn)",
-      "angle": "News peg: this story from 5050 Markets Kenya. ATRS angle: explain, in plain language, what it means in practice for county governments, transport authorities and development partners — the standards and approval steps behind the headline, what decision-makers should do next, and evidence from a related delivered ATRS project. Fresh writing; do not copy the news article.",
+      "angle": "News peg: this story from Capital FM Africa. ATRS angle: explain, in plain language, what it means in practice for county governments, transport authorities and development partners — the standards and approval steps behind the headline, what decision-makers should do next, and evidence from a related delivered ATRS project. Fresh writing; do not copy the news article.",
       "evidenceGaps": [
         "Verify every fact against the primary source (authority statement, gazette notice or official report) before citing any figure.",
         "Find the underlying data or document the headline is based on; the RSS snippet is a lead, not evidence.",
         "Add ATRS first-party evidence from a related delivered project (the drafting agent matches this automatically)."
       ],
-      "score": 70,
+      "score": 55,
       "scoreBreakdown": {
         "relevance": 15,
-        "region": 20,
-        "authority": 20,
-        "timeliness": 15
-      },
-      "status": "new"
-    },
-    {
-      "id": "617cfc1e1c69",
-      "topic": "Last call: NTSA warns motorists to collect logbooks before disposal",
-      "storyTitle": "Last call: NTSA warns motorists to collect logbooks before disposal",
-      "storyUrl": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPRHlwcFlfQVBxQ1loVngyODVuUjV6Wi1tQzBnd2RlNTdDdlJYRTJNYTBwSEQ1cHRMSWNma1RyZlZNZVBxSWota0dDQm9ZWW5QRmkzOHk2U0Z5cG1YeHFwclpuaXJUNXBUUVc1SVpITHJyVEE3eFlCalQxbWJ6YnIxT3JWU3o2V0hNUXR6UzdBeEc5MGNsRkpWQ1dUd1VwRXFBYnlTVGJaV1VxUVo2QVE?oc=5",
-      "source": "The Star, Kenya",
-      "publishedAt": "2026-12-11T16:15:00.000Z",
-      "service": "Transport Planning and Engineering",
-      "keyword": "highway starts carrier identity",
-      "intent": "Informational (reader wants to learn)",
-      "angle": "News peg: this story from The Star, Kenya. ATRS angle: explain, in plain language, what it means in practice for county governments, transport authorities and development partners — the standards and approval steps behind the headline, what decision-makers should do next, and evidence from a related delivered ATRS project. Fresh writing; do not copy the news article.",
-      "evidenceGaps": [
-        "Verify every fact against the primary source (authority statement, gazette notice or official report) before citing any figure.",
-        "Find the underlying data or document the headline is based on; the RSS snippet is a lead, not evidence.",
-        "Add ATRS first-party evidence from a related delivered project (the drafting agent matches this automatically)."
-      ],
-      "score": 65,
-      "scoreBreakdown": {
-        "relevance": 15,
-        "region": 20,
+        "region": 10,
         "authority": 20,
         "timeliness": 10
       },
       "status": "new"
     },
     {
-      "id": "05a6e16bc044",
-      "topic": "NTSA directs motorists with suspended licences to bring two documents to offices",
-      "storyTitle": "NTSA directs motorists with suspended licences to bring two documents to offices",
-      "storyUrl": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNV3YzdndjTlJXc09TdnY4cGhrdXFGZEN1WUk2a3Boc0Y3dE9EejdyeHJKcVNjVlp0MW1icm4zZG9VYWtfeW1YSC1Wc2pNT05jd1pzMDFkM1Z5aFotMzEyNnVwQTEtTkEwaU1uMFQxSlhmbFNJcHE2RHozMHNtQlJPT05yT2g3bkdhSkx3b3JORjVKZjdqSXA2X2pINmMtdnhnd3BzZnhsQ2szNlY0d25KemNPb1RteEZNR1NuLXJHYw?oc=5",
-      "source": "Pulse Kenya",
-      "publishedAt": "2026-12-10T12:57:48.000Z",
+      "id": "440a60b10b1a",
+      "topic": "Kenyans seek safety upgrades and town access in Nairobi-Mombasa Highway dual carriageway plans",
+      "storyTitle": "Kenyans seek safety upgrades and town access in Nairobi-Mombasa Highway dual carriageway plans",
+      "storyUrl": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOZGhSYUVkU1VkLVM0RUIyMDBSUmFCTnR1SWltbWV5Z0hRTTFFeEgzMzl5ZjRCNGtyOTRMV2dzRHZraUlaalhUZDdoV3FwN0ZxcG5HR2l0N2EybjhxQnJDQUd2eGRmdGgwMllwSk1EeFZBd2R4cUVqeG9XaWZvekFQNksxTFFERFJUajZsTU54N213cHZvT3BZYmZtR29aTjFxVVJmQno3R0h6X2ZfNDVWclNEZWtFOHB0UnpLV042eEcwTEZRYVRnS2VRWmF1T05ZMWowdDFQaEN4Zw?oc=5",
+      "source": "Mjengo Hub",
+      "publishedAt": "2026-12-13T08:57:11.000Z",
       "service": "Transport Planning and Engineering",
-      "keyword": "nhtsa national highway traffic",
+      "keyword": "kenyans seek safety upgrades town",
       "intent": "Informational (reader wants to learn)",
-      "angle": "News peg: this story from Pulse Kenya. ATRS angle: explain, in plain language, what it means in practice for county governments, transport authorities and development partners — the standards and approval steps behind the headline, what decision-makers should do next, and evidence from a related delivered ATRS project. Fresh writing; do not copy the news article.",
+      "angle": "News peg: this story from Mjengo Hub. ATRS angle: explain, in plain language, what it means in practice for county governments, transport authorities and development partners — the standards and approval steps behind the headline, what decision-makers should do next, and evidence from a related delivered ATRS project. Fresh writing; do not copy the news article.",
       "evidenceGaps": [
         "Verify every fact against the primary source (authority statement, gazette notice or official report) before citing any figure.",
         "Find the underlying data or document the headline is based on; the RSS snippet is a lead, not evidence.",
         "Add ATRS first-party evidence from a related delivered project (the drafting agent matches this automatically)."
       ],
-      "score": 65,
+      "score": 43,
       "scoreBreakdown": {
-        "relevance": 15,
-        "region": 20,
-        "authority": 20,
-        "timeliness": 10
-      },
-      "status": "new"
-    },
-    {
-      "id": "41e2c57391c1",
-      "topic": "KeNHA marks structures along Kangundo Road for possible removal",
-      "storyTitle": "KeNHA marks structures along Kangundo Road for possible removal",
-      "storyUrl": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9VMjQ3TGZsR0JfZ01DTkFTc2V1alNpX083TGQzTWVkOXNreUE0MmtLQ0owNFdVNTdYQzBpdVNLZjNpanBDQUFpNzNObzQxRmRlLVZDVnBFS0NpeTRFUThhRWdYakZvbnU4dDhsbVJlWG9aa1VzNmc?oc=5",
-      "source": "5050 Markets Kenya",
-      "publishedAt": "2026-12-08T16:20:55.000Z",
-      "service": "Transport Planning and Engineering",
-      "keyword": "transport planning kenya corridors",
-      "intent": "Informational (reader wants to learn)",
-      "angle": "News peg: this story from 5050 Markets Kenya. ATRS angle: explain, in plain language, what it means in practice for county governments, transport authorities and development partners — the standards and approval steps behind the headline, what decision-makers should do next, and evidence from a related delivered ATRS project. Fresh writing; do not copy the news article.",
-      "evidenceGaps": [
-        "Verify every fact against the primary source (authority statement, gazette notice or official report) before citing any figure.",
-        "Find the underlying data or document the headline is based on; the RSS snippet is a lead, not evidence.",
-        "Add ATRS first-party evidence from a related delivered project (the drafting agent matches this automatically)."
-      ],
-      "score": 60,
-      "scoreBreakdown": {
-        "relevance": 15,
-        "region": 20,
-        "authority": 20,
-        "timeliness": 5
-      },
-      "status": "new"
-    },
-    {
-      "id": "ad7e2891b06f",
-      "topic": "NTSA turns to cameras, social media to hunt traffic offenders",
-      "storyTitle": "NTSA turns to cameras, social media to hunt traffic offenders",
-      "storyUrl": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPeE1uQ3NpQXIyZzdkbjFzVzh0MnVOeUtuSDNFU1A0YTlTV1pWUjhTNG02SlNpUUpEQUo2SVZSOVkyY0licTljeDZBTTl0dktIZmNpbVpOY3lGanQ3UExqcVUwZHpaekdkZS1FLUJZdzhBcWt6dmkyOVptWnFIcEwybHdqSGNVdnU0M19nWVBOeHBGcTlBVHJaeGdGTmpvRDZZM2lhWg?oc=5",
-      "source": "Daily Nation",
-      "publishedAt": "2026-12-07T09:34:43.000Z",
-      "service": "Traffic Engineering and Operations",
-      "keyword": "ntsa turns cameras social media",
-      "intent": "Informational (reader wants to learn)",
-      "angle": "News peg: this story from Daily Nation. ATRS angle: explain, in plain language, what it means in practice for transport sector decision-makers — the standards and approval steps behind the headline, what decision-makers should do next, and evidence from a related delivered ATRS project. Fresh writing; do not copy the news article.",
-      "evidenceGaps": [
-        "Verify every fact against the primary source (authority statement, gazette notice or official report) before citing any figure.",
-        "Find the underlying data or document the headline is based on; the RSS snippet is a lead, not evidence.",
-        "Add ATRS first-party evidence from a related delivered project (the drafting agent matches this automatically)."
-      ],
-      "score": 48,
-      "scoreBreakdown": {
-        "relevance": 23,
-        "region": 0,
-        "authority": 20,
-        "timeliness": 5
-      },
-      "status": "new"
-    },
-    {
-      "id": "80d43a02ff5a",
-      "topic": "Over 10,000 learners stranded as driving schools clash with NTSA",
-      "storyTitle": "Over 10,000 learners stranded as driving schools clash with NTSA",
-      "storyUrl": "https://news.google.com/rss/articles/CBMingFBVV95cUxPRXVOZTNTWkw1VVA3X0dOS19HV045NjQtOFJ1SG5qSUJkOWEtYldWbjYwSnduREtUb0VjT2k0TmNBTnJ3ZzVQQjRyd2M0SXZRVHU1VmtPcXI3NWNUcXBaV0lqaHp2UXFiRVpRMF9Zdzd0UzVQZ2pnTGp6eWFOTTAyQ0dBM2QyUlNma2NQQl9mbm4tX1hESlQxbVRjUFpsZw?oc=5",
-      "source": "Education News",
-      "publishedAt": "2026-12-07T18:56:31.000Z",
-      "service": "Transport Planning and Engineering",
-      "keyword": "over 10000 learners stranded driving",
-      "intent": "Informational (reader wants to learn)",
-      "angle": "News peg: this story from Education News. ATRS angle: explain, in plain language, what it means in practice for county governments, transport authorities and development partners — the standards and approval steps behind the headline, what decision-makers should do next, and evidence from a related delivered ATRS project. Fresh writing; do not copy the news article.",
-      "evidenceGaps": [
-        "Verify every fact against the primary source (authority statement, gazette notice or official report) before citing any figure.",
-        "Find the underlying data or document the headline is based on; the RSS snippet is a lead, not evidence.",
-        "Add ATRS first-party evidence from a related delivered project (the drafting agent matches this automatically)."
-      ],
-      "score": 40,
-      "scoreBreakdown": {
-        "relevance": 15,
-        "region": 0,
-        "authority": 20,
-        "timeliness": 5
-      },
-      "status": "new"
-    },
-    {
-      "id": "fa0d278823cf",
-      "topic": "Safaricom Partners with Go-Pay to Digitise Matatu Fare Payments in Kenya",
-      "storyTitle": "Safaricom Partners with Go-Pay to Digitise Matatu Fare Payments in Kenya",
-      "storyUrl": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPYnVFWjhiQk9UWHgxRjRoaXE2a1NDZU9WdDFjaTRXUWx0VXd3Unl0Y1NiSUVnTTJFQ05ycHV2LUpzV1JUUlhRUG5xNlZ6VExRWG1KcXB3c1FtcWtGVm90dENBempPWTJucmFwRFBEZVBlTHM1c0VPS2ZhbWRvUFNpZ0xTUkNkOEtaU2Y0Q21ZSmhBZzY5WkZ3?oc=5",
-      "source": "Pulse Kenya",
-      "publishedAt": "2026-12-08T03:53:09.000Z",
-      "service": "Transport and Mobility Planning",
-      "keyword": "safaricom partners with gopay digitise",
-      "intent": "Informational (reader wants to learn)",
-      "angle": "News peg: this story from Pulse Kenya. ATRS angle: explain, in plain language, what it means in practice for county governments, transport authorities and development partners — the standards and approval steps behind the headline, what decision-makers should do next, and evidence from a related delivered ATRS project. Fresh writing; do not copy the news article.",
-      "evidenceGaps": [
-        "Verify every fact against the primary source (authority statement, gazette notice or official report) before citing any figure.",
-        "Find the underlying data or document the headline is based on; the RSS snippet is a lead, not evidence.",
-        "Add ATRS first-party evidence from a related delivered project (the drafting agent matches this automatically)."
-      ],
-      "score": 25,
-      "scoreBreakdown": {
-        "relevance": 0,
+        "relevance": 8,
         "region": 20,
         "authority": 0,
-        "timeliness": 5
+        "timeliness": 15
       },
       "status": "new"
     }
