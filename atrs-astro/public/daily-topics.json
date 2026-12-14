@@ -1,53 +1,28 @@
 {
-  "generatedAt": "2026-12-13T19:41:48.938Z",
-  "runDate": "2026-12-13",
+  "generatedAt": "2026-12-14T21:55:16.695Z",
+  "runDate": "2026-12-14",
   "region": "Kenya, Somalia and East Africa",
-  "storiesConsidered": 2,
+  "storiesConsidered": 1,
   "pitches": [
     {
-      "id": "45cbcf77222a",
-      "topic": "Tribunal Extends Orders Stopping NTSA From Suspending 300,000 Driving Licences",
-      "storyTitle": "Tribunal Extends Orders Stopping NTSA From Suspending 300,000 Driving Licences",
-      "storyUrl": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNVVdOSmNPSVNIamQwaFZXcFdOQ01qTUJDN0JjeGN0Z185OHNJSjRDVldjODVEdlBYQ0pEZXlIUTFqUDVzY205ejhUUktpTUs1RERpbjBoOXIzTVlHN25tclhHeEdZQ2pzTjJUZ0twdVJNQTc0YmV2S0xvUHpBZUMxenJnSUtOYmpYd2w4eWM4MHZIS2RvLWhJd2h0NU10TmZiR2hkYzZ3?oc=5",
-      "source": "Capital FM Africa",
-      "publishedAt": "2026-12-11T05:45:29.000Z",
-      "service": "Transport Planning and Engineering",
-      "keyword": "transport planning kenya corridors",
+      "id": "02f3db5d213b",
+      "topic": "Festive season travel: Major accident blackspots to watch out for on Kenyan roads",
+      "storyTitle": "Festive season travel: Major accident blackspots to watch out for on Kenyan roads",
+      "storyUrl": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOUXd4c05wVTdUYUMyRzVyVkRMMzBwTzYxajJWUkY5VWI1eEEwN2g0eTAzUXo4U1hVc1BrQ1pHZk13TDQyLXc0WUJYemxsMTdEN1Nuc2xYVEhuUzBpaXJsZlYydGM0TlZvMGF1MkNLNHBxNTMzRGVISGVXQWltRVJ3SVpjeDYtbXFrYU9CcFZCNUZhTVVzb19FYlZDQzBEY2NRdURuTmVLcTZ5RlNUeFk0MTBlWUprUzNfVjNtc211LWJ6MC1nQU1zWkVB?oc=5",
+      "source": "Pulse Kenya",
+      "publishedAt": "2026-12-14T09:10:53.000Z",
+      "service": "Road Safety Engineering",
+      "keyword": "road safety audit stages",
       "intent": "Informational (reader wants to learn)",
-      "angle": "News peg: this story from Capital FM Africa. ATRS angle: explain, in plain language, what it means in practice for county governments, transport authorities and development partners — the standards and approval steps behind the headline, what decision-makers should do next, and evidence from a related delivered ATRS project. Fresh writing; do not copy the news article.",
+      "angle": "News peg: this story from Pulse Kenya. ATRS angle: explain, in plain language, what it means in practice for road authorities and development partners — the standards and approval steps behind the headline, what decision-makers should do next, and evidence from a related delivered ATRS project. Fresh writing; do not copy the news article.",
       "evidenceGaps": [
         "Verify every fact against the primary source (authority statement, gazette notice or official report) before citing any figure.",
         "Find the underlying data or document the headline is based on; the RSS snippet is a lead, not evidence.",
         "Add ATRS first-party evidence from a related delivered project (the drafting agent matches this automatically)."
       ],
-      "score": 55,
+      "score": 49,
       "scoreBreakdown": {
-        "relevance": 15,
-        "region": 10,
-        "authority": 20,
-        "timeliness": 10
-      },
-      "status": "new"
-    },
-    {
-      "id": "440a60b10b1a",
-      "topic": "Kenyans seek safety upgrades and town access in Nairobi-Mombasa Highway dual carriageway plans",
-      "storyTitle": "Kenyans seek safety upgrades and town access in Nairobi-Mombasa Highway dual carriageway plans",
-      "storyUrl": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOZGhSYUVkU1VkLVM0RUIyMDBSUmFCTnR1SWltbWV5Z0hRTTFFeEgzMzl5ZjRCNGtyOTRMV2dzRHZraUlaalhUZDdoV3FwN0ZxcG5HR2l0N2EybjhxQnJDQUd2eGRmdGgwMllwSk1EeFZBd2R4cUVqeG9XaWZvekFQNksxTFFERFJUajZsTU54N213cHZvT3BZYmZtR29aTjFxVVJmQno3R0h6X2ZfNDVWclNEZWtFOHB0UnpLV042eEcwTEZRYVRnS2VRWmF1T05ZMWowdDFQaEN4Zw?oc=5",
-      "source": "Mjengo Hub",
-      "publishedAt": "2026-12-13T08:57:11.000Z",
-      "service": "Transport Planning and Engineering",
-      "keyword": "kenyans seek safety upgrades town",
-      "intent": "Informational (reader wants to learn)",
-      "angle": "News peg: this story from Mjengo Hub. ATRS angle: explain, in plain language, what it means in practice for county governments, transport authorities and development partners — the standards and approval steps behind the headline, what decision-makers should do next, and evidence from a related delivered ATRS project. Fresh writing; do not copy the news article.",
-      "evidenceGaps": [
-        "Verify every fact against the primary source (authority statement, gazette notice or official report) before citing any figure.",
-        "Find the underlying data or document the headline is based on; the RSS snippet is a lead, not evidence.",
-        "Add ATRS first-party evidence from a related delivered project (the drafting agent matches this automatically)."
-      ],
-      "score": 43,
-      "scoreBreakdown": {
-        "relevance": 8,
+        "relevance": 14,
         "region": 20,
         "authority": 0,
         "timeliness": 15
