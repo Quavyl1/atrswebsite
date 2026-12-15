@@ -457,7 +457,16 @@ async function runAgent(blueprintKey = 'petrol-station-tia') {
   console.log(`   Writing rules:   ${bannedFound.length ? 'FOUND BANNED: ' + bannedFound.join(', ') : 'clean (no em dashes / banned phrases)'}`);
   console.log(`   Publish log:     publish today; review in 90 days; judge on impressions first.`);
 
-  const documentId = `drafts.${bp.slug}`;
+  // Never silently overwrite an existing draft (a human may have edited
+  // it): preserve it and write the new generation alongside, date-suffixed.
+  let documentId = `drafts.${bp.slug}`;
+  try {
+    const existing = await client.getDocument(documentId);
+    if (existing) {
+      documentId = `drafts.${bp.slug}-${new Date().toISOString().slice(0, 10).replace(/-/g, '')}`;
+      console.log(`Existing draft preserved untouched; new generation saved as: ${documentId}`);
+    }
+  } catch { /* fall back to standard id */ }
 
   const articleUrl = `https://atrseng.co.ke/insights/${bp.slug}/`;
 

@@ -836,8 +836,20 @@ Nairobi, Kenya - info@atrseng.co.ke`;
         keyword: computedKeyword,
       };
 
-      // 6. Create Draft in Sanity
-      const docId = `drafts.${cleanSlug}`;
+      // 6. Create Draft in Sanity. Never silently overwrite an existing
+      // draft: a human may have edited it. Preserve it and write the new
+      // generation alongside with a date suffix.
+      let docId = `drafts.${cleanSlug}`;
+      let preservedExisting = false;
+      try {
+        const existing = await client.fetch(`*[_id == $id][0]{ _id }`, { id: docId });
+        if (existing && existing._id) {
+          preservedExisting = true;
+          docId = `drafts.${cleanSlug}-${new Date().toISOString().slice(0, 10).replace(/-/g, '')}`;
+        }
+      } catch (existErr) {
+        // If the check fails, fall back to the standard id.
+      }
       const doc = {
         _id: docId,
         _type: 'article',
@@ -873,6 +885,7 @@ Nairobi, Kenya - info@atrseng.co.ke`;
         topic: service,
         imageDescription,
         url: articleUrl,
+        preservedExisting,
         webReferences: webReferences.map((r: any) => ({ title: r.title, url: r.url, domain: r.domain })),
         relatable: contentResearch
           ? {
@@ -1180,6 +1193,11 @@ Nairobi, Kenya - info@atrseng.co.ke`;
             <p style={{ margin: '0 0 10px', fontSize: '0.85rem', color: '#4B5563' }}>
               <strong>Discipline:</strong> {createdDraft.topic} &bull; <strong>Status:</strong> Saved as Draft in Sanity Studio
             </p>
+            {createdDraft.preservedExisting && (
+              <p style={{ margin: '0 0 10px', fontSize: '0.85rem', color: '#92400E', background: '#FFFBEB', border: '1px dashed #F59E0B', borderRadius: '6px', padding: '8px 12px' }}>
+                ⚠️ A draft for this topic already existed, so it was <strong>preserved untouched</strong> (your edits are safe). This new generation was saved alongside it with a date suffix. Delete whichever one you don't need.
+              </p>
+            )}
             <div style={{ background: '#FFFBEB', border: '1px dashed #F59E0B', padding: '10px 14px', borderRadius: '6px' }}>
               <p style={{ margin: 0, fontSize: '0.82rem', color: '#92400E' }}>
                 📸 <strong>{createdDraft.imageDescription}</strong>
