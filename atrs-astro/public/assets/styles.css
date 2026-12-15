@@ -525,7 +525,3 @@ a.pillar{text-decoration:none}
   }
 }
 
-/* HD vector logo (inline SVG, inherits Inter) */
-.atrs-logo-svg{height:50px;width:auto;display:block}
-.splash-logo-svg{width:min(440px,86vw);height:auto;display:block}
-@media (max-width:860px){.atrs-logo-svg{height:42px}}
