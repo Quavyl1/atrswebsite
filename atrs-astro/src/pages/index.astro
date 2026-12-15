@@ -31,9 +31,10 @@ const website = JSON.stringify({
 (function () {
   var splash = document.getElementById('splash');
   if (!splash) return;
-  var seen = false;
-  try { seen = !!sessionStorage.getItem('atrs-splash'); } catch (e) { /* private mode */ }
-  if (seen || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  // The opening logo plays on every fresh load of the homepage (including
+  // hard refreshes). Back/forward cache restores keep the post-splash DOM,
+  // so it does not replay when navigating back.
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     splash.remove();
     return;
   }
@@ -43,7 +44,6 @@ const website = JSON.stringify({
   function hide() {
     if (done) return;
     done = true;
-    try { sessionStorage.setItem('atrs-splash', '1'); } catch (e) { /* ignore */ }
     splash.classList.add('splash-done');
     setTimeout(function () { splash.remove(); }, 950);
   }
