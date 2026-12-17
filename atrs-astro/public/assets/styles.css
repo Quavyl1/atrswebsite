@@ -426,6 +426,7 @@ a.pillar{text-decoration:none}
 .article-author-bio { font-size: 0.9rem; color: var(--text); margin-top: 6px; }
 
 /* AEO & Search Questions Section */
+.article-standfirst{font-size:1.12rem;line-height:1.65;color:var(--ink);font-weight:500;border-left:4px solid var(--gold);padding:4px 0 4px 18px;margin:0 0 8px}
 .article-aeo { background: var(--gold-soft); border: 1.5px solid var(--gold); border-radius: var(--radius); padding: 24px; margin: 36px 0; }
 .article-aeo-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
 .article-aeo-header h3 { font-size: 1.15rem; color: var(--ink); margin: 0; }
@@ -526,4 +527,3 @@ a.pillar{text-decoration:none}
     transform: none !important;
   }
 }
-

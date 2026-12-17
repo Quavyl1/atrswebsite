@@ -21,23 +21,32 @@ publishes. It never invents facts, prices, authors or results.
 
 ## What every draft contains
 
-1. **In Short** opener: two paragraphs, 80–110 words. Paragraph one stands
-   alone so AI assistants can quote it.
-2. **Statutory and Authority Framework** with the exact-keyword anchor
-   linking to the matching service page.
-3. **Standards at a Glance**: checkable rows (trigger, baseline data,
-   method, approving authority, deliverable).
-4. **Engineering Analysis** with the calculator or guides link.
-5. **Verified Facts and Field Evidence**: facts auto-cited from the website
-   project portfolio, each linked to its project page, plus any facts you
-   supplied (labelled "Author supplied"). If nothing matches and you supply
-   nothing, an explicit `[VERIFY]` placeholder appears instead.
-6. **Delivered Project Evidence** linking to a real ATRS project page.
-7. **Practical Recommendations** and a contact CTA.
-8. **Frequently Asked Questions**: four questions, 2–3 sentence answers.
-9. **Sources and Reference Register** (KeNHA, PLUPA, NTSA, HCM, World Bank/AfDB).
+The PortableText article body is deliberately compact: requirements and
+method, a few checkable standards, verified ATRS project evidence, practical
+next steps and a contact link. Verified facts are linked to their portfolio
+pages; key-personnel experience is labelled honestly. Live web references
+are included only when they pass authority, relevance and link-verification
+gates. No fabricated fallback sources are added.
 
-Internal links: four distinct anchors, never the same anchor to two URLs.
+The SEO summary (excerpt/meta description) is stored as metadata, not as a
+body section. It is concise (under 155 characters), begins with the topic's
+primary keyword and appears separately as the article standfirst, card copy
+and search description. The FAQ list is stored in its own `faqItems` field,
+not in PortableText. The agent creates question/answer pairs from the
+article's own scope, baseline, method, authority and deliverable sections;
+relevant cost/timeline questions from content research may replace one FAQ
+with a scope-based answer. When the article is published, the site build
+renders the summary and FAQs separately and emits FAQ structured data.
+
+For older Sanity articles with summary/FAQ sections inside the body, the
+page renderer removes those sections from the visible body, uses the existing
+excerpt/SEO description as the standfirst, and extracts legacy FAQ pairs for
+the separate FAQ panel. If a published article has no stored or legacy FAQs,
+the page derives up to four from the article's own section headings and first
+paragraphs.
+
+Internal links are contextual and distinct; the quality gate reports the
+actual anchors included.
 
 ## Where the verified facts come from
 
@@ -64,25 +73,23 @@ written as "ATRS delivered…".
 
 ## The quality gate (computed, not fixed)
 
-Every run scores the actual draft out of 80 across ten checks: no existing
-published page owns the slug (update instead of duplicating), title rule
-(keyword first, colon, one promise, ~58 chars, no year on service guides),
-In Short word count, FAQ count, internal links, verified proof present,
-SERP check recorded, writing-rules scan (no em dashes; banned filler:
-"foundation", "landscape", "ever-evolving", "it's not just…", "here's the
-thing"), meta description under 160 characters, real named author.
-Failed checks show in red in the Studio result panel. Do not publish a
-draft with red items unresolved.
+Every run scores the actual draft out of 80 across computed checks: no
+published duplicate, keyword-first title, concise SEO summary (under 155
+characters, outside the body), separately stored FAQs generated from article
+content, internal links actually included, verified project evidence, SERP
+review, writing-rules scan, real author, web references and relatable-content
+coverage where applicable. Failed checks show in red in the Studio result
+panel. Review them before publishing.
 
 ## Internet research in Sanity Studio
 
 The Studio agent uses the same scrub through the website's server-side
 research endpoint, `atrseng.co.ke/api/research` (a Cloudflare Pages
 Function in `functions/api/research.js`), because browsers cannot fetch
-search engines or authority sites directly. In the agent form, keep
-**"Scrub the web for verified references"** ticked: the draft's Sources
-register then cites live, verified external references instead of the
-standing list, and the quality gate reports how many were cited. A
+search engines or authority sites directly. Web reference scrubbing runs automatically during generation: verified
+external references are added to the compact article body only when they
+pass the authority and relevance gates; the quality gate reports how many
+were cited. If none pass, the draft does not add generic unverified sources. A
 **Backlink Prospects Finder** card under the form runs the mention and
 directory scrub on demand.
 
@@ -96,7 +103,7 @@ project. The endpoint picks the key up automatically.
 
 The Studio form is deliberately minimal: **topic, service, author,
 Generate**. Everything in this section runs in the background when you
-click Generate (overrides live under the collapsed **Optional extras**).
+click Generate (overrides live under the collapsed **AI Agent · Others**).
 The agent:
 
 1. **Selects the publication type from the title's language** (rules and
@@ -183,6 +190,22 @@ how many of their section themes our own structure covers. Anything under
 CLI equivalents: `node scripts/atrs-content-agent.mjs --topics "Road Safety Engineering"`
 prints researched suggestions; `--rewire <url>` prints an article outline
 (structure, questions, claims to verify) before you rewrite it.
+
+## CLI secret handling
+
+The CLI drafting agent reads `SANITY_AUTH_TOKEN` from the environment or
+from a local `atrs-astro/.env` file. There is no token fallback in source.
+Create `.env` from `.env.example`, add the token locally, and never commit
+`.env`; the repository ignores `.env` and `.env.*` while allowing the
+placeholder `.env.example`. Use a least-privilege Sanity Editor token for
+content drafting. Studio publishing/deployment uses the normal Sanity
+account session and does not need a token in source code.
+
+If a token was ever committed to a public repo, revoke it in Sanity Manage
+immediately. Removing it from the latest file does not erase old Git history;
+revocation is what invalidates the leaked credential. Secret scanning and
+push protection should also be enabled in GitHub repository security
+settings.
 
 ## Internet research: references and backlink prospects (CLI)
 

@@ -367,7 +367,7 @@ export function AgentToolComponent() {
 
       // Background research (automatic): publication type from the title,
       // primary keyword and SERP brief from live web research, unless the
-      // author overrode them under Optional extras.
+      // author overrode them under AI Agent · Others.
       const localType = autoPubType(topic);
       let effectivePubType = pubType || localType.type;
       let serpNoteUsed = serpNotes;
@@ -423,7 +423,12 @@ export function AgentToolComponent() {
       let seoMain = `${kwTitle}: ${promise}`;
       if (seoMain.length > 60) seoMain = seoMain.slice(0, 60).replace(/\s+\S*$/, '');
       const seoTitle = `${seoMain} | ATRS Engineering`;
-      const metaDescription = `${kwTitle} explained for ${targetAudience.toLowerCase()} in ${geoFocus}: requirements, process, evidence and next steps from ATRS engineers.`.substring(0, 155);
+      let metaDescription = `${kwTitle}: key requirements, evidence, methods and next steps for ${targetAudience.toLowerCase()} in ${geoFocus}. Based on ATRS project experience.`;
+      if (metaDescription.length > 155) {
+        const clipped = metaDescription.slice(0, 154);
+        const boundary = clipped.lastIndexOf(' ');
+        metaDescription = `${clipped.slice(0, boundary > 0 ? boundary : clipped.length).replace(/[,:;\s.]+$/, '')}…`;
+      }
 
       // 2. Derive Image Specification
       const imageDescription = `Recommended cover photograph: High-resolution 16:9 documentary engineering photograph depicting ${
@@ -504,7 +509,6 @@ Nairobi, Kenya - info@atrseng.co.ke`;
       // 4. Construct PortableText Body with statutory citations & internal links
       const linkSvc = randKey();
       const linkTool = randKey();
-      const linkPrj = randKey();
       const linkContact = randKey();
 
       const isTIA = service.includes('Impact') || topic.toLowerCase().includes('tia');
@@ -518,18 +522,6 @@ Nairobi, Kenya - info@atrseng.co.ke`;
         : isPlanning
         ? '/services/transport-planning-and-engineering/'
         : '/services/traffic-engineering/';
-
-      let prjPath = isTIA
-        ? '/projects/community-business-centre-tia/'
-        : isSafety
-        ? '/projects/eldoret-bypass-road-safety-study/'
-        : '/projects/nairobi-brt-line-4-kifaru/';
-
-      let prjTitle = isTIA
-        ? 'Community Business Centre TIA along Magadi Road (B19)'
-        : isSafety
-        ? 'Eldoret Bypass and Kitale-Endebess-Suam Road Safety Study'
-        : 'Nairobi BRT Line 4 (Jogoo Road Corridor Service Planning)';
 
       // Verified facts from the website's own project evidence: match the
       // portfolio (plus any Sanity projects) to this draft and cite the best
@@ -557,40 +549,6 @@ Nairobi, Kenya - info@atrseng.co.ke`;
       const evidencePool = [...liveMapped, ...siteEvidence.filter((e: any) => !liveMapped.some((l: any) => l.slug === e.slug))];
       const matchedProjects = matchProjects(service, topic, computedKeyword, evidencePool, 3);
       const projectFacts = matchedProjects.map(factForProject);
-      if (matchedProjects.length) {
-        prjPath = matchedProjects[0].url;
-        prjTitle = matchedProjects[0].title;
-      }
-
-      // "In Short" opener: two paragraphs, 80 to 110 words in total. The
-      // first paragraph must stand alone so an AI assistant can quote it.
-      const inShortP1 = `This guide explains ${computedKeyword} for ${targetAudience.toLowerCase()} in ${geoFocus}: what approving authorities require, what evidence a submission must contain, and the order to complete the work. The short answer is to begin the study before site layouts are fixed, base every figure on counted field data, and confirm the scope with the approving authority early, because later changes cost more than early surveys.`;
-      const inShortP2 = `We then set out the rules a reviewer checks, the standards behind them, and lessons from delivered projects such as the ${prjTitle}. Anything that depends on your site is flagged [VERIFY] instead of guessed. Four questions at the end answer what clients ask us first.`;
-      const inShortText = `${inShortP1} ${inShortP2}`;
-      const inShortWords = inShortText.split(/\s+/).filter(Boolean).length;
-
-      // FAQ set: 4 questions, answers of 2 to 3 sentences, no invented figures.
-      const faqSet: { q: string; a: string }[] = isTIA
-        ? [
-            { q: 'When is a traffic impact assessment required in Kenya?', a: 'An assessment is usually required when a development adds significant vehicle trips to a public road or creates a new access onto one. KeNHA, KURA and county planning teams each set the trigger for the roads they control, so confirm the requirement with the approving authority at concept stage. Our free calculator gives a first estimate of peak hour trips before you commission the full study.' },
-            { q: 'Who approves a traffic impact assessment?', a: 'Approval sits with the authority that owns the affected road: KeNHA for national trunk roads, KURA for urban roads, and the county government for county roads. Large projects may also need NEMA clearance under the environmental assessment process. A complete submission addresses each authority whose road your access touches.' },
-            { q: 'What does a traffic impact assessment report contain?', a: 'A compliant report sets out counted baseline traffic, the trips your development will generate, and capacity analysis of the junctions those trips will use. It then designs the access, sight distances and any mitigation the network needs. Reviewers reject reports built on estimated counts, which is why video recorded surveys matter.' },
-            { q: 'When should the study be commissioned?', a: 'Commission the study while the site layout and access position can still change. Findings are cheap to apply at that stage and expensive after drawings are frozen. Most approval delays we see trace back to studies ordered after the design was final.' },
-          ]
-        : isSafety
-        ? [
-            { q: 'What is a road safety audit?', a: 'A road safety audit is an independent check of a road project by engineers who were not part of the design team. Its job is to find hazards while they can still be fixed on paper or during construction. The audit team reports risks and recommendations, and the designer must respond to every finding.' },
-            { q: 'At what stages can a road safety audit happen?', a: 'Audits can run at design stage, during construction, before opening, and once the road is in operation. Each stage can only fix what is still changeable, so earlier audits remove more risk for less money. Operational audits add real crash and speed data to what the drawings showed.' },
-            { q: 'How is a blackspot study different from an audit?', a: 'A blackspot study starts from crash history: it finds where people are already being hurt, diagnoses why, and ranks treatments by expected casualty reduction. An audit looks forward at a design or a road before the crash pattern forms. Authorities often commission both on the same corridor.' },
-            { q: 'Who requires road safety audits and blackspot studies?', a: 'Road authorities such as KeNHA and KURA commission them on their networks, and development partners including the World Bank and AfDB require audits on projects they finance. County governments also use blackspot studies to prioritise limited safety budgets. The requirement is usually written into the project terms of reference.' },
-          ]
-        : [
-            { q: `What does ${service.toLowerCase()} work involve?`, a: `It covers the study, analysis and reporting needed to move a transport project from idea to an approved, buildable plan. ATRS scopes each commission from your terms of reference so the deliverables match what the approving authority will actually review. The work is led by named engineers, not handed to unnamed subcontractors.` },
-            { q: 'What information do we need to provide to start?', a: 'A site plan or corridor description, your terms of reference if you have them, and any previous studies or approvals. Where baseline data is missing, we collect it with video recorded surveys so the evidence can be re-audited later. You do not need a finished design before asking for a scope.' },
-            { q: 'What will we receive at the end of the study?', a: 'You receive a technical report that sets out the data collected, the analysis method, the findings and costed, prioritised recommendations. Findings are tied to the standards the reviewer will apply, not presented as opinion. We also present the results to your team and the authority where that helps approval.' },
-            { q: 'How do we commission ATRS for this work?', a: 'Send your terms of reference or site plan through our contact and proposal request page. We respond with an itemised, scoped proposal setting out method, programme and fee before any work starts. There is no obligation attached to asking for the proposal.' },
-          ];
-
       // Standards at a glance: checkable rows a reader (or AI) can verify.
       const glanceRows: { k: string; v: string }[] = isTIA
         ? [
@@ -626,7 +584,6 @@ Nairobi, Kenya - info@atrseng.co.ke`;
       // write a fresh ATRS article covering the same reader needs. Their
       // prose is never copied; numeric claims are only ever flagged.
       let contentResearch: any = null;
-      let extraFaqs: { q: string; a: string }[] = [];
       const rewireUrl = relatableUrl.trim();
       if (true) {
         try {
@@ -645,138 +602,103 @@ Nairobi, Kenya - info@atrseng.co.ke`;
           contentResearch = null;
         }
       }
-      if (contentResearch && Array.isArray(contentResearch.questions)) {
-        const norm = (t: string) => t.toLowerCase().replace(/[^a-z0-9 ]/g, '');
-        const covered = new Set(faqSet.map((f) => norm(f.q)));
-        for (const q of contentResearch.questions) {
-          if (extraFaqs.length >= 2) break;
-          const nq = norm(q);
-          if ([...covered].some((c) => c.includes(nq.slice(0, 18)) || nq.includes(c.slice(0, 18)))) continue;
-          if (/cost|how much|price|fee/i.test(q)) {
-            extraFaqs.push({ q, a: 'The honest answer is that cost follows scope: survey days, junction count, study area and authority review cycles. Anyone quoting a firm figure before seeing your site is guessing. Send us the site plan or terms of reference and we return an itemised, scoped proposal so you can compare like with like.' });
-          } else if (/how long|timeline|duration|when should/i.test(q)) {
-            extraFaqs.push({ q, a: 'Programme depends on data collection windows (counts need representative weekdays), the analysis itself, and authority review cycles. Starting before layouts are fixed is what protects the programme; most delay comes from late commissioning, not analysis time. We confirm a dated programme in the scoped proposal before work starts.' });
-          }
-        }
-      }
-
+      // FAQ content is generated below from the actual draft sections and standards.
       const bodyBlocks = [
-        // In Short opener (AI quotable, stands alone)
-        h2Block('In Short'),
-        pBlock([span(inShortP1)]),
-        pBlock([span(inShortP2)]),
-
-        // Statutory Framework & Official Guidelines
-        h2Block('Statutory and Authority Framework'),
+        h2Block('Requirements and Method'),
         pBlock([
-          span('Compliance under Kenyan and East African transport regulations rests on verifiable field evidence rather than theoretical assumptions. '),
-          span('When submitting development applications through county planning portals, or applying for access onto national highways, the submission must satisfy KeNHA, KURA, NTSA and NEMA requirements under the Physical and Land Use Planning Act (PLUPA Cap 286) and the Environmental Management and Co-ordination Act (EMCA Cap 387). '),
-          span('For most sponsors, the practical route is to commission the '),
+          span(`This ${effectivePubType.toLowerCase()} covers ${topic.trim().replace(/[?.!]+$/, '')} for ${targetAudience.toLowerCase()} in ${geoFocus}. `),
+          span('It explains the relevant scope, the evidence a reviewer needs, and the recognised method to use. '),
+          span('For the full '),
           span(computedKeyword, [linkSvc]),
-          span(' work early and agree its scope with the approving authority.'),
+          span(' service details, see ATRS guidance.'),
         ], [{ _key: linkSvc, _type: 'link', href: svcPath }]),
-        bulletBlock([
-          span('Verifiable baseline data: ', ['strong']),
-          span('Traffic counts and speed profiles derived from auditable, video recorded surveys rather than manual estimates.'),
-        ]),
-        bulletBlock([
-          span('Approved capacity methods: ', ['strong']),
-          span('Junction capacity and queue modelling to Highway Capacity Manual (HCM) standards using SIDRA or VISSIM simulation.'),
-        ]),
-        bulletBlock([
-          span('Safe system design parameters: ', ['strong']),
-          span('Access geometry, sight distance triangles and pedestrian refuge facilities engineered to remove fatal conflict points.'),
-        ]),
-
-        // Checkable standards table (list form, PortableText safe)
-        h2Block('Standards at a Glance'),
-        ...glanceRows.map((r) => bulletBlock([span(`${r.k}: `, ['strong']), span(r.v)])),
-
-        // Engineering Analysis & tool/guide link (one distinct anchor)
-        h2Block('Engineering Analysis and Calculating Impact'),
+        ...glanceRows.slice(0, 4).map((r) => bulletBlock([span(`${r.k}: `, ['strong']), span(r.v)])),
         ...(isTIA
           ? [pBlock([
-              span('Accurately establishing travel demand generation and peak hour vehicle turning movements protects projects from approval stalls and unnecessary off-site road widening demands. '),
-              span('Developers and planning teams can test statutory thresholds and estimate peak vehicular trip generation instantly using our free '),
+              span('For a first estimate of peak-hour trips, use the free '),
               span('Kenya TIA threshold and trip generation calculator', [linkTool]),
               span('.'),
             ], [{ _key: linkTool, _type: 'link', href: '/tools/traffic-impact-assessment-calculator/' }])]
-          : [pBlock([
-              span('Sound analysis starts with counted evidence and a method the reviewer recognises. '),
-              span('Our '),
-              span('ATRS technical guides', [linkTool]),
-              span(' library explains the survey and modelling standards we apply on commissions like this one.'),
-            ], [{ _key: linkTool, _type: 'link', href: '/insights/' }])]),
+          : []),
 
-        // Verified proof cited from the website project portfolio, plus any
-        // author-supplied facts. If neither exists, an explicit placeholder.
-        h2Block('Verified Facts and Field Evidence'),
+        h2Block('Verified ATRS Project Evidence'),
         ...(projectFacts.length || facts.length
           ? [
-              ...projectFacts.map((f: any) => {
+              ...projectFacts.slice(0, 2).map((f: any) => {
                 const lk = randKey();
                 return bulletBlock(
                   [span(`${f.text} See: `), span(f.title, [lk]), span('.')],
                   [{ _key: lk, _type: 'link', href: f.url }]
                 );
               }),
-              ...facts.map((f: string) => bulletBlock([span(`Author supplied: ${f}`)])),
+              ...facts.slice(0, 2).map((f: string) => bulletBlock([span(`Author supplied: ${f}`)])),
             ]
-          : [bulletBlock([span('[VERIFY] Verified proof pending. No matching project evidence was found in the website portfolio and the author supplied no facts. Add one dated, first party fact before publishing. The drafting agent never invents figures, prices or results.')])]),
-        ...(specialContext.trim() ? [pBlock([span(`Author context for this piece: ${specialContext.trim()}`)])] : []),
+          : [bulletBlock([span('[VERIFY] No matching project evidence was found. Add one dated, first-party fact before publishing; never infer a project result.')])]),
 
-        // Delivered Portfolio Evidence
-        h2Block('Delivered Project Evidence'),
+        h2Block('Practical Next Steps'),
+        bulletBlock([span('Confirm the scope and applicable standards with the road-owning or approving authority before relying on thresholds.')]),
+        bulletBlock([span('Collect representative, auditable baseline data and document assumptions so a reviewer can reproduce the analysis.')]),
+        bulletBlock([span('Start while site layouts and access options can still change, then record and cost any mitigation needed.')]),
         pBlock([
-          span('ATRS Engineering Consultants Limited has executed traffic investigations, corridor safety audits and transport demand forecasts across Kenya and the region. '),
-          span('Our team delivered the '),
-          span(prjTitle, [linkPrj]),
-          span(', where rigorous data collection translated into authority concurrence and bankable project outcomes.'),
-        ], [{ _key: linkPrj, _type: 'link', href: prjPath }]),
-
-        // Practical Recommendations & Call to Action
-        h2Block('Practical Recommendations and Next Steps'),
-        pBlock([span('1. Engage traffic and road safety consultants early, while site layouts and access points remain flexible.')]),
-        pBlock([span('2. Make sure survey stations cover every primary access junction during representative weekday and weekend peak periods.')]),
-        pBlock([span('3. Coordinate statutory submissions, including KeNHA or KURA access clearance and any NEMA process, concurrently to protect the programme.')]),
-        pBlock([
-          span('ATRS provides technical advisory, traffic studies, road safety audits and approval management. '),
-          span('Send your site plan or terms of reference through our '),
-          span('contact and proposal request page', [linkContact]),
-          span(' to receive an itemised, scoped proposal.'),
+          span('ATRS can scope the work against your site plan or terms of reference. '),
+          span('Request a proposal through our '),
+          span('contact page', [linkContact]),
+          span('.'),
         ], [{ _key: linkContact, _type: 'link', href: '/contact/' }]),
 
-        // FAQ block: 4 short answers for readers and AI assistants
-        h2Block('Frequently Asked Questions'),
-        ...[...faqSet, ...extraFaqs].flatMap((f) => [
-          { _key: randKey(), _type: 'block', style: 'h3', children: [span(f.q)], markDefs: [] },
-          pBlock([span(f.a)]),
-        ]),
-
-        // Source & Reference Register: live web research when it passes the
-        // gates, otherwise the standing statutory register.
-        h2Block('Sources and Reference Register'),
         ...(webReferences.length
-          ? webReferences.map((r: any) => {
-              const lk = randKey();
-              return bulletBlock(
-                [span(r.title, [lk]), span(` (${r.domain}, accessed ${r.verifiedAt})`)],
-                [{ _key: lk, _type: 'link', href: r.url }]
-              );
-            })
-          : [
-              bulletBlock([span('Kenya National Highways Authority (KeNHA): Road Reserve and Access Guidelines')]),
-              bulletBlock([span('Physical and Land Use Planning Act (PLUPA, Cap 286, Laws of Kenya)')]),
-              bulletBlock([span('National Transport and Safety Authority (NTSA): Road Safety Statistics and Guidelines')]),
-              bulletBlock([span('Highway Capacity Manual (HCM): Transportation Research Board (TRB)')]),
-              bulletBlock([span('World Bank and African Development Bank (AfDB): Sustainable Transport Infrastructure Guidelines')]),
-            ]),
+          ? [
+              h2Block('References'),
+              ...webReferences.slice(0, 5).map((r: any) => {
+                const lk = randKey();
+                return bulletBlock(
+                  [span(r.title, [lk]), span(` (${r.domain}, accessed ${r.verifiedAt})`)],
+                  [{ _key: lk, _type: 'link', href: r.url }]
+                );
+              }),
+            ]
+          : []),
       ];
 
+      // Separate FAQs are generated from this draft's actual standards and
+      // project evidence, stored as structured data, and rendered outside
+      // Portable Text on the live article page.
+      const rowValue = (label: string) => glanceRows.find((r) => r.k.toLowerCase() === label.toLowerCase())?.v || '';
+      const faqTopic = topic.trim().replace(/[?.!]+$/, '');
+      const faqItems: { question: string; answer: string }[] = [
+        {
+          question: /\?\s*$/.test(topic.trim()) ? topic.trim() : `What does ${kwTitle} involve?`,
+          answer: `${metaDescription} The article sets out the relevant scope and method for this topic.`,
+        },
+        {
+          question: `What baseline evidence is needed for ${kwTitle}?`,
+          answer: rowValue('Baseline data') || `The evidence depends on the ${service.toLowerCase()} scope. The article identifies the baseline inputs and recommends confirming coverage with the approving authority.`,
+        },
+        {
+          question: `Which method or standards apply to ${kwTitle}?`,
+          answer: rowValue('Analysis method') || `Use a recognised method that fits the project scope and record the assumptions. The article explains the method to discuss with the reviewer.`,
+        },
+        {
+          question: `Who reviews the work, and what should it deliver?`,
+          answer: `${rowValue('Approving authority')} ${rowValue('Deliverable')}`.trim() || `The road-owning or commissioning authority reviews the work. The deliverable should state the evidence, method, findings and practical next steps.`,
+        },
+      ];
+      if (contentResearch && Array.isArray(contentResearch.questions)) {
+        const externalQuestion = contentResearch.questions.find((q: string) => /cost|how much|price|fee|how long|timeline|duration/i.test(q));
+        if (externalQuestion) {
+          const q = /cost|how much|price|fee/i.test(externalQuestion)
+            ? `How is the cost of ${faqTopic} determined?`
+            : `How long does ${faqTopic} take?`;
+          const answer = /cost|how much|price|fee/i.test(externalQuestion)
+            ? 'Cost depends on the site, survey effort, junctions or corridor length, analysis scope and review requirements. ATRS confirms an itemised fee after reviewing the terms of reference; this article does not assume a price.'
+            : 'Programme depends on survey windows, the agreed analysis scope and authority review cycles. ATRS confirms a dated programme after reviewing the site information and terms of reference.';
+          faqItems[3] = { question: q, answer };
+        }
+      }
+
       // 5. Quality Gate: computed from the actual draft, never a fixed score.
-      // Mirrors the drafting method: intent fit, title rule, In Short length,
-      // FAQs, exact anchor internal links, verified proof, SERP check,
-      // writing rules scan, meta length and a real named author.
+      // Checks the concise SEO summary, separately stored content-derived
+      // FAQs, internal links, verified proof, SERP review and writing rules.
       const bodyText = bodyBlocks
         .map((b: any) => (b.children || []).map((c: any) => c.text || '').join(' '))
         .join('\n');
@@ -784,18 +706,18 @@ Nairobi, Kenya - info@atrseng.co.ke`;
       const bannedFound = BANNED.filter((w) => bodyText.toLowerCase().includes(w.toLowerCase()));
       const linkAnchors = [
         computedKeyword,
-        isTIA ? 'Kenya TIA threshold and trip generation calculator' : 'ATRS technical guides',
-        prjTitle,
-        'contact and proposal request page',
-      ];
+        ...(isTIA ? ['Kenya TIA threshold and trip generation calculator'] : []),
+        ...projectFacts.slice(0, 2).map((fact: any) => fact.title),
+        'contact page',
+      ].filter(Boolean);
       const checks = [
         { label: 'Intent fit: no existing published page owns this slug', pass: existingPublished === 0, detail: existingPublished ? 'A published article already uses this slug. Update that page instead of creating a duplicate.' : 'No published duplicate found in Sanity.' },
         { label: 'Title rule: exact keyword first, colon, one promise, about 58 chars', pass: seoMain.startsWith(kwTitle) && seoMain.length <= 62, detail: `"${seoMain}" (${seoMain.length} chars)` },
-        { label: 'In Short opener: 80 to 110 words, first paragraph quotable alone', pass: inShortWords >= 75 && inShortWords <= 120, detail: `${inShortWords} words generated` },
-        { label: 'FAQ block: 4 questions, answers of 2 to 3 sentences', pass: faqSet.length === 4, detail: `${faqSet.length} questions generated` },
-        { label: 'Internal links: 4 distinct anchors, keyword anchor to the service page', pass: linkAnchors.length >= 4, detail: linkAnchors.join(' | ') },
+        { label: 'SEO summary: concise, topic-specific and within snippet length', pass: metaDescription.length >= 110 && metaDescription.length <= 155, detail: `${metaDescription.length} characters; stored outside the article body` },
+        { label: 'FAQs: generated from this article’s content and stored separately', pass: faqItems.length >= 3, detail: `${faqItems.length} FAQ items generated from the article scope and standards` },
+        { label: 'Internal links: distinct anchors, keyword anchor to the service page', pass: linkAnchors.length >= 3, detail: `${linkAnchors.length} distinct anchors: ${linkAnchors.join(' | ')}` },
         { label: 'Verified proof: facts cited from website project evidence or supplied by author', pass: projectFacts.length > 0 || facts.length > 0, detail: projectFacts.length ? `${projectFacts.length} portfolio fact(s): ${matchedProjects.map((m: any) => m.shortTitle).join('; ')}${facts.length ? ` plus ${facts.length} author-supplied` : ''}` : (facts.length ? `${facts.length} author-supplied fact(s)` : 'No portfolio match and no author facts. Draft carries a [VERIFY] placeholder and must not be published.') },
-        { label: 'SERP check: live top 10 reviewed before drafting', pass: serpNoteUsed.trim().length > 0, detail: serpNoteUsed.trim() ? (serpNotes.trim() ? 'Author-supplied or edited in Optional extras' : 'Auto-researched at generate time') : 'Not recorded. Review the top 10 for this keyword before publishing.' },
+        { label: 'SERP check: live top 10 reviewed before drafting', pass: serpNoteUsed.trim().length > 0, detail: serpNoteUsed.trim() ? (serpNotes.trim() ? 'Author-supplied or edited in AI Agent · Others' : 'Auto-researched at generate time') : 'Not recorded. Review the top 10 for this keyword before publishing.' },
         { label: 'Writing rules: no em dashes, no banned filler phrases', pass: bannedFound.length === 0, detail: bannedFound.length ? `Found: ${bannedFound.join(', ')}` : 'Clean scan of the generated body' },
         { label: 'Meta description: under 160 characters, factual', pass: metaDescription.length <= 160, detail: `${metaDescription.length} characters` },
         { label: 'Real named author byline (never invented)', pass: authorName.trim().length > 2, detail: authorName.trim() },
@@ -814,7 +736,7 @@ Nairobi, Kenya - info@atrseng.co.ke`;
           return {
             label: 'Content coverage vs relatable article (rewire, not copy)',
             pass: ratio >= 0.4,
-            detail: `${coveredCount}/${headings.length} of their section themes covered in our own structure; ${extraFaqs.length} of their reader questions answered with ATRS answers; ${(contentResearch.claimsToVerify || []).length} numeric claims flagged to verify (none copied). Source: ${contentResearch.domain}`,
+            detail: `${coveredCount}/${headings.length} of their section themes covered in our own structure; ${faqItems.length} FAQs generated from ATRS content; ${(contentResearch.claimsToVerify || []).length} numeric claims flagged to verify (none copied). Source: ${contentResearch.domain}`,
           };
         })(),
       ];
@@ -859,7 +781,7 @@ Nairobi, Kenya - info@atrseng.co.ke`;
         topic: service,
         serviceOffering: service,
         authorName: authorName.trim() || 'ATRS Engineering',
-        excerpt: `Authoritative ${effectivePubType.toLowerCase()} on ${topic.toLowerCase()} for ${targetAudience.toLowerCase()} in ${geoFocus}: statutory standards, technical analysis, and project evidence.`.substring(0, 155),
+        excerpt: metaDescription,
         imageDescription,
         targetAudience,
         geographicFocus: geoFocus,
@@ -869,6 +791,7 @@ Nairobi, Kenya - info@atrseng.co.ke`;
         searchIntent: effectiveIntent,
         seoTitle,
         metaDescription,
+        faqItems: faqItems.map((item: any) => ({ _key: randKey(), _type: 'faqItem', question: item.question, answer: item.answer })),
         socialLinkedIn,
         socialWhatsApp,
         newsletterTeaser,
@@ -886,6 +809,8 @@ Nairobi, Kenya - info@atrseng.co.ke`;
         imageDescription,
         url: articleUrl,
         preservedExisting,
+        summary: metaDescription,
+        faqItems,
         webReferences: webReferences.map((r: any) => ({ title: r.title, url: r.url, domain: r.domain })),
         relatable: contentResearch
           ? {
@@ -1026,10 +951,10 @@ Nairobi, Kenya - info@atrseng.co.ke`;
           />
         </div>
 
-        {/* Optional extras: everything here has an automatic default */}
+        {/* AI Agent · Others: optional overrides; defaults are researched automatically */}
         <details style={{ background: '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: '8px', padding: '14px 18px' }}>
           <summary style={{ cursor: 'pointer', fontWeight: 700, fontSize: '0.9rem', color: '#14202E' }}>
-            Optional extras (audience, keyword override, SERP notes, verified facts, relatable article)
+            AI Agent · Others (optional audience, keyword override, SERP notes, evidence and article context)
           </summary>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', marginTop: '16px' }}>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '16px' }}>
@@ -1198,6 +1123,17 @@ Nairobi, Kenya - info@atrseng.co.ke`;
                 ⚠️ A draft for this topic already existed, so it was <strong>preserved untouched</strong> (your edits are safe). This new generation was saved alongside it with a date suffix. Delete whichever one you don't need.
               </p>
             )}
+            <div style={{ background: '#F8FAFC', border: '1px solid #E2E8F0', padding: '14px 16px', borderRadius: '8px', marginBottom: '12px' }}>
+              <p style={{ margin: '0 0 10px', fontSize: '0.82rem', color: '#64748B', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '.08em' }}>SEO summary · stored outside article body</p>
+              <p style={{ margin: '0 0 14px', fontSize: '0.92rem', color: '#334155' }}>{createdDraft.summary}</p>
+              <p style={{ margin: '0 0 8px', fontSize: '0.82rem', color: '#64748B', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '.08em' }}>Auto-generated FAQs · saved separately</p>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                {createdDraft.faqItems.map((faq: any, i: number) => (
+                  <div key={i} style={{ fontSize: '0.85rem', color: '#334155' }}><strong>{faq.question}</strong><br />{faq.answer}</div>
+                ))}
+              </div>
+              <p style={{ margin: '10px 0 0', fontSize: '0.78rem', color: '#64748B' }}>The summary is used for search previews and the article card. FAQs render after the article and in FAQ structured data; neither is part of the article body.</p>
+            </div>
             <div style={{ background: '#FFFBEB', border: '1px dashed #F59E0B', padding: '10px 14px', borderRadius: '6px' }}>
               <p style={{ margin: 0, fontSize: '0.82rem', color: '#92400E' }}>
                 📸 <strong>{createdDraft.imageDescription}</strong>

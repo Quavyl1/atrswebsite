@@ -1,2 +1,5 @@
 .sanity/
 research/
+.env
+.env.*
+!.env.example

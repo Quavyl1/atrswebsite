@@ -16,6 +16,9 @@ export async function getStaticPaths() {
         topic,
         serviceOffering,
         excerpt,
+        metaDescription,
+        seoTitle,
+        faqItems[]{ question, answer },
         featured,
         "image": image.asset->url,
         "imageAlt": image.alt,
@@ -43,6 +46,8 @@ export async function getStaticPaths() {
           topic: a.data.topic,
           serviceOffering: null,
           excerpt: a.data.excerpt,
+          metaDescription: a.data.excerpt,
+          faqItems: a.data.techQA || [],
           featured: false,
           image: a.data.image,
           imageAlt: a.data.imageAlt,
@@ -80,7 +85,7 @@ const heroImage = d.image || '/assets/transport-engineer-traffic-data-analysis.j
 const canonicalUrl = `https://atrseng.co.ke/insights/${d.slug}/`;
 
 // Reading time calculation
-let wordCount = (d.excerpt || '').split(/\s+/).filter(Boolean).length;
+let wordCount = 0;
 if (d.isSanity && Array.isArray(d.body)) {
   d.body.forEach((b: any) => {
     if (b._type === 'block' && b.children) {
@@ -92,70 +97,126 @@ if (d.isSanity && Array.isArray(d.body)) {
 }
 const readingTime = Math.max(3, Math.ceil(wordCount / 200));
 
-// AEO / Search Questions Engine
 function getAEOQuestions(slug: string, topic: string) {
-  const s = (slug + ' ' + topic).toLowerCase();
-  if (s.includes('traffic-impact') || s.includes('tia')) {
-    return [
-      {
-        q: "When is a Traffic Impact Assessment (TIA) legally mandatory in Kenya?",
-        a: "A TIA is required when a proposed development generates significant vehicle trips connecting to public roads. KeNHA mandates a formal TIA with 10-year Average Daily Traffic (ADT) projections for new or altered accesses onto national trunk highways (Class A, B, C). County planning authorities (including Nairobi City County) require TIAs for commercial malls, schools, residential estates, and fuel service stations before issuing building and development permits."
-      },
-      {
-        q: "Who approves Traffic Impact Assessment (TIA) reports in Kenya?",
-        a: "Approval depends on the classification of the adjoining roadway: KeNHA approves access designs on national highways; KURA approves on classified urban roads; and County Government Roads and Planning departments review local municipal access. In many instances, formal access approval with acceleration/deceleration lane designs must be secured from KeNHA/KURA before county building permits are issued."
-      },
-      {
-        q: "What does an authority-compliant TIA report include?",
-        a: "A compliant TIA report must contain: video-based classified traffic counts; trip generation and distribution modeling (using Highway Capacity Manual methodologies); junction capacity and queue analysis (SIDRA/VISSIM); geometric site access designs with sight-distance checks; and costed mitigation measures to ensure safe traffic flow."
-      },
-      {
-        q: "How long does a Traffic Impact Assessment take to complete?",
-        a: "A standard TIA typically takes between 2 to 4 weeks from field data collection to final engineering report submission. Initiating the TIA early while architectural site plans remain flexible avoids costly structural redesigns and prevents regulatory approval delays."
-      }
-    ];
-  }
-  if (s.includes('road-safety') || s.includes('audit')) {
-    return [
-      {
-        q: "What are the four formal stages of a Road Safety Audit (RSA)?",
-        a: "Stage 1 (Feasibility / Concept Design): evaluates overall alignment and junction strategy; Stage 2 (Detailed Design): reviews geometric layouts, sight distances, pedestrian crossings, and signage before construction procurement; Stage 3 (Construction & Work Zone): audits temporary traffic management and contractor site safety; Stage 4 (Pre-opening & Operational): inspects the completed road under live traffic conditions."
-      },
-      {
-        q: "Why must a Road Safety Auditor be independent of the design team?",
-        a: "Independence ensures that safety assessments are conducted without bias or defensive attachment to prior engineering choices. Development partners like the World Bank, AfDB, and national authorities mandate independent audit teams to ensure safe-system compliance."
-      },
-      {
-        q: "What deliverables does an ATRS Road Safety Audit produce?",
-        a: "Clients receive a structured Road Safety Audit Report itemising all identified hazard locations, risk severity ratings, and prioritised engineering recommendations that designers and contractors must formally respond to."
-      }
-    ];
-  }
-  if (s.includes('blackspot')) {
-    return [
-      {
-        q: "How are traffic blackspots identified on African road corridors?",
-        a: "Blackspots are identified using historical collision data (police accident registers and hospital records) over a multi-year period, combined with field traffic volume surveys, operating speed measurements, and roadway geometry investigations to identify hazardous collision clusters."
-      },
-      {
-        q: "What engineering countermeasures are applied to treat high-collision locations?",
-        a: "Treatments follow Safe-System engineering: optical speed bars and speed management measures; junction channelization; chevron warning signage on sharp curves; high-visibility pedestrian refuge islands; and roadside hazard barrier protection."
-      }
-    ];
-  }
-  return [
-    {
-      q: "How does travel demand modeling inform BRT corridor service design?",
-      a: "Video-based origin-destination and passenger counts establish real-world travel patterns, peak-hour volumes, and boarding demands, allowing transit planners to optimize bus fleet sizing, headways, station spacing, and feeder route integration."
-    },
-    {
-      q: "What determines the feasibility of electric bus fleet transitions?",
-      a: "Electric bus feasibility depends on route energy consumption profiles, daily mileage duty cycles, depot charging power capacity, utility tariff structures, and total cost of ownership (TCO) comparisons against diesel fleets."
-    }
+  const source = `${slug} ${topic}`.toLowerCase();
+  if (source.includes('traffic-impact') || source.includes('tia')) return [
+    { q: 'When should a traffic impact assessment be commissioned?', a: 'Commission the assessment while site layout and access options can still change. The required scope depends on the road authority, development scale and affected junctions, so confirm it with the relevant authority before relying on a threshold.' },
+    { q: 'What information supports a traffic impact assessment?', a: 'The assessment uses measured baseline traffic, a documented trip-generation method and capacity analysis for affected junctions. The report should explain its data, assumptions, access design and any mitigation.' },
   ];
+  if (source.includes('road-safety') || source.includes('audit') || source.includes('blackspot')) return [
+    { q: 'What does a road safety audit examine?', a: 'An independent audit examines the road design or operating corridor for hazards to all road users. Findings and recommendations should be tied to the project stage and supported by site evidence.' },
+    { q: 'How are road safety audit findings used?', a: 'The project team reviews each finding, records its response and determines what changes are appropriate. The audit supports safer decisions; it does not replace the designer’s responsibility.' },
+  ];
+  return [];
 }
 
-const aeoQuestions = getAEOQuestions(d.slug, d.topic || '');
+// Summary and FAQ presentation is kept outside the PortableText article body.
+// New agent drafts store excerpt/metaDescription and faqItems as separate
+// Sanity fields. For older published articles, migrate existing In Short / FAQ
+// blocks out of the rendered body, then derive FAQs from the article sections.
+const summaryCandidate = String(d.metaDescription || d.excerpt || '').replace(/\s+/g, ' ').trim();
+const clippedSummary = summaryCandidate.slice(0, 154);
+const summaryBoundary = clippedSummary.lastIndexOf(' ');
+const articleSummary = summaryCandidate.length > 155
+  ? `${clippedSummary.slice(0, summaryBoundary > 0 ? summaryBoundary : clippedSummary.length).replace(/[,:;\s.]+$/, '')}…`
+  : summaryCandidate;
+
+function portableBlockText(block: any): string {
+  return (block?.children || []).map((child: any) => child.text || '').join('').replace(/\s+/g, ' ').trim();
+}
+
+function extractLegacyFaqs(body: any[]): { q: string; a: string }[] {
+  const items: { q: string; a: string }[] = [];
+  let inFaq = false;
+  let current: { q: string; a: string } | null = null;
+  const save = () => {
+    if (current?.q && current.a) items.push({ q: current.q, a: current.a.trim() });
+    current = null;
+  };
+  for (const block of body || []) {
+    if (block?._type !== 'block') continue;
+    const text = portableBlockText(block);
+    if (block.style === 'h2') {
+      const heading = text.toLowerCase();
+      if (/frequently asked questions|key technical questions|search & technical faq/.test(heading)) {
+        save();
+        inFaq = true;
+        continue;
+      }
+      if (inFaq) {
+        save();
+        inFaq = false;
+      }
+    }
+    if (!inFaq) continue;
+    if (block.style === 'h3') {
+      save();
+      current = { q: text, a: '' };
+    } else if (current && text && !block.listItem) {
+      current.a += `${current.a ? ' ' : ''}${text}`;
+    }
+  }
+  save();
+  return items.filter((item) => item.q && item.a).slice(0, 6);
+}
+
+function deriveFaqsFromBody(body: any[], title: string): { q: string; a: string }[] {
+  const sections: { heading: string; answer: string }[] = [];
+  let current: { heading: string; answer: string } | null = null;
+  for (const block of body || []) {
+    if (block?._type !== 'block') continue;
+    const text = portableBlockText(block);
+    if (block.style === 'h2') {
+      if (current?.answer) sections.push(current);
+      const heading = text.trim();
+      const lower = heading.toLowerCase();
+      current = /in short|frequently asked|technical questions|sources|reference register|table of contents/.test(lower)
+        ? null
+        : { heading, answer: '' };
+    } else if (current && text && (block.style === 'normal' || block.listItem)) {
+      current.answer += `${current.answer ? ' ' : ''}${text}`;
+    }
+  }
+  if (current?.answer) sections.push(current);
+
+  const used = new Set<string>();
+  return sections
+    .filter((section) => section.answer.length >= 55)
+    .map((section) => ({
+      q: /\?\s*$/.test(section.heading) ? section.heading : `What does ${section.heading.toLowerCase()} mean in ${title}?`,
+      a: section.answer.split(/(?<=[.!?])\s+/).slice(0, 2).join(' ').slice(0, 650),
+    }))
+    .filter((item) => {
+      const key = item.q.toLowerCase();
+      if (used.has(key)) return false;
+      used.add(key);
+      return true;
+    })
+    .slice(0, 4);
+}
+
+function removeSummaryAndFaqFromBody(body: any[]): any[] {
+  let skipSection = false;
+  return (body || []).filter((block: any) => {
+    if (block?._type === 'block' && block.style === 'h2') {
+      const heading = portableBlockText(block).toLowerCase();
+      skipSection = /^(in short|summary|frequently asked questions|key technical questions|search & technical faq)/.test(heading);
+      return !skipSection;
+    }
+    return !skipSection;
+  });
+}
+
+const bodyForRender = d.isSanity ? removeSummaryAndFaqFromBody(d.body || []) : null;
+const storedFaqs = Array.isArray(d.faqItems) ? d.faqItems.filter((item: any) => item?.question && item?.answer).map((item: any) => ({ q: item.question, a: item.answer })) : [];
+const legacyBodyFaqs = d.isSanity ? extractLegacyFaqs(d.body || []) : [];
+const aeoQuestions = storedFaqs.length
+  ? storedFaqs
+  : legacyBodyFaqs.length
+    ? legacyBodyFaqs
+    : d.isSanity
+      ? deriveFaqsFromBody(d.body || [], d.title)
+      : (Array.isArray(d.faqItems) && d.faqItems.length ? d.faqItems : getAEOQuestions(d.slug, d.topic || ''));
 
 // Hub-and-Spoke Content Relationships
 function getContentRelationships(slug: string, topic: string) {
@@ -221,7 +282,7 @@ const articleLd = JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'Article',
   headline: d.title,
-  description: d.excerpt,
+  description: articleSummary,
   image: d.image ? (d.image.startsWith('http') ? d.image : 'https://atrseng.co.ke' + d.image) : 'https://atrseng.co.ke/og-image.jpg',
   datePublished: pubDate,
   dateModified: pubDate,
@@ -249,7 +310,7 @@ const faqLd = aeoQuestions.length > 0 ? JSON.stringify({
 const allLd = faqLd ? [articleLd, faqLd] : [articleLd];
 const ContentComponent = !d.isSanity && d.renderContent ? await d.renderContent() : null;
 ---
-<Base title={`${d.title} | ATRS`} description={d.excerpt} path={`/insights/${d.slug}/`} ld={allLd}>
+<Base title={d.seoTitle || `${d.title} | ATRS`} description={articleSummary} path={`/insights/${d.slug}/`} ld={allLd}>
 <div class="progress" aria-hidden="true"><span></span></div>
 
 <section class="hero-bg page-hero">
@@ -289,6 +350,10 @@ const ContentComponent = !d.isSanity && d.renderContent ? await d.renderContent(
 
 <section class="sec"><div class="w stack" style="max-width:780px;margin:0 auto">
 
+  {articleSummary && (
+    <p class="article-standfirst">{articleSummary}</p>
+  )}
+
   <!-- Social Sharing Bar -->
   <div class="article-share">
     <span class="article-share-label">Share publication:</span>
@@ -312,7 +377,7 @@ const ContentComponent = !d.isSanity && d.renderContent ? await d.renderContent(
 
   <!-- Article Main Content -->
   <div class="stack" style="gap:16px;line-height:1.75;font-size:1.05rem">
-    {d.isSanity ? <PortableBody value={d.body} client:load /> : (ContentComponent && <ContentComponent />)}
+    {d.isSanity ? <PortableBody value={bodyForRender} client:load /> : (ContentComponent && <ContentComponent />)}
   </div>
 
   <!-- Search & Technical FAQs -->

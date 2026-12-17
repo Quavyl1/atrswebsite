@@ -121,6 +121,24 @@ export const articleType = defineType({
       rows: 2,
     }),
     defineField({
+      name: 'faqItems',
+      title: 'AI-Generated FAQs (shown separately below article)',
+      description: 'Generated from this article topic, its standards/evidence sections and relevant project content. These do not appear in the article body; the live page displays them separately and outputs FAQ structured data.',
+      type: 'array',
+      of: [
+        defineField({
+          name: 'faqItem',
+          title: 'FAQ',
+          type: 'object',
+          fields: [
+            defineField({ name: 'question', title: 'Question', type: 'string', validation: (rule) => rule.required() }),
+            defineField({ name: 'answer', title: 'Answer', type: 'text', rows: 3, validation: (rule) => rule.required() }),
+          ],
+          preview: { select: { title: 'question', subtitle: 'answer' } },
+        }),
+      ],
+    }),
+    defineField({
       name: 'qualityScore',
       title: 'Editorial Quality Gate Score (out of 80)',
       type: 'number',
@@ -164,8 +182,8 @@ export const articleType = defineType({
     }),
     defineField({
       name: 'excerpt',
-      title: 'Summary Excerpt',
-      description: 'Short summary that appears on the card and in Google search previews.',
+      title: 'SEO Summary / Standfirst',
+      description: 'A concise, topic-specific summary (max 155 characters). Used as the SEO meta description, Insights card excerpt and separate standfirst. Never part of the article body; the AI agent generates it automatically.',
       type: 'text',
       rows: 3,
       validation: (rule) => rule.required(),

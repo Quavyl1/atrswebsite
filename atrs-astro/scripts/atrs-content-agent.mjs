@@ -2,15 +2,18 @@
 import { createClient } from '@sanity/client';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
+import { fileURLToPath } from 'node:url';
 
 const SANITY_PROJECT_ID = 'j1m62ej1';
 const SANITY_DATASET = 'production';
-const SANITY_TOKEN = process.env.SANITY_AUTH_TOKEN || 'skPdh7ifA3EIckmlv02rOhmvqdOBqoRxKIOSz5BHzLGt5jDWst7UiluM5bhGWprmUgpX9PQdX0Vj3CfmoQxwlKJnqjN08jb6N20XTH07xesUOculnANWfPy4N9cSn07okvFghDqjTqwhswqHu6f3VbHDQxVmahLidx4PlxQMDV0ctVlAXyJQ';
+const localEnvPath = fileURLToPath(new URL('../.env', import.meta.url));
+if (fs.existsSync(localEnvPath) && typeof process.loadEnvFile === 'function') process.loadEnvFile(localEnvPath);
+const SANITY_TOKEN = process.env.SANITY_AUTH_TOKEN || '';
 
 const client = createClient({
   projectId: SANITY_PROJECT_ID,
   dataset: SANITY_DATASET,
-  token: SANITY_TOKEN,
+  token: SANITY_TOKEN || undefined,
   apiVersion: '2023-05-03',
   useCdn: false,
 });
@@ -282,6 +285,11 @@ async function runAgent(blueprintKey = 'petrol-station-tia') {
     console.error(`Unknown blueprint "${blueprintKey}". Available:`, Object.keys(BLUEPRINTS));
     process.exit(1);
   }
+  if (!SANITY_TOKEN) {
+    console.error('Missing SANITY_AUTH_TOKEN. Add it to atrs-astro/.env (see .env.example) or export it in your shell. No draft was written.');
+    process.exitCode = 1;
+    return;
+  }
 
   console.log(`\n======================================================`);
   console.log(`🤖 ATRS TECHNICAL AI CONTENT AGENT`);
@@ -294,21 +302,17 @@ async function runAgent(blueprintKey = 'petrol-station-tia') {
   console.log(`------------------------------------------------------`);
   console.log(`Writing structured technical draft with internal links & statutory citations...`);
 
-  // Super-prompt structure: open with an "In Short" block (two paragraphs,
-  // 80-110 words, first paragraph quotable alone), close with a 4-question
-  // FAQ. Writing rules are scanned, never assumed: no em dashes, no banned
-  // filler phrases, and no invented facts (the agent only drafts).
+  // Search summary is stored separately from the article body and reused as
+  // excerpt + meta description. FAQs are generated from the article's own
+  // section headings and body paragraphs, then saved as a separate Sanity
+  // field so the live page can render them outside Portable Text.
   const kwPhrase = (bp.keywords.primaryShortTail[0] || bp.title).toLowerCase();
-  const inShortP1 = `This guide explains ${kwPhrase} in plain language: what approving authorities require, what evidence a submission must contain, and the order to complete the work. The short answer is to begin the study before designs are fixed, base every figure on counted field data, and confirm the scope with the approving authority early, because later changes cost more than early surveys.`;
-  const inShortP2 = `We then set out the rules a reviewer checks, the standards behind them, and evidence from delivered ATRS projects. Anything that depends on your site is flagged for verification instead of guessed. Four questions at the end answer what clients ask us first.`;
-  const inShortWords = `${inShortP1} ${inShortP2}`.split(/\s+/).filter(Boolean).length;
-
-  const faqSet = [
-    { q: `What does ${bp.topic.toLowerCase()} work involve?`, a: `It covers the study, analysis and reporting needed to move a transport project from idea to an approved, buildable plan. ATRS scopes each commission from your terms of reference so the deliverables match what the approving authority will actually review. The work is led by named engineers, not handed to unnamed subcontractors.` },
-    { q: 'What information do we need to provide to start?', a: 'A site plan or corridor description, your terms of reference if you have them, and any previous studies or approvals. Where baseline data is missing, we collect it with video recorded surveys so the evidence can be re-audited later. You do not need a finished design before asking for a scope.' },
-    { q: 'What will we receive at the end of the study?', a: 'You receive a technical report that sets out the data collected, the analysis method, the findings and costed, prioritised recommendations. Findings are tied to the standards the reviewer will apply, not presented as opinion. We also present the results to your team and the authority where that helps approval.' },
-    { q: 'How do we commission ATRS for this work?', a: 'Send your terms of reference or site plan through our contact and proposal request page. We respond with an itemised, scoped proposal setting out method, programme and fee before any work starts. There is no obligation attached to asking for the proposal.' },
-  ];
+  let metaDescription = String(bp.excerpt || `${kwPhrase}: practical guidance, evidence and next steps from ATRS Engineering.`).replace(/\s+/g, ' ').trim();
+  if (metaDescription.length > 155) {
+    const clipped = metaDescription.slice(0, 154);
+    const boundary = clipped.lastIndexOf(' ');
+    metaDescription = `${clipped.slice(0, boundary > 0 ? boundary : clipped.length).replace(/[,:;\s.]+$/, '')}…`;
+  }
 
   // Verified facts cited from the website project portfolio
   // (src/sanity/tools/projectEvidence.json, built from src/content/projects).
@@ -434,28 +438,46 @@ async function runAgent(blueprintKey = 'petrol-station-tia') {
   }
 
   const bodyBlocks = [
-    h2('In Short'),
-    p([span(inShortP1)]),
-    p([span(inShortP2)]),
     ...bp.buildBody(),
     ...(evidenceFacts.length ? [h2('Verified Facts and Field Evidence'), ...evidenceFacts] : []),
     ...referenceBlocks,
-    h2('Frequently Asked Questions'),
-    ...faqSet.flatMap((f) => [h3(f.q), p([span(f.a)])]),
   ];
 
-  // Computed quality gate (mirrors the Studio agent)
+  function deriveFaqItems(blocks, title, summary) {
+    const sections = [];
+    let current = null;
+    for (const block of blocks) {
+      if (block._type !== 'block') continue;
+      const text = (block.children || []).map((c) => c.text || '').join('').replace(/\s+/g, ' ').trim();
+      if (block.style === 'h2') {
+        if (current && current.answer) sections.push(current);
+        current = { heading: text, answer: '' };
+      } else if (current && text && (block.style === 'normal' || block.listItem)) {
+        current.answer += `${current.answer ? ' ' : ''}${text}`;
+      }
+    }
+    if (current && current.answer) sections.push(current);
+    const items = sections.filter((section) => section.answer.length >= 55).slice(0, 4).map((section) => ({
+      question: /\?\s*$/.test(section.heading) ? section.heading : `What does ${section.heading.toLowerCase()} explain about ${title}?`,
+      answer: section.answer.split(/(?<=[.!?])\s+/).slice(0, 2).join(' ').slice(0, 650),
+    }));
+    if (!items.length) items.push({ question: `What does ${title} cover?`, answer: summary });
+    return items;
+  }
+  const faqItems = deriveFaqItems(bodyBlocks, bp.title, metaDescription);
+
+  // Computed quality gate: concise standalone summary + separate content-derived FAQs.
   const bodyText = bodyBlocks.map((b) => (b.children || []).map((c) => c.text || '').join(' ')).join('\n');
   const BANNED = ['—', '&mdash;', 'foundation', 'landscape', 'ever-evolving', "it's not just", "here's the thing"];
   const bannedFound = BANNED.filter((w) => bodyText.toLowerCase().includes(w.toLowerCase()));
   const linkCount = bodyBlocks.reduce((n, b) => n + (b.markDefs || []).filter((m) => m._type === 'link').length, 0);
   console.log(`------------------------------------------------------`);
   console.log(`Quality gate (computed):`);
-  console.log(`   In Short opener: ${inShortWords} words (target 80-110) ${inShortWords >= 75 && inShortWords <= 120 ? 'PASS' : 'CHECK'}`);
-  console.log(`   FAQ questions:   ${faqSet.length} (target 4)`);
-  console.log(`   Internal links:  ${linkCount} (target 4+)`);
-  console.log(`   Writing rules:   ${bannedFound.length ? 'FOUND BANNED: ' + bannedFound.join(', ') : 'clean (no em dashes / banned phrases)'}`);
-  console.log(`   Publish log:     publish today; review in 90 days; judge on impressions first.`);
+  console.log(`   SEO summary:      ${metaDescription.length}/155 characters ${metaDescription.length <= 155 ? 'PASS' : 'CHECK'}`);
+  console.log(`   Separate FAQs:    ${faqItems.length} generated from body headings and answers`);
+  console.log(`   Internal links:   ${linkCount}`);
+  console.log(`   Writing rules:    ${bannedFound.length ? 'FOUND BANNED: ' + bannedFound.join(', ') : 'clean (no em dashes / banned phrases)'}`);
+  console.log(`   Publish log:      publish today; review in 90 days; judge on impressions first.`);
 
   // Never silently overwrite an existing draft (a human may have edited
   // it): preserve it and write the new generation alongside, date-suffixed.
@@ -479,7 +501,9 @@ async function runAgent(blueprintKey = 'petrol-station-tia') {
     topic: bp.topic,
     serviceOffering: bp.topic,
     authorName: bp.authorName,
-    excerpt: bp.excerpt,
+    excerpt: metaDescription,
+    metaDescription,
+    faqItems: faqItems.map((item) => ({ _key: key(), _type: 'faqItem', question: item.question, answer: item.answer })),
     socialLinkedIn: `🚨 New Technical Publication from ATRS Engineering Consultants\n\n📌 ${bp.title}\n\nKey Engineering Takeaways:\n• Compliance with KeNHA, KURA & County guidelines.\n• HCM/SIDRA capacity modeling & auditable counts.\n• Real case study evidence from East African corridors.\n\nThe link is in the first comment.\n\n#TrafficEngineering #RoadSafety #TrafficImpactAssessment #ATRS #KenyaCivilEngineering`,
     socialWhatsApp: `*ATRS Technical Insight*: ${bp.title}\n\nRead full publication: ${articleUrl}\n(Calculate TIA trips free: https://atrseng.co.ke/tools/traffic-impact-assessment-calculator/)`,
     newsletterTeaser: `Subject: ATRS Technical Briefing: ${bp.title}\n\nWe have published a new technical guide covering ${bp.topic}.\n\nRead the full technical publication here: ${articleUrl}`,
