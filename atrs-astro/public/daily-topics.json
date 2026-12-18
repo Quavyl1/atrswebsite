@@ -1,45 +1,20 @@
 {
-  "generatedAt": "2026-12-17T11:24:59.807Z",
-  "runDate": "2026-12-17",
+  "generatedAt": "2026-12-18T10:55:09.915Z",
+  "runDate": "2026-12-18",
   "region": "Kenya, Somalia and East Africa",
-  "storiesConsidered": 9,
+  "storiesConsidered": 7,
   "pitches": [
     {
-      "id": "16cca92c58cb",
-      "topic": "KeNHA disowns poster depicting burial scene in road safety warning",
-      "storyTitle": "KeNHA disowns poster depicting burial scene in road safety warning",
-      "storyUrl": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNNWpmdE96NkJvaGhzYWplUERzaTNCdHhvVUZiLU9NUDI1a04xbXVmY3pCek10aHAyU2stNDBmazJUckV3NTlpTHF3Y2ZfcnE2ay1NYmZsNldEVnliR3d3WVppQXYwTmhQc1pqUnhGaUpYNGlNRFhWSlFzWTdiMUhZT3hRTDlaLXlJcWhLSi0xeFNxbG9aTk1hek5qSGVWMThiZUxwQ2stcWlXZUcxaGc?oc=5",
-      "source": "The Star, Kenya",
-      "publishedAt": "2026-12-16T17:58:00.000Z",
-      "service": "Road Safety Engineering",
-      "keyword": "road safety audit stages",
-      "intent": "Informational (reader wants to learn)",
-      "angle": "News peg: this story from The Star, Kenya. ATRS angle: explain, in plain language, what it means in practice for road authorities and development partners — the standards and approval steps behind the headline, what decision-makers should do next, and evidence from a related delivered ATRS project. Fresh writing; do not copy the news article.",
-      "evidenceGaps": [
-        "Verify every fact against the primary source (authority statement, gazette notice or official report) before citing any figure.",
-        "Find the underlying data or document the headline is based on; the RSS snippet is a lead, not evidence.",
-        "Add ATRS first-party evidence from a related delivered project (the drafting agent matches this automatically)."
-      ],
-      "score": 86,
-      "scoreBreakdown": {
-        "relevance": 31,
-        "region": 20,
-        "authority": 20,
-        "timeliness": 15
-      },
-      "status": "new"
-    },
-    {
-      "id": "2e2e5e07fd70",
-      "topic": "KeNHA Disowns Viral Poster of Man Consoling Grieving Widow at Grave of Accident Victim",
-      "storyTitle": "KeNHA Disowns Viral Poster of Man Consoling Grieving Widow at Grave of Accident Victim",
-      "storyUrl": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQQ3paUWdvalNldDR1alA5eXp4U1FJQlZEcC1jVWF6LUlIc3Z3SGI1LVpHcDVnU01nNDdDYTNNNEpnX21Ycl9xSjVacUZ4Y1hMYlJPWXJpNERGOXpYME9RWXBrMXEzMTFkMXNMSkdRQ2lhd05hZXhtbGhuay01TWN4QU5XdTk3RnA1TkpTX21VNmZuQQ?oc=5",
-      "source": "Pulse Kenya",
-      "publishedAt": "2026-12-17T03:02:38.000Z",
+      "id": "9088f079683d",
+      "topic": "NTSA Makes Changes to Driver Training After Public Complaints",
+      "storyTitle": "NTSA Makes Changes to Driver Training After Public Complaints",
+      "storyUrl": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQRk1OQjFMUEQzV29GWURoVVZNOE9jb1JHTU5mYlVrUjNTZEE0b1puZWhfc2hLZVo2cjJxUUtCX3dRVFpQLWJVQkJhX19DeFluMEg0a29ldndad3R1QnBLQk5jYTVzRzcxckdHMDJIUmpFaDBPWlRGOXByTC1SNDJWb2ZIVmZKOVNiV2Q5NmszdTU2WXFnSWxlaUlJWUZvbEJhOG5mMlIxazU?oc=5",
+      "source": "Kenyans.co.ke",
+      "publishedAt": "2026-12-17T14:59:53.000Z",
       "service": "Transport Planning and Engineering",
-      "keyword": "transport planning kenya corridors",
+      "keyword": "ntsa makes changes driver training",
       "intent": "Informational (reader wants to learn)",
-      "angle": "News peg: this story from Pulse Kenya. ATRS angle: explain, in plain language, what it means in practice for county governments, transport authorities and development partners — the standards and approval steps behind the headline, what decision-makers should do next, and evidence from a related delivered ATRS project. Fresh writing; do not copy the news article.",
+      "angle": "News peg: this story from Kenyans.co.ke. ATRS angle: explain, in plain language, what it means in practice for county governments, transport authorities and development partners — the standards and approval steps behind the headline, what decision-makers should do next, and evidence from a related delivered ATRS project. Fresh writing; do not copy the news article.",
       "evidenceGaps": [
         "Verify every fact against the primary source (authority statement, gazette notice or official report) before citing any figure.",
         "Find the underlying data or document the headline is based on; the RSS snippet is a lead, not evidence.",
@@ -55,16 +30,16 @@
       "status": "new"
     },
     {
-      "id": "299ad3cd450b",
-      "topic": "“Not Us!” KeNHA breaks silence over viral funeral poster that has left Kenyans talking!",
-      "storyTitle": "“Not Us!” KeNHA breaks silence over viral funeral poster that has left Kenyans talking!",
-      "storyUrl": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNN05wTkw2eGtfYWFabC1uazNQMmRsN2tYVGs4cGk1YnFQVDYteUhjQVQ0b2U5RDFIU1AtYjZPTVNVQ2tSN3VyYWpOTXJWbGZCREdPSHNHem43T2NZa2lNa0p1a0NGMFBoQnZKanlOcmZuWTJJV3FmczV4WEJiTWZoV1Jvb29RQ0VGemRhMS0zQTQ3d2dDMThMTFkxTEk2TE42QUlWRTNVNGVNSkFDU05KSGVmb3NrWjA?oc=5",
-      "source": "TV47 Digital",
-      "publishedAt": "2026-12-17T10:43:37.000Z",
+      "id": "85fd1630d4c6",
+      "topic": "KURA Announces Closure Of Three Nairobi Roads Ahead Of Christmas",
+      "storyTitle": "KURA Announces Closure Of Three Nairobi Roads Ahead Of Christmas",
+      "storyUrl": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPeld2TGpxbEVLSTBxUExoWXllbFl1enpZQkZpNVV5bzRTZklxOG1USmVxazhKa3pyc0hta215WDBnOFhOZkhoeTd0WU4yREhiYi1Mam9NV1Y1OUhZRXBvUFZNU09SQmxyRVBULVozTHAySnVJV3ZYMHRNRGMwTktfd3AtdXlfTWo5UkMzcDJsQUFzWWc0NUV1WGttRVA?oc=5",
+      "source": "The Kenya Times",
+      "publishedAt": "2026-12-17T13:28:57.000Z",
       "service": "Transport Planning and Engineering",
-      "keyword": "transport planning kenya corridors",
+      "keyword": "kura announces closure three nairobi",
       "intent": "Informational (reader wants to learn)",
-      "angle": "News peg: this story from TV47 Digital. ATRS angle: explain, in plain language, what it means in practice for county governments, transport authorities and development partners — the standards and approval steps behind the headline, what decision-makers should do next, and evidence from a related delivered ATRS project. Fresh writing; do not copy the news article.",
+      "angle": "News peg: this story from The Kenya Times. ATRS angle: explain, in plain language, what it means in practice for county governments, transport authorities and development partners — the standards and approval steps behind the headline, what decision-makers should do next, and evidence from a related delivered ATRS project. Fresh writing; do not copy the news article.",
       "evidenceGaps": [
         "Verify every fact against the primary source (authority statement, gazette notice or official report) before citing any figure.",
         "Find the underlying data or document the headline is based on; the RSS snippet is a lead, not evidence.",
@@ -80,16 +55,16 @@
       "status": "new"
     },
     {
-      "id": "02d7e2b07562",
-      "topic": "Karauri Tears Into KURA Boss Silas Kinoti Over Kasarani Road as Clean Audit Awards Trigger Public Accountability Row",
-      "storyTitle": "Karauri Tears Into KURA Boss Silas Kinoti Over Kasarani Road as Clean Audit Awards Trigger Public Accountability Row",
-      "storyUrl": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPRVR0Y2JwcGlicDJ3N1NtNWh4Ti1hQUtCczZ5S2NfNDV3Q2NrdEVOWG1hcEo3RmtNNm1odkRCZDI3cUNTNkktWVhNdVY1Ti1uZkJ0VTJ0WkpQcEs1R2VvMmROT1hCNk9wZVRLWXNfbzZOeDM0cjZleWs3eXZLR2dTR05vSTVCUFdENnd5c0lMaWFBUks3LU1McUlZWnBXcUpIMWV4TDYwR3pfYU8xR0FRQS1hWll5c0p2cVRpSm1pbkd6bWNCWE54by1uNjdub0x5OXJETElyQTUxUQ?oc=5",
-      "source": "Kenya Insights",
-      "publishedAt": "2026-12-16T19:55:41.000Z",
+      "id": "0ce736914a52",
+      "topic": "KURA Announces Closure of Three Busy Nairobi Roads in December & January",
+      "storyTitle": "KURA Announces Closure of Three Busy Nairobi Roads in December & January",
+      "storyUrl": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNLXRIdVlyMklsdUxieU1WdnpuQjY2XzNsY1dDTXd1aWMzOUxRSjFzRE1IV01zdWNaOG1UY21lRUxwS1BnQUh4dnc5cWRjVkpKWkZXa2I4TnE0Q08tbWFWdXczUXl0RXFJREFMTFFRdXQ5OWxnUF9WdHpCcTg0WEdlWTF5OWhjYk5rbG9LMWF6NG5XenQ0Z3FZ?oc=5",
+      "source": "Kenyans.co.ke",
+      "publishedAt": "2026-12-17T11:29:23.000Z",
       "service": "Transport Planning and Engineering",
-      "keyword": "transport planning kenya corridors",
+      "keyword": "kura announces closure three busy",
       "intent": "Informational (reader wants to learn)",
-      "angle": "News peg: this story from Kenya Insights. ATRS angle: explain, in plain language, what it means in practice for county governments, transport authorities and development partners — the standards and approval steps behind the headline, what decision-makers should do next, and evidence from a related delivered ATRS project. Fresh writing; do not copy the news article.",
+      "angle": "News peg: this story from Kenyans.co.ke. ATRS angle: explain, in plain language, what it means in practice for county governments, transport authorities and development partners — the standards and approval steps behind the headline, what decision-makers should do next, and evidence from a related delivered ATRS project. Fresh writing; do not copy the news article.",
       "evidenceGaps": [
         "Verify every fact against the primary source (authority statement, gazette notice or official report) before citing any figure.",
         "Find the underlying data or document the headline is based on; the RSS snippet is a lead, not evidence.",
@@ -105,14 +80,14 @@
       "status": "new"
     },
     {
-      "id": "521b32db3139",
-      "topic": "KeNHA dismisses viral message threatening reckless drivers with funeral warning",
-      "storyTitle": "KeNHA dismisses viral message threatening reckless drivers with funeral warning",
-      "storyUrl": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOTmdtOTNEeGhfS1hwWGNKRkdwejVhVnBqZmdRWkdsWlFEN0hlbWVrZ2NRRFN4dkJyamlNdUhlWmtxLURiMVhtSURVbTd6RWVHdjNhRVNZWVlCWXg2bjJzSkc1VnVhSjY4eFRTdERHaDRHSUEyRnM3Y1Z1SDA5LTVyaDZ2aUlGR3Q3cFpqcmIzd2I5MHFlVDg1XzluVHlRWlFlTnFzRjlaV3hHUFA1ak14RmFB?oc=5",
+      "id": "5f02200cf02a",
+      "topic": "NTSA licence suspension: What motorists must know before January 2027",
+      "storyTitle": "NTSA licence suspension: What motorists must know before January 2027",
+      "storyUrl": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPMzVzSlFRWkg4c0JITkZnUnF4aW5rOFA4Slp3a0t1dmR3ZDhJdklsdGRVdlpxaVJYTGNDMjdLejNvTkcyaTFFZ1o3YkhOZzRxLWd4NlNpRDN5SzFGaWw2SDdwNEZ6bHdxUEx3WUk3NUI3X1VwM0VnRU9KR21YajRVUVhQd1habmRWVlBzSlVpTVlsVWRTZF92OXNfcGRMdzJUSldR?oc=5",
       "source": "People Daily",
-      "publishedAt": "2026-12-16T18:29:05.000Z",
+      "publishedAt": "2026-12-17T23:59:17.000Z",
       "service": "Transport Planning and Engineering",
-      "keyword": "kenha dismisses viral message threatening",
+      "keyword": "ntsa licence suspension what motorists",
       "intent": "Informational (reader wants to learn)",
       "angle": "News peg: this story from People Daily. ATRS angle: explain, in plain language, what it means in practice for county governments, transport authorities and development partners — the standards and approval steps behind the headline, what decision-makers should do next, and evidence from a related delivered ATRS project. Fresh writing; do not copy the news article.",
       "evidenceGaps": [
@@ -130,14 +105,39 @@
       "status": "new"
     },
     {
-      "id": "0003fb9c999b",
-      "topic": "NTSA speaks after 12 die in head-on collision along Nairobi-Mombasa Highway",
-      "storyTitle": "NTSA speaks after 12 die in head-on collision along Nairobi-Mombasa Highway",
-      "storyUrl": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQeC1HZ2JQQ3VEdkpnbHhMV1Nnd2Njc0RwclhoYzA3TVVPYjBndzVvRlpPSV93ZGJtTEUzUXlxVUoxNklDdUVKODhQNUxuMk53M1g2RDNtLUxlVHJOTHF6ekNrU2FaRy01aEVsVUJ6eVd4alQ0ZGxjOENPcXlHVFdfTFpRSlFWcmh6Q1d4QWJhYXVZSXRqMGxkTHZEdWl6TzFaSUo5U3A5MGpyVTlD?oc=5",
-      "source": "People Daily",
-      "publishedAt": "2026-12-13T06:46:11.000Z",
+      "id": "f42a8d987e9a",
+      "topic": "Why 300,000 motorists are in limbo over NTSA licence suspensions",
+      "storyTitle": "Why 300,000 motorists are in limbo over NTSA licence suspensions",
+      "storyUrl": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE1yZ19LUHM2RnNQTWRqUzBOVHFBTnRGX2dDQzRJTTZJOWJPNzc0cGYydEFaczRWUk82RVlJ?oc=5",
+      "source": "Howl.Link",
+      "publishedAt": "2026-12-18T05:00:11.000Z",
       "service": "Transport Planning and Engineering",
-      "keyword": "ntsa speaks after headon collision",
+      "keyword": "300000 motorists limbo over ntsa",
+      "intent": "Informational (reader wants to learn)",
+      "angle": "News peg: this story from Howl.Link. ATRS angle: explain, in plain language, what it means in practice for county governments, transport authorities and development partners — the standards and approval steps behind the headline, what decision-makers should do next, and evidence from a related delivered ATRS project. Fresh writing; do not copy the news article.",
+      "evidenceGaps": [
+        "Verify every fact against the primary source (authority statement, gazette notice or official report) before citing any figure.",
+        "Find the underlying data or document the headline is based on; the RSS snippet is a lead, not evidence.",
+        "Add ATRS first-party evidence from a related delivered project (the drafting agent matches this automatically)."
+      ],
+      "score": 50,
+      "scoreBreakdown": {
+        "relevance": 15,
+        "region": 0,
+        "authority": 20,
+        "timeliness": 15
+      },
+      "status": "new"
+    },
+    {
+      "id": "5f41469286fe",
+      "topic": "NTSA announces free online driving safety training for young and first-time drivers",
+      "storyTitle": "NTSA announces free online driving safety training for young and first-time drivers",
+      "storyUrl": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOb19CcFBhX0YzZzRTZFMxeGE5U1ZJMzd2TUlMRVRKMXF0Q3MwLTNFVXBqUFBPclJSekowMjBpN09vSFRvZWx2QkFsRWdEN1dLdFNrZm5JSDYyeVRFbTlaWVlnT25hMmxaeE1Ma2NZX3lUYXhZVHpKXzdnYWFTWDlqdVg1RG1fUGZEaVRwYzYxSHdXZ3JLbGNnNzZULXN2b0M2MU1adzRFM0JKNVYtMDlCSF9teUVjVUU?oc=5",
+      "source": "People Daily",
+      "publishedAt": "2026-12-17T12:39:16.000Z",
+      "service": "Transport Planning and Engineering",
+      "keyword": "ntsa announces free online driving",
       "intent": "Informational (reader wants to learn)",
       "angle": "News peg: this story from People Daily. ATRS angle: explain, in plain language, what it means in practice for county governments, transport authorities and development partners — the standards and approval steps behind the headline, what decision-makers should do next, and evidence from a related delivered ATRS project. Fresh writing; do not copy the news article.",
       "evidenceGaps": [
@@ -145,26 +145,26 @@
         "Find the underlying data or document the headline is based on; the RSS snippet is a lead, not evidence.",
         "Add ATRS first-party evidence from a related delivered project (the drafting agent matches this automatically)."
       ],
-      "score": 48,
+      "score": 50,
       "scoreBreakdown": {
-        "relevance": 23,
+        "relevance": 15,
         "region": 0,
         "authority": 20,
-        "timeliness": 5
+        "timeliness": 15
       },
       "status": "new"
     },
     {
-      "id": "8b79b6c2fb5f",
-      "topic": "Modern Mobility Aids (MDRM) Signs Kenya Telehealth Pilot Agreement",
-      "storyTitle": "Modern Mobility Aids (MDRM) Signs Kenya Telehealth Pilot Agreement",
-      "storyUrl": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNZ29DczViczczUDFaM3QxM09IWmx4Z1NxbXdwNlM1OHFDX2toTUsxcXZsSm1zYmtXQ2xyVUMxOTRMZ2pjbmdUSUlEd1ZMeV9RYktaSDZUVV9UQXBGeGtFYU5xX3JOalFFWDBwdmxnTkF2YWk4UkxZWlJrR2RoYy1JU3pRYjZ5Q3JIb19lTzVmazdldC1mRUhMSjJnWEttS1REZUw3T2pvbXFnQVpsRW55b2FwT3lQSHZnQnYxUWhVaFJ5LUpo?oc=5",
-      "source": "TradingView",
-      "publishedAt": "2026-12-16T23:10:00.000Z",
-      "service": "Transport and Mobility Planning",
-      "keyword": "modern mobility aids mdrm signs",
+      "id": "0565de500ef5",
+      "topic": "Puzzle over KeNHA’s Sh1.7bn Homa Bay roads contract without budget",
+      "storyTitle": "Puzzle over KeNHA’s Sh1.7bn Homa Bay roads contract without budget",
+      "storyUrl": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOSFc2TjlWTTdTLS1wWHdIbVdhWFAxRlVhWm9Qcm1fQUZ4Y1dWajhMdTZXMHJnVGlzMHZNSWtrQm4zeGtjRTAwVm9qakFzTFpDT1NSZnlqdDhmOXdDVEUtUFFHRXFEYTJCUjN5aUViWTFPZnR3RzM4cWVlWVB3ZkNSNFBKWVJMaG5wSFQ1cjRTaFBTZS02S0tUbENNWEVNeXN6T3VHWUhkcDJJMUdtWXpKWWlvN3Q?oc=5",
+      "source": "Business Daily",
+      "publishedAt": "2026-12-15T15:00:00.000Z",
+      "service": "Transport Planning and Engineering",
+      "keyword": "puzzle over kenhas sh17bn homa",
       "intent": "Informational (reader wants to learn)",
-      "angle": "News peg: this story from TradingView. ATRS angle: explain, in plain language, what it means in practice for county governments, transport authorities and development partners — the standards and approval steps behind the headline, what decision-makers should do next, and evidence from a related delivered ATRS project. Fresh writing; do not copy the news article.",
+      "angle": "News peg: this story from Business Daily. ATRS angle: explain, in plain language, what it means in practice for county governments, transport authorities and development partners — the standards and approval steps behind the headline, what decision-makers should do next, and evidence from a related delivered ATRS project. Fresh writing; do not copy the news article.",
       "evidenceGaps": [
         "Verify every fact against the primary source (authority statement, gazette notice or official report) before citing any figure.",
         "Find the underlying data or document the headline is based on; the RSS snippet is a lead, not evidence.",
@@ -172,35 +172,10 @@
       ],
       "score": 45,
       "scoreBreakdown": {
-        "relevance": 10,
-        "region": 20,
-        "authority": 0,
-        "timeliness": 15
-      },
-      "status": "new"
-    },
-    {
-      "id": "8feb6fca8439",
-      "topic": "NTSA: Tribunal Blocks 300,000 Driving Licence Suspensions",
-      "storyTitle": "NTSA: Tribunal Blocks 300,000 Driving Licence Suspensions",
-      "storyUrl": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNV3hsRWozdkh0WEY2azdLbnRlbTFWOXVYc0ZyQkFUNFBtbUFWV2RyLWgzWU92RjhoTkxQU3NhREIxMGtyYlpvd2wzS0d1N05JQndhQVFBT21WOEFXSzBsTndGNmNnYUtTVk5VS0VLMlktYWQ5ak1FSHRBMVI5WTRxS1VlQl81cW5mdVhRYVV2MjhSRlBRVnBqWWhVZE5EeGgwNGJZZm1yZ2xxM0x4dU1UWHY5U3ZZUEZHYTRUTlBESWM5U2V0Z0xLQm4xRW4tX0JOQ09UNkF5QkcxcjF3Mmc?oc=5",
-      "source": "Wansom AI",
-      "publishedAt": "2026-12-11T05:45:29.000Z",
-      "service": "Transport Planning and Engineering",
-      "keyword": "ntsa tribunal blocks 300000 driving",
-      "intent": "Informational (reader wants to learn)",
-      "angle": "News peg: this story from Wansom AI. ATRS angle: explain, in plain language, what it means in practice for county governments, transport authorities and development partners — the standards and approval steps behind the headline, what decision-makers should do next, and evidence from a related delivered ATRS project. Fresh writing; do not copy the news article.",
-      "evidenceGaps": [
-        "Verify every fact against the primary source (authority statement, gazette notice or official report) before citing any figure.",
-        "Find the underlying data or document the headline is based on; the RSS snippet is a lead, not evidence.",
-        "Add ATRS first-party evidence from a related delivered project (the drafting agent matches this automatically)."
-      ],
-      "score": 40,
-      "scoreBreakdown": {
         "relevance": 15,
         "region": 0,
         "authority": 20,
-        "timeliness": 5
+        "timeliness": 10
       },
       "status": "new"
     }
