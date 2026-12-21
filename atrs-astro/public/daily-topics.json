@@ -1,103 +1,28 @@
 {
-  "generatedAt": "2026-12-20T10:32:49.944Z",
-  "runDate": "2026-12-20",
+  "generatedAt": "2026-12-21T12:32:30.312Z",
+  "runDate": "2026-12-21",
   "region": "Kenya, Somalia and East Africa",
-  "storiesConsidered": 15,
+  "storiesConsidered": 7,
   "pitches": [
     {
-      "id": "b1ed736ca5d1",
-      "topic": "KeNHA Issues Christmas Traffic Alert, Flags 11 Congestion Hotspots",
-      "storyTitle": "KeNHA Issues Christmas Traffic Alert, Flags 11 Congestion Hotspots",
-      "storyUrl": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOYWhYZy1pWFNPNklrbzNwODIxNkVaM2w5ZDE4VXJhZWxmZ21ad0RKMXJYeXVKbVJ6Wjg2N18wOGRVc3VGZDRJd3VIMGxaRno2REFVdER1Nm82NjJLN1o1SHNGb0dNM0JoQ0w3UnJMbVZQQ0tkU2ZMd3RpWVQtWFV3YzNBTEJCQ3FBdGxvemozVzVITm9fR2RKNVo0dUxGWm1vWmhRT3NZbUY1azVJX3pFTWVn?oc=5",
-      "source": "Kenyans.co.ke",
-      "publishedAt": "2026-12-20T06:33:45.000Z",
-      "service": "Traffic Engineering and Operations",
-      "keyword": "traffic surveys turning movement counts",
+      "id": "f30fc2f5642d",
+      "topic": "KeNHA warns of heavy traffic on major highways over festive travel",
+      "storyTitle": "KeNHA warns of heavy traffic on major highways over festive travel",
+      "storyUrl": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQUGNsMFFrM1dSZzZVZkpueW85b0dUSndieXFLWDkxVjhLbEZIbll5M3JtMlRCR0g3VWV0VE56TXlfRmtaX0tuZzdPR0wtMEVUOXZnalJyeHhnc0ROX0ZVbjR5V2J0REx5dXhiM1pWYnhGbTh3dERYUDBDUDhrX2htYmhvdm1UdUcwZzNzMGpSbE1ZSE1ROHc?oc=5",
+      "source": "Radiokaya",
+      "publishedAt": "2026-12-21T06:33:45.000Z",
+      "service": "Transport Planning and Engineering",
+      "keyword": "transport planning kenya corridors",
       "intent": "Informational (reader wants to learn)",
-      "angle": "News peg: this story from Kenyans.co.ke. ATRS angle: explain, in plain language, what it means in practice for transport sector decision-makers — the standards and approval steps behind the headline, what decision-makers should do next, and evidence from a related delivered ATRS project. Fresh writing; do not copy the news article.",
+      "angle": "News peg: this story from Radiokaya. ATRS angle: explain, in plain language, what it means in practice for county governments, transport authorities and development partners — the standards and approval steps behind the headline, what decision-makers should do next, and evidence from a related delivered ATRS project. Fresh writing; do not copy the news article.",
       "evidenceGaps": [
         "Verify every fact against the primary source (authority statement, gazette notice or official report) before citing any figure.",
         "Find the underlying data or document the headline is based on; the RSS snippet is a lead, not evidence.",
         "Add ATRS first-party evidence from a related delivered project (the drafting agent matches this automatically)."
       ],
-      "score": 86,
+      "score": 66,
       "scoreBreakdown": {
         "relevance": 31,
-        "region": 20,
-        "authority": 20,
-        "timeliness": 15
-      },
-      "status": "new"
-    },
-    {
-      "id": "8b52ce7acb06",
-      "topic": "KeNHA deploys traffic marshals as Nairobi-Nakuru highway congestion worsens",
-      "storyTitle": "KeNHA deploys traffic marshals as Nairobi-Nakuru highway congestion worsens",
-      "storyUrl": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPRjl0WUo4VW9DWGU3WTJlMWt3VURrZHEteVdWeVZZWWNlbTNOX29Dckg0amVrcm5md2NDSGhGbTBxa1IxYnFXSzV1bjZlMS0xdnpnWmNmMWRGSmdjWUp4d3dadnpOQkVsZ1d1YWk3Z0w5Q05MZ0l2dEZWM05MSWQxR2RpdnpIT05YenhlMzR0Y2haZm5ST0ZzanhHa2FfTGtPTVRJ?oc=5",
-      "source": "Capital FM Africa",
-      "publishedAt": "2026-12-20T07:42:20.000Z",
-      "service": "Traffic Engineering and Operations",
-      "keyword": "traffic surveys turning movement counts",
-      "intent": "Informational (reader wants to learn)",
-      "angle": "News peg: this story from Capital FM Africa. ATRS angle: explain, in plain language, what it means in practice for transport sector decision-makers — the standards and approval steps behind the headline, what decision-makers should do next, and evidence from a related delivered ATRS project. Fresh writing; do not copy the news article.",
-      "evidenceGaps": [
-        "Verify every fact against the primary source (authority statement, gazette notice or official report) before citing any figure.",
-        "Find the underlying data or document the headline is based on; the RSS snippet is a lead, not evidence.",
-        "Add ATRS first-party evidence from a related delivered project (the drafting agent matches this automatically)."
-      ],
-      "score": 84,
-      "scoreBreakdown": {
-        "relevance": 39,
-        "region": 10,
-        "authority": 20,
-        "timeliness": 15
-      },
-      "status": "new"
-    },
-    {
-      "id": "f5186a3f9317",
-      "topic": "NTSA warns Kenyans against fake traffic fine messages, clarifies payment channels",
-      "storyTitle": "NTSA warns Kenyans against fake traffic fine messages, clarifies payment channels",
-      "storyUrl": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNWnNEYzRBclpmUU1aU3YzUFhMWk5ZMnBkT1NxR0RVRUJqTDVmMl9zX0w4a3RUNWpfSG4tM3pucmhVRlk4NWw4Q3R0V3hBT0x0eldoVHF1VmNfWG9rR3B4SUtIMHR6RW50Uk80bU9KajZ1cnhXYUFOWkh2WW4zb3c0dFBnSlgxTHlFRWR2Y0Q3LWNncDU4Ykh3R1hDUExqOTIxX29SSGdvN1BYSjQ2Xzg2X3VZVQ?oc=5",
-      "source": "People Daily",
-      "publishedAt": "2026-12-20T04:49:20.000Z",
-      "service": "Traffic Engineering and Operations",
-      "keyword": "traffic surveys turning movement counts",
-      "intent": "Informational (reader wants to learn)",
-      "angle": "News peg: this story from People Daily. ATRS angle: explain, in plain language, what it means in practice for transport sector decision-makers — the standards and approval steps behind the headline, what decision-makers should do next, and evidence from a related delivered ATRS project. Fresh writing; do not copy the news article.",
-      "evidenceGaps": [
-        "Verify every fact against the primary source (authority statement, gazette notice or official report) before citing any figure.",
-        "Find the underlying data or document the headline is based on; the RSS snippet is a lead, not evidence.",
-        "Add ATRS first-party evidence from a related delivered project (the drafting agent matches this automatically)."
-      ],
-      "score": 78,
-      "scoreBreakdown": {
-        "relevance": 23,
-        "region": 20,
-        "authority": 20,
-        "timeliness": 15
-      },
-      "status": "new"
-    },
-    {
-      "id": "4e090a201ce0",
-      "topic": "KeNHA says Nairobi-Nakuru highway traffic congestion due to driver indiscipline",
-      "storyTitle": "KeNHA says Nairobi-Nakuru highway traffic congestion due to driver indiscipline",
-      "storyUrl": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQY0dMZ0k5b2xyZGxMSnEyWE82Tzk1U3p6TnRUR1Z2c0ZDMFA0SWdFdWJFZy1IY3V5WnU5N2EtcmdidnIzdzNWTDVjYThOMnhUcUtlcTQwZ1RoVm5ORGUxMU9UTDdHMWtUMlB2R1Vmd1AyNG5USHlYMHp6aGwtZzdnanZiVmtRekhyVkpUeUQ1NGl3T0FpWElKZFhGVDQ3ZGhBeWhYeTZSdlF3dlp0SEdUcUdPX2ZUcW53RHNN?oc=5",
-      "source": "Citizen Digital",
-      "publishedAt": "2026-12-20T06:04:12.000Z",
-      "service": "Traffic Engineering and Operations",
-      "keyword": "traffic surveys turning movement counts",
-      "intent": "Informational (reader wants to learn)",
-      "angle": "News peg: this story from Citizen Digital. ATRS angle: explain, in plain language, what it means in practice for transport sector decision-makers — the standards and approval steps behind the headline, what decision-makers should do next, and evidence from a related delivered ATRS project. Fresh writing; do not copy the news article.",
-      "evidenceGaps": [
-        "Verify every fact against the primary source (authority statement, gazette notice or official report) before citing any figure.",
-        "Find the underlying data or document the headline is based on; the RSS snippet is a lead, not evidence.",
-        "Add ATRS first-party evidence from a related delivered project (the drafting agent matches this automatically)."
-      ],
-      "score": 74,
-      "scoreBreakdown": {
-        "relevance": 39,
         "region": 0,
         "authority": 20,
         "timeliness": 15
@@ -105,91 +30,41 @@
       "status": "new"
     },
     {
-      "id": "0c0745eefe56",
-      "topic": "KeNHA Warns of Heavy Traffic on Nairobi–Nakuru Highway, Names 5 Congestion Hotspots",
-      "storyTitle": "KeNHA Warns of Heavy Traffic on Nairobi–Nakuru Highway, Names 5 Congestion Hotspots",
-      "storyUrl": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQWmUyWmVhdkRySzJTMUsyeXdpdlFzZGxTTmRPUmQxY21ZNmtkRFZRRkN1TFhZR1g4SXJTcU9ELUtRbU1HbTY1cGZOazVsa1FnUmtGMWZTVGNDcWJlQ0w1QnFkUEVrLWxybEJWdFNsTlpVS2ZqT2ZMd1l0NDNvc3RzVXlwUDFwUFkzSmxzYVR0ZlBnQld1REFVblZLUHlfOWd6UHhYbVVQeUFDaGZmZFc0SXdmMDdPOGpXclVDT2RvN1JVaHVR?oc=5",
+      "id": "c5df42ba1c7c",
+      "topic": "KeNHA Names Sections Facing Heavy Traffic on Nairobi-Mombasa Highway",
+      "storyTitle": "KeNHA Names Sections Facing Heavy Traffic on Nairobi-Mombasa Highway",
+      "storyUrl": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNNlFqelVLc3N6SnJFZFUzZjRCTHRUSHlCYU5CR1lyVWU3cEdONXVIUHA5dDh5UEF2cURlRG1vOGE1YkNQTjB1SmJPZkVWSkJqbzJPcWE5Uk1NZS1GRXRWSWpGLUgxUHZHZ2NnWEozOWprbGlpc3pRdGhJeldqX1gwVGxtdDRqdGdKNHJucmpERmZZN2pFM1J4Qm5xeVhCa25nWGtBWjBIbElJa241bWk5RWFB?oc=5",
       "source": "Nairobi Leo",
-      "publishedAt": "2026-12-20T04:43:56.000Z",
-      "service": "Traffic Engineering and Operations",
-      "keyword": "kenha warns heavy traffic nairobinakuru",
+      "publishedAt": "2026-12-20T04:00:00.000Z",
+      "service": "Transport Planning and Engineering",
+      "keyword": "transport planning kenya corridors",
       "intent": "Informational (reader wants to learn)",
-      "angle": "News peg: this story from Nairobi Leo. ATRS angle: explain, in plain language, what it means in practice for transport sector decision-makers — the standards and approval steps behind the headline, what decision-makers should do next, and evidence from a related delivered ATRS project. Fresh writing; do not copy the news article.",
+      "angle": "News peg: this story from Nairobi Leo. ATRS angle: explain, in plain language, what it means in practice for county governments, transport authorities and development partners — the standards and approval steps behind the headline, what decision-makers should do next, and evidence from a related delivered ATRS project. Fresh writing; do not copy the news article.",
       "evidenceGaps": [
         "Verify every fact against the primary source (authority statement, gazette notice or official report) before citing any figure.",
         "Find the underlying data or document the headline is based on; the RSS snippet is a lead, not evidence.",
         "Add ATRS first-party evidence from a related delivered project (the drafting agent matches this automatically)."
       ],
-      "score": 74,
+      "score": 61,
       "scoreBreakdown": {
-        "relevance": 39,
+        "relevance": 31,
         "region": 0,
-        "authority": 20,
-        "timeliness": 15
-      },
-      "status": "new"
-    },
-    {
-      "id": "ade1067aae68",
-      "topic": "NTSA targets one million Boda Boda riders for licensing by 2027",
-      "storyTitle": "NTSA targets one million Boda Boda riders for licensing by 2027",
-      "storyUrl": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQcjhGeXJzMF84TWlqT0tNdXBEcWxPUFVGb3M5R2l5aXdHV21BakotY1VfbVdDWllsSVVjdVJCcmN2U3F4SVVueGlzSGlqZjMxeWlkOVJCN1hOaWFXeHNqRlloQm9zcHU2WUpvT2hpbVhNQUhLQzZEdm56QlZFOVJLZFY4ODYwWXFMT2M0ZjFOejM1elBvOHlNd2tQSU1kRGxKV1JXMnZYblNiVDUzRlE3QW5iNA?oc=5",
-      "source": "Pulse Kenya",
-      "publishedAt": "2026-12-19T17:00:15.000Z",
-      "service": "Transport Planning and Engineering",
-      "keyword": "ntsa targets million boda boda",
-      "intent": "Informational (reader wants to learn)",
-      "angle": "News peg: this story from Pulse Kenya. ATRS angle: explain, in plain language, what it means in practice for county governments, transport authorities and development partners — the standards and approval steps behind the headline, what decision-makers should do next, and evidence from a related delivered ATRS project. Fresh writing; do not copy the news article.",
-      "evidenceGaps": [
-        "Verify every fact against the primary source (authority statement, gazette notice or official report) before citing any figure.",
-        "Find the underlying data or document the headline is based on; the RSS snippet is a lead, not evidence.",
-        "Add ATRS first-party evidence from a related delivered project (the drafting agent matches this automatically)."
-      ],
-      "score": 70,
-      "scoreBreakdown": {
-        "relevance": 15,
-        "region": 20,
-        "authority": 20,
-        "timeliness": 15
-      },
-      "status": "new"
-    },
-    {
-      "id": "013f63047b83",
-      "topic": "NTSA Issues Warning to Boda Operators, Sets 2027 Licensing Deadline",
-      "storyTitle": "NTSA Issues Warning to Boda Operators, Sets 2027 Licensing Deadline",
-      "storyUrl": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPMlo2RllfOW5jUUJjWEFrTkxDSTZya0M2NG5ZOENnazUtcExhU3M0YXlUMUF0SFhCVDdtX0xzSFJDOXdDMmJpMWtraTdEelpHRERPNktrZUhrR3poMVc4bHoyS1hDcng1Mk1faGlhdF9JZXd3aDAwaTJBdUxyemstQ1RyX05oRnpLM3hBRDRwMjlkaEJxLWQ4ek55R0lvRGJOZ3lZS241N0xVVmM?oc=5",
-      "source": "Kenyans.co.ke",
-      "publishedAt": "2026-12-19T10:23:49.000Z",
-      "service": "Transport Planning and Engineering",
-      "keyword": "ntsa issues warning boda operators",
-      "intent": "Informational (reader wants to learn)",
-      "angle": "News peg: this story from Kenyans.co.ke. ATRS angle: explain, in plain language, what it means in practice for county governments, transport authorities and development partners — the standards and approval steps behind the headline, what decision-makers should do next, and evidence from a related delivered ATRS project. Fresh writing; do not copy the news article.",
-      "evidenceGaps": [
-        "Verify every fact against the primary source (authority statement, gazette notice or official report) before citing any figure.",
-        "Find the underlying data or document the headline is based on; the RSS snippet is a lead, not evidence.",
-        "Add ATRS first-party evidence from a related delivered project (the drafting agent matches this automatically)."
-      ],
-      "score": 65,
-      "scoreBreakdown": {
-        "relevance": 15,
-        "region": 20,
         "authority": 20,
         "timeliness": 10
       },
       "status": "new"
     },
     {
-      "id": "c4db5caf83dd",
-      "topic": "NTSA warns motorists over fake traffic fine messages",
-      "storyTitle": "NTSA warns motorists over fake traffic fine messages",
-      "storyUrl": "https://news.google.com/rss/articles/CBMicEFVX3lxTFAzTy15RmdfeXJZa2p2NS1XbDRNY1hPQVVNOEZ4VFQyT2c0QklUazNYZWhEcHF0OHNISUVHckZnYktXQ25SR2ZsNHZPdS1BV2N3V3lac3Y4Tm5RVE9YcDRIU3NOaFhOcEpzREllRXBqU0M?oc=5",
-      "source": "5050 Markets",
-      "publishedAt": "2026-12-20T05:16:16.000Z",
-      "service": "Traffic Engineering and Operations",
-      "keyword": "ntsa warns motorists over fake",
+      "id": "ff8bb31223f4",
+      "topic": "KeNHA issues travel warning to motorists using 3 busy highways this Christmas",
+      "storyTitle": "KeNHA issues travel warning to motorists using 3 busy highways this Christmas",
+      "storyUrl": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNRnF0OG5xVU9ndnZDY0JnTk5rZURpNndERTU1V2RnYnd3LWFZc2puZ1Q3SmxPV3VYSmpGSTZuN2FRSmNINmNYMzAtYmw0OVVPS2MyeGExMUFMUHlZN1JjSF8xQzBpbTNqamtJd1JHSUhlTXJSWTRTMTBlNHRSaGpOdlI4M2tTLTVnY1Fqbkg2QnAteWExaTQweUV2VnFuTjRXbk1UcU0wUktfaVVqdGhF?oc=5",
+      "source": "People Daily",
+      "publishedAt": "2026-12-20T13:09:24.000Z",
+      "service": "Transport Planning and Engineering",
+      "keyword": "transport planning kenya corridors",
       "intent": "Informational (reader wants to learn)",
-      "angle": "News peg: this story from 5050 Markets. ATRS angle: explain, in plain language, what it means in practice for transport sector decision-makers — the standards and approval steps behind the headline, what decision-makers should do next, and evidence from a related delivered ATRS project. Fresh writing; do not copy the news article.",
+      "angle": "News peg: this story from People Daily. ATRS angle: explain, in plain language, what it means in practice for county governments, transport authorities and development partners — the standards and approval steps behind the headline, what decision-makers should do next, and evidence from a related delivered ATRS project. Fresh writing; do not copy the news article.",
       "evidenceGaps": [
         "Verify every fact against the primary source (authority statement, gazette notice or official report) before citing any figure.",
         "Find the underlying data or document the headline is based on; the RSS snippet is a lead, not evidence.",
@@ -201,6 +76,106 @@
         "region": 0,
         "authority": 20,
         "timeliness": 15
+      },
+      "status": "new"
+    },
+    {
+      "id": "6226267d7320",
+      "topic": "Salgaa traffic jam strands travellers as KeNHA blames overlapping",
+      "storyTitle": "Salgaa traffic jam strands travellers as KeNHA blames overlapping",
+      "storyUrl": "https://news.google.com/rss/articles/CBMicEFVX3lxTFB5NVdJc3hJMG9GaUJFRG5KTFVDdmZTeTJZV3VBbl93emp0TzBMbFpLRUhZcU42OEVfSjJLdGlYVnFYMVpPRWlIMmNCLXpNR0x3SjU1Z051aHhrNmpEZUtGRnZUUHBERWlpdHFRVjdVYkw?oc=5",
+      "source": "5050 Markets",
+      "publishedAt": "2026-12-20T11:36:25.000Z",
+      "service": "Traffic Engineering and Operations",
+      "keyword": "realtime travel data wsdot",
+      "intent": "Informational (reader wants to learn)",
+      "angle": "News peg: this story from 5050 Markets. ATRS angle: explain, in plain language, what it means in practice for transport sector decision-makers — the standards and approval steps behind the headline, what decision-makers should do next, and evidence from a related delivered ATRS project. Fresh writing; do not copy the news article.",
+      "evidenceGaps": [
+        "Verify every fact against the primary source (authority statement, gazette notice or official report) before citing any figure.",
+        "Find the underlying data or document the headline is based on; the RSS snippet is a lead, not evidence.",
+        "Add ATRS first-party evidence from a related delivered project (the drafting agent matches this automatically)."
+      ],
+      "score": 53,
+      "scoreBreakdown": {
+        "relevance": 23,
+        "region": 0,
+        "authority": 20,
+        "timeliness": 10
+      },
+      "status": "new"
+    },
+    {
+      "id": "95d9c4ba4794",
+      "topic": "Your NTSA Logbook Could Be Destroyed After December 31",
+      "storyTitle": "Your NTSA Logbook Could Be Destroyed After December 31",
+      "storyUrl": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE9MdXQ1S1k0MVFfNFFINzNPZjFEaVdDazQzVVBTQkh3b3J0NGpTOHNrWDUzNVZYMV9KY1Rz?oc=5",
+      "source": "Howl.link",
+      "publishedAt": "2026-12-21T09:15:38.000Z",
+      "service": "Transport Planning and Engineering",
+      "keyword": "your ntsa logbook could destroyed",
+      "intent": "Informational (reader wants to learn)",
+      "angle": "News peg: this story from Howl.link. ATRS angle: explain, in plain language, what it means in practice for county governments, transport authorities and development partners — the standards and approval steps behind the headline, what decision-makers should do next, and evidence from a related delivered ATRS project. Fresh writing; do not copy the news article.",
+      "evidenceGaps": [
+        "Verify every fact against the primary source (authority statement, gazette notice or official report) before citing any figure.",
+        "Find the underlying data or document the headline is based on; the RSS snippet is a lead, not evidence.",
+        "Add ATRS first-party evidence from a related delivered project (the drafting agent matches this automatically)."
+      ],
+      "score": 50,
+      "scoreBreakdown": {
+        "relevance": 15,
+        "region": 0,
+        "authority": 20,
+        "timeliness": 15
+      },
+      "status": "new"
+    },
+    {
+      "id": "c5196b77126f",
+      "topic": "NTSA addresses complaints from drivers asked to redo driving school after system update",
+      "storyTitle": "NTSA addresses complaints from drivers asked to redo driving school after system update",
+      "storyUrl": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOVHE2cG12ejNubi1sdVkyTkFkUXhuZDM5bGhyTmRvSDhKR1ZTbDFiQXYwNG84MC01ZEswOThXdHJLaHR1elNJbFQyRkJLODB2YkNjZDR5UWJWcDlLOE1XaFAtS1dWZlRsM2RETTJ4NnJrOGNxUHNLUkEwQW5qYjNWRFlLOXJETjJ0X3NiNnNYUkxGa0tmM2dwVWp0UE5fb2JCMW9ndGhYcW1ZLTl4Y2l3UERlSGdudzhpdFI1SQ?oc=5",
+      "source": "People Daily",
+      "publishedAt": "2026-12-19T20:04:35.000Z",
+      "service": "Transport Planning and Engineering",
+      "keyword": "ntsa addresses complaints from drivers",
+      "intent": "Informational (reader wants to learn)",
+      "angle": "News peg: this story from People Daily. ATRS angle: explain, in plain language, what it means in practice for county governments, transport authorities and development partners — the standards and approval steps behind the headline, what decision-makers should do next, and evidence from a related delivered ATRS project. Fresh writing; do not copy the news article.",
+      "evidenceGaps": [
+        "Verify every fact against the primary source (authority statement, gazette notice or official report) before citing any figure.",
+        "Find the underlying data or document the headline is based on; the RSS snippet is a lead, not evidence.",
+        "Add ATRS first-party evidence from a related delivered project (the drafting agent matches this automatically)."
+      ],
+      "score": 45,
+      "scoreBreakdown": {
+        "relevance": 15,
+        "region": 0,
+        "authority": 20,
+        "timeliness": 10
+      },
+      "status": "new"
+    },
+    {
+      "id": "8e9f139b6b39",
+      "topic": "NTSA targets one million boda boda riders for training and licensing by 2027",
+      "storyTitle": "NTSA targets one million boda boda riders for training and licensing by 2027",
+      "storyUrl": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPVmtxRjlMTFpNNW5TbVVmTlJsT3VFVUpNRHI1R3BGYkJHckFrNzlkeHN5RU5LOEJpaE45RFExZjI3WmVEOEVvYzY5azBjTlUxVy1ENldpVUpuTlFKbzA1YWd2ZTJza3FSMGlFcXZsU0h5RGgwaFlQSThwd0dSNTNjLWJ0X2JqQl9Qb1VFYUs3V3ZSVmcweUN1c0U5bzNGcXVpbTYzMUt3R0M5ckwwS3c?oc=5",
+      "source": "Education News",
+      "publishedAt": "2026-12-20T11:00:49.000Z",
+      "service": "Transport Planning and Engineering",
+      "keyword": "ntsa targets million boda boda",
+      "intent": "Informational (reader wants to learn)",
+      "angle": "News peg: this story from Education News. ATRS angle: explain, in plain language, what it means in practice for county governments, transport authorities and development partners — the standards and approval steps behind the headline, what decision-makers should do next, and evidence from a related delivered ATRS project. Fresh writing; do not copy the news article.",
+      "evidenceGaps": [
+        "Verify every fact against the primary source (authority statement, gazette notice or official report) before citing any figure.",
+        "Find the underlying data or document the headline is based on; the RSS snippet is a lead, not evidence.",
+        "Add ATRS first-party evidence from a related delivered project (the drafting agent matches this automatically)."
+      ],
+      "score": 45,
+      "scoreBreakdown": {
+        "relevance": 15,
+        "region": 0,
+        "authority": 20,
+        "timeliness": 10
       },
       "status": "new"
     }
