@@ -1,8 +1,138 @@
 ---
 import Base from '../layouts/Base.astro';
 import main from '../html/index.html?raw';
+import { getCollection } from 'astro:content';
+import { sanityClient } from '../sanity/client';
+
 const title = "ATRS Engineering | Transportation Planning and Engineering, Awareness, Traffic and Road Safety Consultation Firm";
 const desc = "Transportation planning and engineering, awareness, traffic and road safety consultation firm in Nairobi, Kenya. Evidence-based studies for road authorities, development partners and developers across Africa.";
+
+// Homepage feature cards are selected from the same complete collections
+// shown on the Projects and Insights pages. The server renders a random
+// first batch for crawlers/no-JS, while the browser advances through a
+// shuffled, persistent round-robin so every item appears before any repeats.
+const projectEntries = await getCollection('projects');
+const projectItems = projectEntries.map((p) => ({
+  id: p.slug,
+  slug: p.slug,
+  title: p.data.title,
+  client: p.data.client,
+  country: p.data.country,
+  location: p.data.location,
+  period: p.data.period,
+  keyPersonnel: Boolean(p.data.keyPersonnel),
+  tags: p.data.tags || [],
+  image: p.data.image || '/assets/transport-engineer-traffic-data-analysis.jpg',
+  imageAlt: p.data.imageAlt || p.data.title,
+  summary: p.data.summary || '',
+}));
+
+let sanityArticles: any[] = [];
+try {
+  sanityArticles = await sanityClient.fetch(`
+    *[_type == "article" && defined(slug.current)] | order(featured desc, date desc) {
+      title,
+      "slug": slug.current,
+      date,
+      topic,
+      serviceOffering,
+      excerpt,
+      featured,
+      "image": image.asset->url,
+      "imageAlt": image.alt
+    }
+  `);
+} catch {
+  sanityArticles = [];
+}
+
+const localArticles = await getCollection('articles');
+const sanitySlugs = new Set(sanityArticles.map((a: any) => a.slug));
+const insightItems = [
+  ...sanityArticles.map((a: any) => ({
+    id: a.slug,
+    slug: a.slug,
+    title: a.title,
+    date: a.date,
+    topic: a.topic || a.serviceOffering || 'Insights',
+    excerpt: a.excerpt || '',
+    image: a.image || '/assets/transport-engineer-traffic-data-analysis.jpg',
+    imageAlt: a.imageAlt || a.title,
+    featured: Boolean(a.featured),
+  })),
+  ...localArticles.filter((a) => !sanitySlugs.has(a.slug)).map((a) => ({
+    id: a.slug,
+    slug: a.slug,
+    title: a.data.title,
+    date: a.data.date,
+    topic: a.data.topic || 'Insights',
+    excerpt: a.data.excerpt || '',
+    image: a.data.image || '/assets/transport-engineer-traffic-data-analysis.jpg',
+    imageAlt: a.data.imageAlt || a.data.title,
+    featured: false,
+  })),
+];
+
+function shuffle<T>(items: T[]): T[] {
+  const out = [...items];
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
+}
+function esc(value: any): string {
+  return String(value ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+function safeImage(value: any): string {
+  const url = String(value || '');
+  if (url.startsWith('/assets/')) return url;
+  try {
+    const parsed = new URL(url);
+    if (parsed.protocol === 'https:' && parsed.hostname === 'cdn.sanity.io') return url;
+  } catch { /* use local fallback */ }
+  return '/assets/transport-engineer-traffic-data-analysis.jpg';
+}
+function projectCard(p: any): string {
+  const slug = String(p.slug || '').replace(/[^a-z0-9-]/gi, '');
+  const href = `/projects/${slug}/`;
+  const tags = (p.tags || []).slice(0, 2).map((tag: string) => `<span class="chip">${esc(tag)}</span>`).join('');
+  const personnel = p.keyPersonnel ? ' · Key personnel experience' : '';
+  return `<div class="prj-tile" tabindex="0" role="group" aria-label="${esc(p.title)}">
+    <img src="${esc(safeImage(p.image))}" alt="${esc(p.imageAlt || p.title)}" width="800" height="450" loading="lazy">
+    <div class="tile-bar" aria-hidden="true">${esc(p.title)}</div>
+    <span class="tile-hint" aria-hidden="true">+</span>
+    <div class="tile-overlay">
+      <div class="row">${tags}</div>
+      <h3>${esc(p.title)}</h3>
+      <p class="small">${esc(p.client)} | ${esc(p.country)}${p.period ? ` | ${esc(p.period)}` : ''}${personnel}</p>
+      <a class="btn-case" href="${href}">Read case study <span aria-hidden="true">&rarr;</span></a>
+    </div>
+  </div>`;
+}
+function articleDate(value: any): string {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return '';
+  return date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+}
+function insightCard(a: any): string {
+  const slug = String(a.slug || '').replace(/[^a-z0-9-]/gi, '');
+  const href = `/insights/${slug}/`;
+  return `<article class="card insight">
+    <div class="card-media"><img src="${esc(safeImage(a.image))}" alt="${esc(a.imageAlt || a.title)}" width="800" height="450" loading="lazy"></div>
+    <div class="row" style="justify-content:space-between"><span class="chip">${esc(a.topic)}</span><span class="small">${esc(articleDate(a.date))}</span></div>
+    <h3><a href="${href}" style="text-decoration:none">${esc(a.title)}</a></h3>
+    <p>${esc(a.excerpt)}</p>
+    <a class="btn-case" href="${href}">Read article <span aria-hidden="true">&rarr;</span></a>
+  </article>`;
+}
+
+const initialProjectCards = shuffle(projectItems).slice(0, 3).map(projectCard).join('');
+const initialInsightCards = shuffle(insightItems).slice(0, 3).map(insightCard).join('');
+const homepageMain = main
+  .replace('<!-- HOME_PROJECT_CARDS -->', initialProjectCards)
+  .replace('<!-- HOME_INSIGHT_CARDS -->', initialInsightCards);
+const rotationFeed = JSON.stringify({ projects: projectItems, insights: insightItems }).replace(/</g, '\\u003c');
 
 const org = JSON.stringify({
   '@context': 'https://schema.org', '@type': ['Organization', 'LocalBusiness', 'ProfessionalService'],
@@ -24,37 +154,114 @@ const website = JSON.stringify({
 });
 ---
 <Base title={title} description={desc} path="/" ld={[org, website]}>
-  <Fragment set:html={main} />
+  <Fragment set:html={homepageMain} />
 </Base>
+
+<script is:inline type="application/json" id="home-rotation-feed" set:html={rotationFeed}></script>
 
 <script is:inline>
 (function () {
-  var splash = document.getElementById('splash');
-  if (!splash) return;
-  // The opening logo plays on every fresh load of the homepage (including
-  // hard refreshes). Back/forward cache restores keep the post-splash DOM,
-  // so it does not replay when navigating back.
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    splash.remove();
-    return;
+  var source = document.getElementById('home-rotation-feed');
+  if (!source) return;
+  var feed;
+  try { feed = JSON.parse(source.textContent || '{}'); } catch (e) { return; }
+
+  function shuffle(items) {
+    var out = items.slice();
+    for (var i = out.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = out[i]; out[i] = out[j]; out[j] = tmp;
+    }
+    return out;
   }
-  document.documentElement.style.setProperty('--hero-delay', '1.05s');
-  var done = false;
-  var started = Date.now();
-  function hide() {
-    if (done) return;
-    done = true;
-    splash.classList.add('splash-done');
-    setTimeout(function () { splash.remove(); }, 950);
+  function batch(items, storageKey, size) {
+    if (!items.length) return [];
+    var ids = items.map(function (item) { return item.id; });
+    var state = null;
+    try { state = JSON.parse(localStorage.getItem(storageKey) || 'null'); } catch (e) { state = null; }
+    var valid = new Set(ids);
+    var order = state && Array.isArray(state.order) ? state.order.filter(function (id) { return valid.has(id); }) : [];
+    var seen = new Set(order);
+    var added = ids.filter(function (id) { return !seen.has(id); });
+    order = order.concat(shuffle(added));
+    var cursor = state && Number.isFinite(state.cursor) ? state.cursor : 0;
+    if (cursor >= order.length) { order = shuffle(ids); cursor = 0; }
+    if (order.length - cursor < size) {
+      var remaining = order.slice(cursor);
+      var remainingSet = new Set(remaining);
+      var nextCycle = shuffle(ids.filter(function (id) { return !remainingSet.has(id); }));
+      order = remaining.concat(nextCycle);
+      cursor = 0;
+    }
+    var chosenIds = order.slice(cursor, cursor + size);
+    cursor += chosenIds.length;
+    try { localStorage.setItem(storageKey, JSON.stringify({ order: order, cursor: cursor })); } catch (e) { /* private browsing */ }
+    var byId = new Map(items.map(function (item) { return [item.id, item]; }));
+    return chosenIds.map(function (id) { return byId.get(id); }).filter(Boolean);
   }
-  function whenLoaded() {
-    var remaining = 1150 - (Date.now() - started);
-    setTimeout(hide, Math.max(0, remaining));
+  function safeImage(url) {
+    if (typeof url !== 'string') return '/assets/transport-engineer-traffic-data-analysis.jpg';
+    if (url.indexOf('/assets/') === 0) return url;
+    try { var u = new URL(url); if (u.protocol === 'https:' && u.hostname === 'cdn.sanity.io') return url; } catch (e) { /* fallback */ }
+    return '/assets/transport-engineer-traffic-data-analysis.jpg';
   }
-  if (document.readyState === 'complete') whenLoaded();
-  else window.addEventListener('load', whenLoaded);
-  setTimeout(hide, 2600); // never trap the visitor behind the splash
-  splash.addEventListener('click', hide);
+  function node(tag, className, text) {
+    var el = document.createElement(tag);
+    if (className) el.className = className;
+    if (text !== undefined) el.textContent = text;
+    return el;
+  }
+  function renderProjects(items) {
+    var grid = document.getElementById('home-project-grid');
+    if (!grid) return;
+    var cards = batch(items, 'atrs-home-project-rotation-v1', 3);
+    var frag = document.createDocumentFragment();
+    cards.forEach(function (p) {
+      var slug = String(p.slug || '').replace(/[^a-z0-9-]/gi, '');
+      var href = '/projects/' + slug + '/';
+      var card = node('div', 'prj-tile');
+      card.tabIndex = 0; card.setAttribute('role', 'group'); card.setAttribute('aria-label', p.title || 'Project');
+      var img = node('img'); img.src = safeImage(p.image); img.alt = p.imageAlt || p.title || ''; img.width = 800; img.height = 450; img.loading = 'lazy'; card.appendChild(img);
+      var bar = node('div', 'tile-bar', p.title || 'Project'); bar.setAttribute('aria-hidden', 'true'); card.appendChild(bar);
+      var hint = node('span', 'tile-hint', '+'); hint.setAttribute('aria-hidden', 'true'); card.appendChild(hint);
+      var overlay = node('div', 'tile-overlay');
+      var row = node('div', 'row');
+      (p.tags || []).slice(0, 2).forEach(function (tag) { row.appendChild(node('span', 'chip', tag)); });
+      if (p.keyPersonnel && !(p.tags || []).some(function (t) { return /key personnel/i.test(t); })) row.appendChild(node('span', 'chip', 'Key personnel experience'));
+      overlay.appendChild(row);
+      overlay.appendChild(node('h3', '', p.title || 'Project'));
+      var meta = [p.client, p.country, p.period, p.keyPersonnel ? 'Key personnel experience' : ''].filter(Boolean).join(' | ');
+      overlay.appendChild(node('p', 'small', meta));
+      var link = node('a', 'btn-case', 'Read case study →'); link.href = href; overlay.appendChild(link);
+      card.appendChild(overlay); frag.appendChild(card);
+    });
+    grid.replaceChildren(frag);
+  }
+  function renderInsights(items) {
+    var grid = document.getElementById('home-insight-grid');
+    if (!grid) return;
+    var cards = batch(items, 'atrs-home-insight-rotation-v1', 3);
+    var frag = document.createDocumentFragment();
+    cards.forEach(function (a) {
+      var slug = String(a.slug || '').replace(/[^a-z0-9-]/gi, '');
+      var href = '/insights/' + slug + '/';
+      var card = node('article', 'card insight');
+      var media = node('div', 'card-media');
+      var img = node('img'); img.src = safeImage(a.image); img.alt = a.imageAlt || a.title || ''; img.width = 800; img.height = 450; img.loading = 'lazy'; media.appendChild(img); card.appendChild(media);
+      var meta = node('div', 'row'); meta.style.justifyContent = 'space-between';
+      meta.appendChild(node('span', 'chip', a.topic || 'Insights'));
+      var dateText = '';
+      if (a.date) { var date = new Date(a.date); if (!Number.isNaN(date.getTime())) dateText = date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); }
+      meta.appendChild(node('span', 'small', dateText)); card.appendChild(meta);
+      var h3 = node('h3'); var titleLink = node('a', '', a.title || 'Read insight'); titleLink.href = href; titleLink.style.textDecoration = 'none'; h3.appendChild(titleLink); card.appendChild(h3);
+      card.appendChild(node('p', '', a.excerpt || ''));
+      var link = node('a', 'btn-case', 'Read article →'); link.href = href; card.appendChild(link);
+      frag.appendChild(card);
+    });
+    grid.replaceChildren(frag);
+  }
+  renderProjects(Array.isArray(feed.projects) ? feed.projects : []);
+  renderInsights(Array.isArray(feed.insights) ? feed.insights : []);
 })();
 </script>
 
@@ -66,76 +273,22 @@ const website = JSON.stringify({
   import DotPonder from '../components/DotPonder';
 
   function initStatsAnimation() {
-    // 1. Mount WaveThink on Projects Delivered (stat-a)
     const waveMount = document.getElementById('wavethink-mount');
     if (waveMount && !waveMount.hasAttribute('data-mounted')) {
       waveMount.setAttribute('data-mounted', 'true');
-      createRoot(waveMount).render(
-        createElement(WaveThink, {
-          size: 88,
-          bars: 9,
-          barWidth: 5,
-          gap: 5,
-          radius: 2.5,
-          minHeight: 12,
-          maxHeight: 46,
-          duration: 2.4,
-          stagger: 0.28,
-          align: 'center',
-          color: '#F2B705', // ATRS Brand Gold matching stat-a card and website
-          minOpacity: 0.35,
-          label: 'Projects delivered pulse animation',
-        })
-      );
+      createRoot(waveMount).render(createElement(WaveThink, { size: 88, bars: 9, barWidth: 5, gap: 5, radius: 2.5, minHeight: 12, maxHeight: 46, duration: 2.4, stagger: 0.28, align: 'center', color: '#F2B705', minOpacity: 0.35, label: 'Projects delivered pulse animation' }));
     }
-
-    // 2. Mount ArcLoad on Kilometres Covered (stat-b)
     const arcMount = document.getElementById('arcload-mount');
     if (arcMount && !arcMount.hasAttribute('data-mounted')) {
       arcMount.setAttribute('data-mounted', 'true');
-      createRoot(arcMount).render(
-        createElement(ArcLoad, {
-          size: 88,
-          lines: 3,
-          cuts: 3,
-          cutSpacing: 32,
-          lineSpacing: 8,
-          lineWidth: 2,
-          speed: 0.32,
-          alternate: true,
-          color: '#14202E', // ATRS brand dark ink matching the stat-b card and website
-          minOpacity: 0.3,
-          label: 'Kilometres covered rotating arcs',
-        })
-      );
+      createRoot(arcMount).render(createElement(ArcLoad, { size: 88, lines: 3, cuts: 3, cutSpacing: 32, lineSpacing: 8, lineWidth: 2, speed: 0.32, alternate: true, color: '#14202E', minOpacity: 0.3, label: 'Kilometres covered rotating arcs' }));
     }
-
-    // 3. Mount DotPonder on Countries of Experience (stat-c)
     const dotMount = document.getElementById('dotponder-mount');
     if (dotMount && !dotMount.hasAttribute('data-mounted')) {
       dotMount.setAttribute('data-mounted', 'true');
-      createRoot(dotMount).render(
-        createElement(DotPonder, {
-          size: 88,
-          pattern: 'rings',
-          dotSize: 3,
-          density: 10,
-          duration: 1.6,
-          stagger: 0.08,
-          gap: 0.5,
-          direction: 'left',
-          tilt: 18,
-          color: '#14202E', // ATRS Brand Dark Ink matching stat-c border and text
-          backOpacity: 0.2,
-          label: 'Countries of experience 3D globe animation',
-        })
-      );
+      createRoot(dotMount).render(createElement(DotPonder, { size: 88, pattern: 'rings', dotSize: 3, density: 10, duration: 1.6, stagger: 0.08, gap: 0.5, direction: 'left', tilt: 18, color: '#14202E', backOpacity: 0.2, label: 'Countries of experience 3D globe animation' }));
     }
   }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initStatsAnimation);
-  } else {
-    initStatsAnimation();
-  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initStatsAnimation);
+  else initStatsAnimation();
 </script>
