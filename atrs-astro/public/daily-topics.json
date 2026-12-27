@@ -1,106 +1,56 @@
 {
-  "generatedAt": "2026-12-26T11:24:15.711Z",
-  "runDate": "2026-12-26",
+  "generatedAt": "2026-12-27T11:33:19.759Z",
+  "runDate": "2026-12-27",
   "region": "Kenya, Somalia and East Africa",
-  "storiesConsidered": 4,
+  "storiesConsidered": 2,
   "pitches": [
     {
-      "id": "476c8f55e7e9",
-      "topic": "NTSA Explains What Inspectors Check Before Banning Vehicles From Roads",
-      "storyTitle": "NTSA Explains What Inspectors Check Before Banning Vehicles From Roads",
-      "storyUrl": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPdVI2TXdkcW1jTXloUjBNcXBFQ3BFQjQwaENrU3JCMUhZaUZjX2MzRVZSOFFVdGdnWDcxTGpOWUkyVW54ZDAwb0VzV2loMVJsWWVvRE02b3d0TVpteDZ5MkgwSGhoZG9yakpJX1prbEZodUNqRTg4dkp1Wm5HZGdmYmN4UkpIQTlUWkhxYmVTeG9zX0V4cDNrTUQxZWwzQm1ESUV0Yg?oc=5",
-      "source": "Kenyans.co.ke",
-      "publishedAt": "2026-12-26T05:21:15.000Z",
-      "service": "Transport Planning and Engineering",
-      "keyword": "nhtsa national highway traffic",
-      "intent": "Informational (reader wants to learn)",
-      "angle": "News peg: this story from Kenyans.co.ke. ATRS angle: explain, in plain language, what it means in practice for county governments, transport authorities and development partners — the standards and approval steps behind the headline, what decision-makers should do next, and evidence from a related delivered ATRS project. Fresh writing; do not copy the news article.",
-      "evidenceGaps": [
-        "Verify every fact against the primary source (authority statement, gazette notice or official report) before citing any figure.",
-        "Find the underlying data or document the headline is based on; the RSS snippet is a lead, not evidence.",
-        "Add ATRS first-party evidence from a related delivered project (the drafting agent matches this automatically)."
-      ],
-      "score": 70,
-      "scoreBreakdown": {
-        "relevance": 15,
-        "region": 20,
-        "authority": 20,
-        "timeliness": 15
-      },
-      "status": "new"
-    },
-    {
-      "id": "423970ca18c7",
-      "topic": "KeNHA announces partial closure of Uhuru Highway during New Year period",
-      "storyTitle": "KeNHA announces partial closure of Uhuru Highway during New Year period",
-      "storyUrl": "https://news.google.com/rss/articles/CBMingFBVV95cUxQankwN2tTRjJfaGV5ck5lQWdIQU15bVZSYXpGZlR4OGNyZVN0RnVJbEpIcW5hdVZjUU9DT1Y0eUp6TFR2d1RiQVVieWZzRmFBTm84dmVmX1NWa0lTbFdzSVVhamFSVHZKVGtGSlJXczhidk5zNDUya2ZWNUtQcVJ1MlNFVGhTR01pS2R2ZXZXMWlNeGR5cDZmNC11QUhNdw?oc=5",
-      "source": "Capital FM Africa",
-      "publishedAt": "2026-12-25T07:20:51.000Z",
-      "service": "Traffic Impact Assessment",
-      "keyword": "traffic impact assessment kenya requirements",
-      "intent": "Informational (reader wants to learn)",
-      "angle": "News peg: this story from Capital FM Africa. ATRS angle: explain, in plain language, what it means in practice for property developers and their consultants — the standards and approval steps behind the headline, what decision-makers should do next, and evidence from a related delivered ATRS project. Fresh writing; do not copy the news article.",
-      "evidenceGaps": [
-        "Verify every fact against the primary source (authority statement, gazette notice or official report) before citing any figure.",
-        "Find the underlying data or document the headline is based on; the RSS snippet is a lead, not evidence.",
-        "Add ATRS first-party evidence from a related delivered project (the drafting agent matches this automatically)."
-      ],
-      "score": 63,
-      "scoreBreakdown": {
-        "relevance": 23,
-        "region": 10,
-        "authority": 20,
-        "timeliness": 10
-      },
-      "status": "new"
-    },
-    {
-      "id": "3e6f77183afe",
-      "topic": "KeNHA Announces Traffic Disruptions Along the Kisumu-Kakamega Highway",
-      "storyTitle": "KeNHA Announces Traffic Disruptions Along the Kisumu-Kakamega Highway",
-      "storyUrl": "https://news.google.com/rss/articles/CBMiswFBVV95cUxONExySE9WVi00VXdqdVlfeVdiSm82YmxUREV2RHRUV090dXM1VUlId2pGNms5U2ZsQXpVc1o4ZHB4SEh1NzFnU3RDbng3akdEdHhoMTdOckxEdzlNQVlWM3Q0WnQ2R3QtaHV6a0V5Y3dUbVoybzdFT3UzM1RzaFkydzRMU21QTlVDaFNZbUhOTnlEZ0hpdVNXS1hGSEZjZjVwZ1pzVW5nZkwwUTF1THdSWlVlMA?oc=5",
-      "source": "Nairobi Leo",
-      "publishedAt": "2026-12-24T12:13:35.000Z",
+      "id": "2bd6e36261f7",
+      "topic": "KeNHA Announces 8-Hour Traffic Disruption Along Kisumu-Kakamega Highway",
+      "storyTitle": "KeNHA Announces 8-Hour Traffic Disruption Along Kisumu-Kakamega Highway",
+      "storyUrl": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxObE5zRHBHMDZ3S1R4QlMxRm1XZHlkRWtBWlJ6dWdTcVJ5UUJuN25BRzlmZlBCd1cyOEZ0VnBJc1NXRU5rQi0tbDB6WnBSSGNZc0dpUkR0bl9OSVVDZmh1bnNGb1pmZXUzQUtYcG52cGw3T1pQbWRlNmZrdTk3WmpJcG9tZXRvc05IRVpSQnVuTUpxQ3docGl2WnQxTGRmTDNhT09IMUR5UFg?oc=5",
+      "source": "The Kenya Times",
+      "publishedAt": "2026-12-24T12:56:10.000Z",
       "service": "Transport Planning and Engineering",
       "keyword": "transport planning kenya corridors",
       "intent": "Informational (reader wants to learn)",
-      "angle": "News peg: this story from Nairobi Leo. ATRS angle: explain, in plain language, what it means in practice for county governments, transport authorities and development partners — the standards and approval steps behind the headline, what decision-makers should do next, and evidence from a related delivered ATRS project. Fresh writing; do not copy the news article.",
+      "angle": "News peg: this story from The Kenya Times. ATRS angle: explain, in plain language, what it means in practice for county governments, transport authorities and development partners — the standards and approval steps behind the headline, what decision-makers should do next, and evidence from a related delivered ATRS project. Fresh writing; do not copy the news article.",
       "evidenceGaps": [
         "Verify every fact against the primary source (authority statement, gazette notice or official report) before citing any figure.",
         "Find the underlying data or document the headline is based on; the RSS snippet is a lead, not evidence.",
         "Add ATRS first-party evidence from a related delivered project (the drafting agent matches this automatically)."
       ],
-      "score": 61,
+      "score": 81,
       "scoreBreakdown": {
         "relevance": 31,
-        "region": 0,
+        "region": 20,
         "authority": 20,
         "timeliness": 10
       },
       "status": "new"
     },
     {
-      "id": "9dcebe163290",
-      "topic": "Kenya records 5,181 road deaths in 2026 following an 8 per cent increase in fatal cashes",
-      "storyTitle": "Kenya records 5,181 road deaths in 2026 following an 8 per cent increase in fatal cashes",
-      "storyUrl": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQOXJiSEJVVXQzX3FxaDlqOTZQTFNkbW1uMHFMVThsc1NvcDlCZng5VnJkWDdDdjBHNjJBYWV5eXZBekFpYjdPcEJWSFFralRvSS03VUY1b2Uycms0VjM2VnJud1JJS25Bd0cwRnJneEZGYS0yZ25JU0Z4T01GX3JRcmhjUUJETWZOcWtEbFFlSmstSDBkUU8tLTg1bXN4NEVraFFSenp5c1E3dDZDYnJV0gGvAUFVX3lxTFA5cmJIQlVVdDNfcXFoOWo5NlBMU2RtbW4wcUxVOGxzU29wOUJmeDlWcmRYN0N2MEc2MkFhZXl5dkF6QWliN09wQlZIUWtqVG9JLTdVRjVvZTJyazRWMzZWcm53UklLbkF3RzBGcmd4RkZhLTJnbklTRnhPTUZfclFyaGNRQkRNZk5xa0RsUWVKay1IMGRRTy0tODVtc3g0RWtoUVJ6enlzUTd0NkNiclU?oc=5",
-      "source": "254 News",
-      "publishedAt": "2026-12-24T04:50:41.000Z",
-      "service": "Transport Planning and Engineering",
-      "keyword": "kenya records 5181 road deaths",
+      "id": "245dec101e29",
+      "topic": "A new traffic management network could change how Nairobi handles congestion, road safety and traffic violations",
+      "storyTitle": "A new traffic management network could change how Nairobi handles congestion, road safety and traffic violations",
+      "storyUrl": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNcl8tYW11OWVkeWtTLTVlS1NKamx4WVBremsxblcwWTBZTzA4LUdWYnBxd3MzQ3dTbC1HOUg5RHptbHNwUmhCOGVXM0pYX2k1a3M5TWNsOFE4bVloSHZSYjFJb1IyaTZDR1ppeHFCQndSU3NZUk43dElocld4VnhrSQ?oc=5",
+      "source": "TechTrendsKE",
+      "publishedAt": "2026-12-26T14:26:55.000Z",
+      "service": "Traffic Engineering and Operations",
+      "keyword": "traffic management network could change",
       "intent": "Informational (reader wants to learn)",
-      "angle": "News peg: this story from 254 News. ATRS angle: explain, in plain language, what it means in practice for county governments, transport authorities and development partners — the standards and approval steps behind the headline, what decision-makers should do next, and evidence from a related delivered ATRS project. Fresh writing; do not copy the news article.",
+      "angle": "News peg: this story from TechTrendsKE. ATRS angle: explain, in plain language, what it means in practice for transport sector decision-makers — the standards and approval steps behind the headline, what decision-makers should do next, and evidence from a related delivered ATRS project. Fresh writing; do not copy the news article.",
       "evidenceGaps": [
         "Verify every fact against the primary source (authority statement, gazette notice or official report) before citing any figure.",
         "Find the underlying data or document the headline is based on; the RSS snippet is a lead, not evidence.",
         "Add ATRS first-party evidence from a related delivered project (the drafting agent matches this automatically)."
       ],
-      "score": 30,
+      "score": 47,
       "scoreBreakdown": {
-        "relevance": 0,
-        "region": 20,
+        "relevance": 32,
+        "region": 0,
         "authority": 0,
-        "timeliness": 10
+        "timeliness": 15
       },
       "status": "new"
     }
