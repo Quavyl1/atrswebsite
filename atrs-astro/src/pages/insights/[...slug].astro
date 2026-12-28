@@ -310,7 +310,7 @@ const faqLd = aeoQuestions.length > 0 ? JSON.stringify({
 const allLd = faqLd ? [articleLd, faqLd] : [articleLd];
 const ContentComponent = !d.isSanity && d.renderContent ? await d.renderContent() : null;
 ---
-<Base title={d.seoTitle || `${d.title} | ATRS`} description={articleSummary} path={`/insights/${d.slug}/`} ld={allLd}>
+<Base title={d.seoTitle || `${d.title} | ATRS`} description={articleSummary} path={`/insights/${d.slug}/`} ld={allLd} image={heroImage} ogType="article">
 <div class="progress" aria-hidden="true"><span></span></div>
 
 <section class="hero-bg page-hero">

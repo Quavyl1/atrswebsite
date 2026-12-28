@@ -158,7 +158,7 @@
       fetch(SB + table, { method: 'POST', headers: { 'apikey': KEY, 'Authorization': 'Bearer ' + KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' }, body: JSON.stringify(data) })
         .then(function (r) {
           if (r.ok) {
-            if (typeof window.gtag === 'function') {
+            if (typeof window.gtag === 'function' && window.__atrsAnalyticsAllowed === true) {
               window.gtag('event', kind === 'proposal' ? 'generate_lead' : kind === 'capability' ? 'capability_download' : 'newsletter_signup', { form_type: kind, page_path: window.location.pathname });
             }
             form.reset();
