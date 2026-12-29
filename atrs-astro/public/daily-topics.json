@@ -1,66 +1,41 @@
 {
-  "generatedAt": "2026-12-28T13:51:26.006Z",
-  "runDate": "2026-12-28",
+  "generatedAt": "2026-12-29T13:15:47.098Z",
+  "runDate": "2026-12-29",
   "region": "Kenya, Somalia and East Africa",
   "storiesConsidered": 4,
   "pitches": [
     {
-      "id": "3a42d1281182",
-      "topic": "How NTSA Cameras Detect Speeding Motorists and Trigger Traffic Fines",
-      "storyTitle": "How NTSA Cameras Detect Speeding Motorists and Trigger Traffic Fines",
-      "storyUrl": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQYXpCVk5vQUFzTFlGc3NBYUw0V2w2cmRjcm9yTTVnMU1BaXRRSTNBNHVFTE9TeC1fNGk1YzhzZklXRzNSMTBCbmFJR25vSkp1V0hlR21qYUJGLWg4OFlzUC1uQjY1OXBYVTBTSGdQOGVmckI3MmZZUHh3d0p4ZXFBTFpyR1FlRTZjcWlYZU5yVktpMERQV2UxSnk4OHZXLXNFN0FsVWhIX3hyUQ?oc=5",
-      "source": "Kenyans.co.ke",
-      "publishedAt": "2026-12-27T12:41:20.000Z",
-      "service": "Traffic Engineering and Operations",
-      "keyword": "ntsa cameras detect speeding motorists",
-      "intent": "Informational (reader wants to learn)",
-      "angle": "News peg: this story from Kenyans.co.ke. ATRS angle: explain, in plain language, what it means in practice for transport sector decision-makers — the standards and approval steps behind the headline, what decision-makers should do next, and evidence from a related delivered ATRS project. Fresh writing; do not copy the news article.",
-      "evidenceGaps": [
-        "Verify every fact against the primary source (authority statement, gazette notice or official report) before citing any figure.",
-        "Find the underlying data or document the headline is based on; the RSS snippet is a lead, not evidence.",
-        "Add ATRS first-party evidence from a related delivered project (the drafting agent matches this automatically)."
-      ],
-      "score": 73,
-      "scoreBreakdown": {
-        "relevance": 23,
-        "region": 20,
-        "authority": 20,
-        "timeliness": 10
-      },
-      "status": "new"
-    },
-    {
-      "id": "be0671d00136",
-      "topic": "NTSA gives motorists 3 days to collect physical vehicle logbooks",
-      "storyTitle": "NTSA gives motorists 3 days to collect physical vehicle logbooks",
-      "storyUrl": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQcEFKazBKeGc3a3FLR280M0V4dlQzbExfSUg5T2tHS3pVQjJYa3lzRl8xTmxNWG9kajlVLUdSVWk3ajZMTGtYNzFKd2RJWU5yNzVtTENUcG1JMXlZcEhzRXNCaTNGem1XNG5lcGVqYkEzR3FwWWpNbl9teDdvVHZ3S2RiTzRieU1uczhMWmhEMi0tWFp6MklqT2MyNC1oSFRfT05sNm9ZVmltbTFoQTYtWUNRUDM?oc=5",
-      "source": "Pulse Kenya",
-      "publishedAt": "2026-12-28T08:26:15.000Z",
+      "id": "98736ab0c8ee",
+      "topic": "NTSA responds after motorist’s driving licence marked expired online despite 2027 expiry date",
+      "storyTitle": "NTSA responds after motorist’s driving licence marked expired online despite 2027 expiry date",
+      "storyUrl": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQZWVibUU3Y3Y4Tko2Z3ROMm1VZU9jR3FuUmJ2RDQ2VExwa2szX0s3NzlqeGt6YlJqVlRmekZNX1FNT0pnZ2xGR1ppcl9zc1RwQk9wZ0ZoMm52TEJuTmhyZmVzTE1ZTVpDeFpma3VxUE1kcE9lZUN2RldzcWVuTS04b3MyRUs4VzFjVmdSa0V4OUNmNHk0bWNYLS11bUJxdk4taC14MHlUS2xLUjB0d0VVYk5NMDZQMGxwZjRmdWZEVFZlVlU?oc=5",
+      "source": "People Daily",
+      "publishedAt": "2026-12-29T07:43:36.000Z",
       "service": "Transport Planning and Engineering",
-      "keyword": "transport planning kenya corridors",
+      "keyword": "nhtsa national highway traffic",
       "intent": "Informational (reader wants to learn)",
-      "angle": "News peg: this story from Pulse Kenya. ATRS angle: explain, in plain language, what it means in practice for county governments, transport authorities and development partners — the standards and approval steps behind the headline, what decision-makers should do next, and evidence from a related delivered ATRS project. Fresh writing; do not copy the news article.",
+      "angle": "News peg: this story from People Daily. ATRS angle: explain, in plain language, what it means in practice for county governments, transport authorities and development partners — the standards and approval steps behind the headline, what decision-makers should do next, and evidence from a related delivered ATRS project. Fresh writing; do not copy the news article.",
       "evidenceGaps": [
         "Verify every fact against the primary source (authority statement, gazette notice or official report) before citing any figure.",
         "Find the underlying data or document the headline is based on; the RSS snippet is a lead, not evidence.",
         "Add ATRS first-party evidence from a related delivered project (the drafting agent matches this automatically)."
       ],
-      "score": 70,
+      "score": 50,
       "scoreBreakdown": {
         "relevance": 15,
-        "region": 20,
+        "region": 0,
         "authority": 20,
         "timeliness": 15
       },
       "status": "new"
     },
     {
-      "id": "f75bc4360115",
-      "topic": "Nairobi-Mombasa highway dualling: Why NIF is handling procurement instead of KeNHA",
-      "storyTitle": "Nairobi-Mombasa highway dualling: Why NIF is handling procurement instead of KeNHA",
-      "storyUrl": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQTEhhU1FiUzN0RTRPWWh3M2hyQm5yUEMwMmZ5a0hPTkY1bk55WU9YWnN3bFNmeWFYRzNfXzBZTmpuSmcxRWwxWG1nT1J1WFg3OFo4ZUd4ZFRSVzRyLWxidWtLUmhOUWtfX25XTU9PNGZZWGJXT0hpbHRVa1NNRFh5N0t3NHU3S00tcmdsZUxaTzU5ZWlJaFJGZ1V2ZVduQzljZHpQRXFBWkhKd19SeWk4SzdtVTU?oc=5",
+      "id": "77f260ac89ec",
+      "topic": "We can’t find the internet: NTSA explains error disrupting access to its online services",
+      "storyTitle": "We can’t find the internet: NTSA explains error disrupting access to its online services",
+      "storyUrl": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOdEducGdSRUN3TFJiWWdYVU03Yko2WE51X0pVTVVpdGdQV0wxbzBRNjlCUFhkQlpWVEM3V1ByUEJuZFdGbTBPTkJxZ3FWcnRYanYyNDlJMFIyZzgzWGJvdU1CZ1pGSWRlZ2hwanlac3Rua21pZXZWalhObGQzMGNsdEdycmR6MEViUnRqblU2TThMbmRMWGlLbE5rNk9LeVkwZUdsTXJpS2tuRzhOTlJ5MG1tbWVvbGlYRjJV?oc=5",
       "source": "People Daily",
-      "publishedAt": "2026-12-26T15:21:03.000Z",
+      "publishedAt": "2026-12-29T04:33:59.000Z",
       "service": "Transport Planning and Engineering",
       "keyword": "transport planning kenya corridors",
       "intent": "Informational (reader wants to learn)",
@@ -70,26 +45,51 @@
         "Find the underlying data or document the headline is based on; the RSS snippet is a lead, not evidence.",
         "Add ATRS first-party evidence from a related delivered project (the drafting agent matches this automatically)."
       ],
-      "score": 53,
+      "score": 50,
       "scoreBreakdown": {
-        "relevance": 23,
+        "relevance": 15,
         "region": 0,
         "authority": 20,
-        "timeliness": 10
+        "timeliness": 15
       },
       "status": "new"
     },
     {
-      "id": "47b356dc8282",
-      "topic": "NTSA Explains What Inspectors Check Before Banning Vehicles From Roads",
-      "storyTitle": "NTSA Explains What Inspectors Check Before Banning Vehicles From Roads",
-      "storyUrl": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE1rNGZxNVpRZnJQbWpXd3pGcXQ3Q0VjZ3VLQXctR2h6eV9ESkpEMm1sc0pPNTJRYmUtUHc0?oc=5",
-      "source": "Howl.link",
-      "publishedAt": "2026-12-26T05:21:15.000Z",
+      "id": "edad738949a2",
+      "topic": "NTSA responds after motorist complains of waiting 20 days for renewed driving licence",
+      "storyTitle": "NTSA responds after motorist complains of waiting 20 days for renewed driving licence",
+      "storyUrl": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOZWxYaXFPek1MNWFOaTVwV25YZExySzRDSktra05iQXRLejdZOXkzOXh1RWxsQXhGWDY4b05Ebm05TXR6VDZETDVoUE5pbDA5aXNUSG12NUJhazlfZUg4d0JSRUY0TkNNVGVBR091ejVDc0RIRU5KZFV0eFJWMVByN05KX05iMHRHOWh2T3EyaWVUUXRLR1JRN3BVbV94YnprTHdMaEU5VV9SVS1sQUlvQ3JUYk15ZWlZMGc?oc=5",
+      "source": "People Daily",
+      "publishedAt": "2026-12-29T04:18:59.000Z",
       "service": "Transport Planning and Engineering",
-      "keyword": "transport planning kenya corridors",
+      "keyword": "nhtsa national highway traffic",
       "intent": "Informational (reader wants to learn)",
-      "angle": "News peg: this story from Howl.link. ATRS angle: explain, in plain language, what it means in practice for county governments, transport authorities and development partners — the standards and approval steps behind the headline, what decision-makers should do next, and evidence from a related delivered ATRS project. Fresh writing; do not copy the news article.",
+      "angle": "News peg: this story from People Daily. ATRS angle: explain, in plain language, what it means in practice for county governments, transport authorities and development partners — the standards and approval steps behind the headline, what decision-makers should do next, and evidence from a related delivered ATRS project. Fresh writing; do not copy the news article.",
+      "evidenceGaps": [
+        "Verify every fact against the primary source (authority statement, gazette notice or official report) before citing any figure.",
+        "Find the underlying data or document the headline is based on; the RSS snippet is a lead, not evidence.",
+        "Add ATRS first-party evidence from a related delivered project (the drafting agent matches this automatically)."
+      ],
+      "score": 50,
+      "scoreBreakdown": {
+        "relevance": 15,
+        "region": 0,
+        "authority": 20,
+        "timeliness": 15
+      },
+      "status": "new"
+    },
+    {
+      "id": "692552e56b41",
+      "topic": "NTSA and DCI issue advisory to motorists ahead of New Year travel rush",
+      "storyTitle": "NTSA and DCI issue advisory to motorists ahead of New Year travel rush",
+      "storyUrl": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNZGt4NHM0bUlPWUJ1eWJXemc0ZTZHM2hBSmtRb05TMzJBT0ZnbUNlWU1Xdzl4RVE1cVNJanlZbkY4RXZjYUJxVHU4N2tBa04tdUo4QnZZSGQzeG1ORnQxMFRYZjliZmJjU2hnOUswcG11OWVWbzZ3WmczNXJZcWI1TUtxanVUWmZodkRJcXRXU29TbmRlcmhrWm0xakJ4ekNoamVHeFpB?oc=5",
+      "source": "People Daily",
+      "publishedAt": "2026-12-28T11:38:04.000Z",
+      "service": "Transport Planning and Engineering",
+      "keyword": "nhtsa national highway traffic",
+      "intent": "Informational (reader wants to learn)",
+      "angle": "News peg: this story from People Daily. ATRS angle: explain, in plain language, what it means in practice for county governments, transport authorities and development partners — the standards and approval steps behind the headline, what decision-makers should do next, and evidence from a related delivered ATRS project. Fresh writing; do not copy the news article.",
       "evidenceGaps": [
         "Verify every fact against the primary source (authority statement, gazette notice or official report) before citing any figure.",
         "Find the underlying data or document the headline is based on; the RSS snippet is a lead, not evidence.",
