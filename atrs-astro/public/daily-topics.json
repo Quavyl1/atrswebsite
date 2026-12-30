@@ -1,41 +1,41 @@
 {
-  "generatedAt": "2026-12-29T13:15:47.098Z",
-  "runDate": "2026-12-29",
+  "generatedAt": "2026-12-30T12:29:51.700Z",
+  "runDate": "2026-12-30",
   "region": "Kenya, Somalia and East Africa",
   "storiesConsidered": 4,
   "pitches": [
     {
-      "id": "98736ab0c8ee",
-      "topic": "NTSA responds after motorist’s driving licence marked expired online despite 2027 expiry date",
-      "storyTitle": "NTSA responds after motorist’s driving licence marked expired online despite 2027 expiry date",
-      "storyUrl": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQZWVibUU3Y3Y4Tko2Z3ROMm1VZU9jR3FuUmJ2RDQ2VExwa2szX0s3NzlqeGt6YlJqVlRmekZNX1FNT0pnZ2xGR1ppcl9zc1RwQk9wZ0ZoMm52TEJuTmhyZmVzTE1ZTVpDeFpma3VxUE1kcE9lZUN2RldzcWVuTS04b3MyRUs4VzFjVmdSa0V4OUNmNHk0bWNYLS11bUJxdk4taC14MHlUS2xLUjB0d0VVYk5NMDZQMGxwZjRmdWZEVFZlVlU?oc=5",
-      "source": "People Daily",
-      "publishedAt": "2026-12-29T07:43:36.000Z",
+      "id": "20677166552c",
+      "topic": "NTSA Issues Fresh Directive to Motorists on eLogbooks Ahead of Physical Logbook Disposal",
+      "storyTitle": "NTSA Issues Fresh Directive to Motorists on eLogbooks Ahead of Physical Logbook Disposal",
+      "storyUrl": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQSkpFc1RUX1VMUHBJM2VWeUFhN0s4WFdEblJfaFpiUkh3eFBmT0lfbHdXbWdFNUFBMEpnZkxLLV80M0FMMVZjQVdOTE9ZTXkyRTltWjNha0tZZUVnMWhHeEttWmVaTDV4VUJLaDFTSnVWbV8tS1htR0RRYlRYcXVFY0RUTkhJQlVlQnNkbmJBazV2TV91MGNkSE5GMG1PR09fMnc?oc=5",
+      "source": "Kenyans.co.ke",
+      "publishedAt": "2026-12-29T14:00:53.000Z",
       "service": "Transport Planning and Engineering",
-      "keyword": "nhtsa national highway traffic",
+      "keyword": "transport planning kenya corridors",
       "intent": "Informational (reader wants to learn)",
-      "angle": "News peg: this story from People Daily. ATRS angle: explain, in plain language, what it means in practice for county governments, transport authorities and development partners — the standards and approval steps behind the headline, what decision-makers should do next, and evidence from a related delivered ATRS project. Fresh writing; do not copy the news article.",
+      "angle": "News peg: this story from Kenyans.co.ke. ATRS angle: explain, in plain language, what it means in practice for county governments, transport authorities and development partners — the standards and approval steps behind the headline, what decision-makers should do next, and evidence from a related delivered ATRS project. Fresh writing; do not copy the news article.",
       "evidenceGaps": [
         "Verify every fact against the primary source (authority statement, gazette notice or official report) before citing any figure.",
         "Find the underlying data or document the headline is based on; the RSS snippet is a lead, not evidence.",
         "Add ATRS first-party evidence from a related delivered project (the drafting agent matches this automatically)."
       ],
-      "score": 50,
+      "score": 70,
       "scoreBreakdown": {
         "relevance": 15,
-        "region": 0,
+        "region": 20,
         "authority": 20,
         "timeliness": 15
       },
       "status": "new"
     },
     {
-      "id": "77f260ac89ec",
-      "topic": "We can’t find the internet: NTSA explains error disrupting access to its online services",
-      "storyTitle": "We can’t find the internet: NTSA explains error disrupting access to its online services",
-      "storyUrl": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOdEducGdSRUN3TFJiWWdYVU03Yko2WE51X0pVTVVpdGdQV0wxbzBRNjlCUFhkQlpWVEM3V1ByUEJuZFdGbTBPTkJxZ3FWcnRYanYyNDlJMFIyZzgzWGJvdU1CZ1pGSWRlZ2hwanlac3Rua21pZXZWalhObGQzMGNsdEdycmR6MEViUnRqblU2TThMbmRMWGlLbE5rNk9LeVkwZUdsTXJpS2tuRzhOTlJ5MG1tbWVvbGlYRjJV?oc=5",
+      "id": "e69c18a19a58",
+      "topic": "Have a physical logbook? NTSA responds on what you need to get an e-logbook",
+      "storyTitle": "Have a physical logbook? NTSA responds on what you need to get an e-logbook",
+      "storyUrl": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPMXRjSW0td3dTVXBOZDNVcXVoc2g3akRlZk9Bdm9FaDlSYmhQWDZZZGNhYWRlcnVuZ1hmSmE4YU4xRUZjT21VV21CNjB1aVZaZjEyd1pHMmJ5cm5KZGJ4b0dMbEFqRE42VTEtZjdSOU1iZm9IT0ZtV2hpSVZzbm5QY1lQbWlrTGFPbmtjQ052NHZDbndrcElmOWlsd2MxX1RKajJKay1RbXhFSVU?oc=5",
       "source": "People Daily",
-      "publishedAt": "2026-12-29T04:33:59.000Z",
+      "publishedAt": "2026-12-29T16:33:38.000Z",
       "service": "Transport Planning and Engineering",
       "keyword": "transport planning kenya corridors",
       "intent": "Informational (reader wants to learn)",
@@ -55,52 +55,52 @@
       "status": "new"
     },
     {
-      "id": "edad738949a2",
-      "topic": "NTSA responds after motorist complains of waiting 20 days for renewed driving licence",
-      "storyTitle": "NTSA responds after motorist complains of waiting 20 days for renewed driving licence",
-      "storyUrl": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOZWxYaXFPek1MNWFOaTVwV25YZExySzRDSktra05iQXRLejdZOXkzOXh1RWxsQXhGWDY4b05Ebm05TXR6VDZETDVoUE5pbDA5aXNUSG12NUJhazlfZUg4d0JSRUY0TkNNVGVBR091ejVDc0RIRU5KZFV0eFJWMVByN05KX05iMHRHOWh2T3EyaWVUUXRLR1JRN3BVbV94YnprTHdMaEU5VV9SVS1sQUlvQ3JUYk15ZWlZMGc?oc=5",
-      "source": "People Daily",
-      "publishedAt": "2026-12-29T04:18:59.000Z",
-      "service": "Transport Planning and Engineering",
-      "keyword": "nhtsa national highway traffic",
+      "id": "a367167cbde0",
+      "topic": "Judiciary Flags Fake Traffic Fines Portal Targeting Motorists",
+      "storyTitle": "Judiciary Flags Fake Traffic Fines Portal Targeting Motorists",
+      "storyUrl": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNUHQtdzhFSWJ6QnBlVFpXZVBDUHhtNU4xaFVrTzk3LWRHanhlRlJlcWVjWk5JQkQ5YlZyTE5PYTlhMXFaQlcyNlk5LXB3MDlsUlViYjBiRV9WQTkybjZzY20ySDFLN0ZCMHFSUjhucjhZc2pvZEwwTDhCWHV2R2FGODNRcTVGbVhwRUNtT3UzSk5OT3ktRGVKeE1faDhNSC10?oc=5",
+      "source": "Kenyans.co.ke",
+      "publishedAt": "2026-12-28T10:49:57.000Z",
+      "service": "Traffic Engineering and Operations",
+      "keyword": "traffic surveys turning movement counts",
       "intent": "Informational (reader wants to learn)",
-      "angle": "News peg: this story from People Daily. ATRS angle: explain, in plain language, what it means in practice for county governments, transport authorities and development partners — the standards and approval steps behind the headline, what decision-makers should do next, and evidence from a related delivered ATRS project. Fresh writing; do not copy the news article.",
+      "angle": "News peg: this story from Kenyans.co.ke. ATRS angle: explain, in plain language, what it means in practice for transport sector decision-makers — the standards and approval steps behind the headline, what decision-makers should do next, and evidence from a related delivered ATRS project. Fresh writing; do not copy the news article.",
       "evidenceGaps": [
         "Verify every fact against the primary source (authority statement, gazette notice or official report) before citing any figure.",
         "Find the underlying data or document the headline is based on; the RSS snippet is a lead, not evidence.",
         "Add ATRS first-party evidence from a related delivered project (the drafting agent matches this automatically)."
       ],
-      "score": 50,
+      "score": 48,
       "scoreBreakdown": {
-        "relevance": 15,
-        "region": 0,
-        "authority": 20,
-        "timeliness": 15
+        "relevance": 8,
+        "region": 20,
+        "authority": 10,
+        "timeliness": 10
       },
       "status": "new"
     },
     {
-      "id": "692552e56b41",
-      "topic": "NTSA and DCI issue advisory to motorists ahead of New Year travel rush",
-      "storyTitle": "NTSA and DCI issue advisory to motorists ahead of New Year travel rush",
-      "storyUrl": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNZGt4NHM0bUlPWUJ1eWJXemc0ZTZHM2hBSmtRb05TMzJBT0ZnbUNlWU1Xdzl4RVE1cVNJanlZbkY4RXZjYUJxVHU4N2tBa04tdUo4QnZZSGQzeG1ORnQxMFRYZjliZmJjU2hnOUswcG11OWVWbzZ3WmczNXJZcWI1TUtxanVUWmZodkRJcXRXU29TbmRlcmhrWm0xakJ4ekNoamVHeFpB?oc=5",
-      "source": "People Daily",
-      "publishedAt": "2026-12-28T11:38:04.000Z",
+      "id": "2157121f5eda",
+      "topic": "How To Apply For A Duplicate ELogbook In Kenya",
+      "storyTitle": "How To Apply For A Duplicate ELogbook In Kenya",
+      "storyUrl": "https://news.google.com/rss/articles/CBMijAFBVV95cUxORk1zdG93akNiRWhPamtsMEhxQ1JZUjU3Yzd0dGQtN2Q3M1hJSld2WVROOTBTTlV3RDFMYXlIWDFVbTZQUVJtb2IxeEhjWGlUcDFvRXN4enl0ckh5S1JzOElJblFVdWxZaHlOa25rcVRPNVBVM1MxTmFBN1lRc1hWN2hnbkhTYlJ5aWpEVA?oc=5",
+      "source": "The Kenya Times",
+      "publishedAt": "2026-12-30T05:18:39.000Z",
       "service": "Transport Planning and Engineering",
-      "keyword": "nhtsa national highway traffic",
+      "keyword": "transport planning kenya corridors",
       "intent": "Informational (reader wants to learn)",
-      "angle": "News peg: this story from People Daily. ATRS angle: explain, in plain language, what it means in practice for county governments, transport authorities and development partners — the standards and approval steps behind the headline, what decision-makers should do next, and evidence from a related delivered ATRS project. Fresh writing; do not copy the news article.",
+      "angle": "News peg: this story from The Kenya Times. ATRS angle: explain, in plain language, what it means in practice for county governments, transport authorities and development partners — the standards and approval steps behind the headline, what decision-makers should do next, and evidence from a related delivered ATRS project. Fresh writing; do not copy the news article.",
       "evidenceGaps": [
         "Verify every fact against the primary source (authority statement, gazette notice or official report) before citing any figure.",
         "Find the underlying data or document the headline is based on; the RSS snippet is a lead, not evidence.",
         "Add ATRS first-party evidence from a related delivered project (the drafting agent matches this automatically)."
       ],
-      "score": 45,
+      "score": 35,
       "scoreBreakdown": {
-        "relevance": 15,
-        "region": 0,
-        "authority": 20,
-        "timeliness": 10
+        "relevance": 0,
+        "region": 20,
+        "authority": 0,
+        "timeliness": 15
       },
       "status": "new"
     }
