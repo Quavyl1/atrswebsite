@@ -1,7 +1,108 @@
 {
-  "generatedAt": "2026-12-31T12:50:58.190Z",
-  "runDate": "2026-12-31",
+  "generatedAt": "2027-01-01T13:22:04.024Z",
+  "runDate": "2027-01-01",
   "region": "Kenya, Somalia and East Africa",
-  "storiesConsidered": 0,
-  "pitches": []
+  "storiesConsidered": 4,
+  "pitches": [
+    {
+      "id": "020351b4004a",
+      "topic": "Jomvu MP faults NTSA over festive season vehicle inspections",
+      "storyTitle": "Jomvu MP faults NTSA over festive season vehicle inspections",
+      "storyUrl": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPYXV5YnhWRC05cDNZRDlHLUxMVHJYWS1WU19PclhFV3pjM2tKd3g1WkZpRnlzWGI5X1JpeUJxNk8zTjVObW5Mc1ZuY3Rid0hON0tsTzVYaU1hN19Pb2hKbFRwRVRvcEdaUjZLaEpINWVaanRIWm15Sm4wUTk5Z1hJcjJFR2ZNMUFtYmlhem1OY3llSWs?oc=5",
+      "source": "Kenya News Agency",
+      "publishedAt": "2026-12-31T14:00:20.000Z",
+      "service": "Transport Planning and Engineering",
+      "keyword": "transport planning kenya corridors",
+      "intent": "Informational (reader wants to learn)",
+      "angle": "News peg: this story from Kenya News Agency. ATRS angle: explain, in plain language, what it means in practice for county governments, transport authorities and development partners — the standards and approval steps behind the headline, what decision-makers should do next, and evidence from a related delivered ATRS project. Fresh writing; do not copy the news article.",
+      "evidenceGaps": [
+        "Verify every fact against the primary source (authority statement, gazette notice or official report) before citing any figure.",
+        "Find the underlying data or document the headline is based on; the RSS snippet is a lead, not evidence.",
+        "Add ATRS first-party evidence from a related delivered project (the drafting agent matches this automatically)."
+      ],
+      "score": 70,
+      "scoreBreakdown": {
+        "relevance": 15,
+        "region": 20,
+        "authority": 20,
+        "timeliness": 15
+      },
+      "status": "new"
+    },
+    {
+      "id": "32d9f304280a",
+      "topic": "Kenyans in diaspora urged to check vehicle logbooks as NTSA sets december 31 disposal deadline",
+      "storyTitle": "Kenyans in diaspora urged to check vehicle logbooks as NTSA sets december 31 disposal deadline",
+      "storyUrl": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNRjN3RUFkTlIzTWt4TUYtdDNuMnAzSlBrSjBWTVc0NEdTWTdtN1dkdkkwS1BheEhIakdsRGx0SUU0a3hhTW1tS2pvbFFIWVJYMjN6NU42a0RQS1NQS1hqd05MbEZsSmJvMFZ2TnpXcEwycHZnc1lWNGROYzhqN0lOYnlVSVNUa1AwSVhRQUhYM251MjZ2UllNSTQzcGQwOGVwV0ZlVHp1dXZsTDcyQjYtOGdGM1R5cFhNRXVqQlBLRFhhWmtZenM4WUdHbUtDNWxyVEw3bw?oc=5",
+      "source": "The Kenyan Diaspora Media",
+      "publishedAt": "2026-12-30T05:00:00.000Z",
+      "service": "Transport Planning and Engineering",
+      "keyword": "kenyans coke",
+      "intent": "Informational (reader wants to learn)",
+      "angle": "News peg: this story from The Kenyan Diaspora Media. ATRS angle: explain, in plain language, what it means in practice for county governments, transport authorities and development partners — the standards and approval steps behind the headline, what decision-makers should do next, and evidence from a related delivered ATRS project. Fresh writing; do not copy the news article.",
+      "evidenceGaps": [
+        "Verify every fact against the primary source (authority statement, gazette notice or official report) before citing any figure.",
+        "Find the underlying data or document the headline is based on; the RSS snippet is a lead, not evidence.",
+        "Add ATRS first-party evidence from a related delivered project (the drafting agent matches this automatically)."
+      ],
+      "score": 65,
+      "scoreBreakdown": {
+        "relevance": 15,
+        "region": 20,
+        "authority": 20,
+        "timeliness": 10
+      },
+      "status": "new"
+    },
+    {
+      "id": "24ae8d0bfdbf",
+      "topic": "Major Road Accidents That Happened in Kenya in 2026",
+      "storyTitle": "Major Road Accidents That Happened in Kenya in 2026",
+      "storyUrl": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOdGJaUnlhOWU0eWkyVE1xTFRFSG5MNWZmV19ZTDA2VWRTNTAyN0NVNzVvM1lzUlBVUDV4Z2dWd1ZEMWdDYnRJWklHVG0tRlRwTHFjWE5tdzhVNkk2VmR0V3ZpTnYzVFpXQ0xrM1I2aFhKRDdHZjRjanhNR09ockNfT0ZtRVdVWGV1bjlVNWIyRFFtMjdBbjRMelhma29XNm9X?oc=5",
+      "source": "Nairobi Leo",
+      "publishedAt": "2027-01-01T09:03:24.000Z",
+      "service": "Transport Planning and Engineering",
+      "keyword": "transport planning kenya corridors",
+      "intent": "Informational (reader wants to learn)",
+      "angle": "News peg: this story from Nairobi Leo. ATRS angle: explain, in plain language, what it means in practice for county governments, transport authorities and development partners — the standards and approval steps behind the headline, what decision-makers should do next, and evidence from a related delivered ATRS project. Fresh writing; do not copy the news article.",
+      "evidenceGaps": [
+        "Verify every fact against the primary source (authority statement, gazette notice or official report) before citing any figure.",
+        "Find the underlying data or document the headline is based on; the RSS snippet is a lead, not evidence.",
+        "Add ATRS first-party evidence from a related delivered project (the drafting agent matches this automatically)."
+      ],
+      "score": 35,
+      "scoreBreakdown": {
+        "relevance": 0,
+        "region": 20,
+        "authority": 0,
+        "timeliness": 15
+      },
+      "status": "new"
+    },
+    {
+      "id": "155f257ad54e",
+      "topic": "Building a currency of trust: A defining year for qualifications and mobility",
+      "storyTitle": "Building a currency of trust: A defining year for qualifications and mobility",
+      "storyUrl": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxQakU4eDdhS1hCYU9uYkdVb19iUjNOQkFQNVFuRGtCRnJ4RzhXakpnS2Y3VTAwQzNpRklaQWhFXy1xaVYtaHcyVmM0WWxScDdiTi1NU3I0RmdvZUE1YndJTjF0RlRBbnlIa01qeDZFUlpNRFlLQXNHaWRzUTE1WWxNQU5pYW5hNXA3NEI3SkVFOXF3akU1cU5QeVljQy0xc19UdjJCQlNqYk8yVlp1WWZTVjVxRWg1cXdEcFJCV1NOeEROSUk1SEdGSGhFOEhNTjlJUTdCdnJEb29XQnQxdHRiRG52ZVpqWFFaOS1LVFpIRjQ1R1YxbFdBM2Z2dHB0dw?oc=5",
+      "source": "www.standardmedia.co.ke",
+      "publishedAt": "2026-12-31T06:29:24.000Z",
+      "service": "Transport and Mobility Planning",
+      "keyword": "brt planning african cities",
+      "intent": "Informational (reader wants to learn)",
+      "angle": "News peg: this story from www.standardmedia.co.ke. ATRS angle: explain, in plain language, what it means in practice for county governments, transport authorities and development partners — the standards and approval steps behind the headline, what decision-makers should do next, and evidence from a related delivered ATRS project. Fresh writing; do not copy the news article.",
+      "evidenceGaps": [
+        "Verify every fact against the primary source (authority statement, gazette notice or official report) before citing any figure.",
+        "Find the underlying data or document the headline is based on; the RSS snippet is a lead, not evidence.",
+        "Add ATRS first-party evidence from a related delivered project (the drafting agent matches this automatically)."
+      ],
+      "score": 30,
+      "scoreBreakdown": {
+        "relevance": 10,
+        "region": 0,
+        "authority": 10,
+        "timeliness": 10
+      },
+      "status": "new"
+    }
+  ]
 }
